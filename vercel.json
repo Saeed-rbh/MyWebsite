@@ -41,6 +41,10 @@
             "source": "/(.*)",
             "headers": [
                 {
+                    "key": "Vary",
+                    "value": "Accept"
+                },
+                {
                     "key": "X-Content-Type-Options",
                     "value": "nosniff"
                 },
@@ -87,6 +91,17 @@
         }
     ],
     "rewrites": [
+        {
+            "source": "/((?!api/|llms\\.txt$|robots\\.txt$|sitemap\\.xml$).*)",
+            "has": [
+                {
+                    "type": "header",
+                    "key": "accept",
+                    "value": ".*text/markdown.*"
+                }
+            ],
+            "destination": "/api/markdown?path=/$1"
+        },
         {
             "source": "/nanofluids",
             "destination": "/nanofluids/index.html"

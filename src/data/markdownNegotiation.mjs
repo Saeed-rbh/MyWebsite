@@ -1,12 +1,5 @@
-import { next } from '@vercel/functions';
-import { canonicalPath } from './src/data/siteSeo.mjs';
-import { coreMarkdownRoutes, journalPaperRoutes, siteOrigin } from './src/data/agentRoutes.mjs';
-
-export const config = {
-  matcher: [
-    '/((?!assets/|images/|papers/|journal-figures/|rnd-materials/|story/|_vercel/|favicon|apple-touch-icon|logo192|logo512|manifest\\.json|robots\\.txt|sitemap\\.xml|llms\\.txt|materials-rd-resume\\.pdf|grapheneNew1\\.gltf).*)',
-  ],
-};
+import { canonicalPath } from './siteSeo.mjs';
+import { coreMarkdownRoutes, journalPaperRoutes, siteOrigin } from './agentRoutes.mjs';
 
 export function prefersMarkdown(acceptHeader) {
   if (!acceptHeader) return false;
@@ -33,12 +26,13 @@ export function prefersMarkdown(acceptHeader) {
 }
 
 export function resolveMarkdownForPath(rawPathname) {
-  let decoded = rawPathname;
+  let decoded = rawPathname || '/';
   try {
-    decoded = decodeURIComponent(rawPathname);
+    decoded = decodeURIComponent(decoded);
   } catch {
     // Keep raw pathname when percent-decoding fails
   }
+  if (!decoded.startsWith('/')) decoded = `/${decoded}`;
   const canonical = canonicalPath(decoded);
   const core = coreMarkdownRoutes[canonical];
   if (core) {
@@ -86,27 +80,4 @@ export function resolveMarkdownForPath(rawPathname) {
     '',
   ].join('\n');
   return { status: 404, body: notFoundBody };
-}
-
-export default function middleware(request) {
-  if (request.method !== 'GET' && request.method !== 'HEAD') {
-    return next();
-  }
-
-  const accept = request.headers.get('accept') || '';
-  if (!prefersMarkdown(accept)) {
-    return next({ headers: { Vary: 'Accept' } });
-  }
-
-  const { pathname } = new URL(request.url);
-  const { status, body } = resolveMarkdownForPath(pathname);
-  const headers = {
-    'Content-Type': 'text/markdown; charset=utf-8',
-    'Vary': 'Accept',
-    'X-Content-Type-Options': 'nosniff',
-  };
-  if (status === 404) {
-    headers['X-Robots-Tag'] = 'noindex';
-  }
-  return new Response(request.method === 'HEAD' ? null : body, { status, headers });
 }
