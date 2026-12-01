@@ -1,6 +1,5 @@
-// Core role definitions, bilingual translations (EN + FA), mathematically &
-// competitively optimal role combinations for every player count (5 to 16+),
-// night-action resolution, and localStorage helpers.
+// Core role definitions, concise bilingual labels (EN + FA), optimal role
+// combinations for 5 to 16+ players, night resolution, and localStorage helpers.
 
 export const STORAGE_KEY = "mafia_standalone_v3";
 
@@ -25,12 +24,8 @@ export const ROLE_DEFINITIONS = {
     appearsCitizen: true,
     en: "Godfather",
     fa: "پدرخوانده",
-    shortEn: "Reads as Citizen",
-    shortFa: "استعلام منفی",
-    descEn:
-      "Leads the Mafia night shot and appears as a Citizen when investigated by the Detective.",
-    descFa:
-      "شلیک شب مافیا را هدایت می‌کند و استعلام او برای کارآگاه منفی (شهروند) اعلام می‌شود.",
+    descEn: "Leads Mafia. Appears as Citizen to Detective.",
+    descFa: "رئیس مافیا. استعلام او برای کارآگاه شهروند است.",
   },
   drLecter: {
     key: "drLecter",
@@ -39,12 +34,8 @@ export const ROLE_DEFINITIONS = {
     canSelfSaveOnce: true,
     en: "Dr. Lecter",
     fa: "دکتر لکتر",
-    shortEn: "Mafia Doctor",
-    shortFa: "پزشک مافیا",
-    descEn:
-      "Protects one Mafia member each night from a Sniper shot. Can save himself only once per game.",
-    descFa:
-      "هر شب یک عضو مافیا را از شلیک اسنایپر نجات می‌دهد و فقط یک‌بار می‌تواند خودش را نجات دهد.",
+    descEn: "Saves one Mafia from night shots (self once).",
+    descFa: "هر شب یک مافیا را از شلیک شب نجات می‌دهد (خودش یک‌بار).",
   },
   silencer: {
     key: "silencer",
@@ -52,12 +43,8 @@ export const ROLE_DEFINITIONS = {
     unique: true,
     en: "Natasha",
     fa: "ناتاشا",
-    shortEn: "Silences 1 player/day",
-    shortFa: "سکوت روزانه",
-    descEn:
-      "Mafia Silencer. Chooses one player each night who must remain silent during the next day (cannot pick the same player two nights in a row).",
-    descFa:
-      "سایلنسر مافیا. هر شب یک بازیکن را ساکت می‌کند تا در روز بعد حق صحبت نداشته باشد (نمی‌تواند دو شب پیاپی یک نفر را ساکت کند).",
+    descEn: "Silences one player for the next day.",
+    descFa: "هر شب یک نفر را برای روز بعد ساکت می‌کند.",
   },
   simpleMafia: {
     key: "simpleMafia",
@@ -65,12 +52,8 @@ export const ROLE_DEFINITIONS = {
     unique: false,
     en: "Simple Mafia",
     fa: "مافیای ساده",
-    shortEn: "Wakes with Mafia",
-    shortFa: "عضو تیم مافیا",
-    descEn:
-      "Wakes up with the Mafia team at night and coordinates during daytime debates.",
-    descFa:
-      "شب‌ها همراه تیم مافیا بیدار می‌شود و در طول روز با تیم مافیا هم‌فکری می‌کند.",
+    descEn: "Wakes and coordinates with the Mafia team.",
+    descFa: "شب‌ها همراه تیم مافیا بیدار می‌شود.",
   },
   doctor: {
     key: "doctor",
@@ -79,12 +62,8 @@ export const ROLE_DEFINITIONS = {
     canSelfSaveOnce: true,
     en: "Doctor",
     fa: "دکتر شهر",
-    shortEn: "Nightly protection",
-    shortFa: "نجات شبانه",
-    descEn:
-      "Saves one player each night from the Mafia shot. Can save himself only once per game.",
-    descFa:
-      "هر شب یک بازیکن را از شلیک مافیا نجات می‌دهد و در کل بازی فقط یک‌بار اجازه نجات خودش را دارد.",
+    descEn: "Saves one player each night (self once).",
+    descFa: "هر شب یک نفر را نجات می‌دهد (خودش یک‌بار).",
   },
   detective: {
     key: "detective",
@@ -92,12 +71,8 @@ export const ROLE_DEFINITIONS = {
     unique: true,
     en: "Detective",
     fa: "کارآگاه",
-    shortEn: "Nightly inquiry",
-    shortFa: "استعلام هویت",
-    descEn:
-      "Asks the Moderator about one player's alignment each night. All Mafia read positive except the Godfather.",
-    descFa:
-      "هر شب استعلام هویت یک بازیکن را می‌گیرد. استعلام تمام مافیاها به‌جز پدرخوانده مثبت است.",
+    descEn: "Checks one player's alignment each night.",
+    descFa: "هر شب استعلام هویت یک بازیکن را می‌گیرد.",
   },
   sniper: {
     key: "sniper",
@@ -105,13 +80,9 @@ export const ROLE_DEFINITIONS = {
     unique: true,
     defaultBullets: 2,
     en: "Sniper",
-    fa: "حرفه‌ای (اسنایپر)",
-    shortEn: "2 night shots",
-    shortFa: "تک‌تیرانداز (۲ تیر)",
-    descEn:
-      "Has 2 bullets to shoot suspects at night. Shooting Mafia eliminates them; shooting a Citizen eliminates the Sniper.",
-    descFa:
-      "دارای ۲ تیر در شب است. با شلیک به مافیا او را حذف می‌کند، اما شلیک به شهروند باعث خروج خودش می‌شود.",
+    fa: "حرفه‌ای",
+    descEn: "2 night shots. Shooting a Citizen eliminates Sniper.",
+    descFa: "۲ تیر شب دارد؛ شلیک به شهروند باعث خروج خودش می‌شود.",
   },
   dieHard: {
     key: "dieHard",
@@ -121,12 +92,8 @@ export const ROLE_DEFINITIONS = {
     maxInquiries: 2,
     en: "Die-Hard",
     fa: "جان‌سخت",
-    shortEn: "Armor + 2 inquiries",
-    shortFa: "زره + ۲ استعلام",
-    descEn:
-      "Survives the first night attack with armor and can request an unattributed list of eliminated roles twice.",
-    descFa:
-      "با زره از اولین شلیک شب زنده می‌ماند و تا ۲ بار استعلام نقش‌های خارج‌شده از بازی را می‌گیرد.",
+    descEn: "1 night armor + 2 eliminated-role inquiries.",
+    descFa: "دارای زره شب و ۲ بار استعلام نقش‌های خارج‌شده.",
   },
   mayor: {
     key: "mayor",
@@ -135,30 +102,20 @@ export const ROLE_DEFINITIONS = {
     defaultVetoes: 1,
     en: "Mayor",
     fa: "شهردار",
-    shortEn: "Vetoes 1 day vote",
-    shortFa: "ملغی کردن رأی‌گیری",
-    descEn:
-      "Once per game during the day vote, can veto the execution so nobody is eliminated that day.",
-    descFa:
-      "یک‌بار در کل بازی می‌تواند رأی‌گیری روز را ملغی (وتو) کند تا در آن روز کسی از بازی خارج نشود.",
+    descEn: "Can cancel one daytime vote per game.",
+    descFa: "یک‌بار در بازی می‌تواند رأی‌گیری روز را ملغی کند.",
   },
   civilian: {
     key: "civilian",
     team: "town",
     unique: false,
-    en: "Simple Citizen",
+    en: "Citizen",
     fa: "شهروند ساده",
-    shortEn: "Daytime deduction",
-    shortFa: "استدلال و رأی",
-    descEn:
-      "Has no night action. Relies on sharp observation, discussion, and daytime voting to find the Mafia.",
-    descFa:
-      "قابلیت شب ندارد و در روز با دقت در صحبت‌ها، استدلال و رأی‌گیری مافیا را پیدا می‌کند.",
+    descEn: "Finds the Mafia through daytime deduction and voting.",
+    descFa: "در روز با استدلال و رأی‌گیری مافیا را پیدا می‌کند.",
   },
 };
 
-// Curated optimal combinations for every player count from 5 to 15
-// Grounded in parity math (mislynch buffers) & Shab-haye Mafia / Classic Pro standards.
 export const RECOMMENDED_LINEUPS = {
   5: {
     config: {
@@ -173,12 +130,6 @@ export const RECOMMENDED_LINEUPS = {
       mayor: 0,
       civilian: 2,
     },
-    tagEn: "Mini Classic · 1v4",
-    tagFa: "مینی کلاسیک · ۱ به ۴",
-    whyEn:
-      "Uses Simple Mafia instead of Godfather so the Detective stays effective in a 1-Mafia game.",
-    whyFa:
-      "در بازی تک‌مافیا به جای پدرخوانده از مافیای ساده استفاده می‌شود تا استعلام کارآگاه کارایی داشته باشد.",
   },
   6: {
     config: {
@@ -193,12 +144,6 @@ export const RECOMMENDED_LINEUPS = {
       mayor: 0,
       civilian: 2,
     },
-    tagEn: "Fast Classic · 2v4",
-    tagFa: "کلاسیک سرعتی · ۲ به ۴",
-    whyEn:
-      "High-stakes 6-player setup: Detective hunts the Simple Mafia while Doctor prevents Day-1 parity.",
-    whyFa:
-      "ترکیب فشرده ۶ نفره: کارآگاه به دنبال مافیای ساده می‌گردد و دکتر مانع برابری زودهنگام می‌شود.",
   },
   7: {
     config: {
@@ -213,12 +158,6 @@ export const RECOMMENDED_LINEUPS = {
       mayor: 0,
       civilian: 3,
     },
-    tagEn: "Balanced Classic · 2v5",
-    tagFa: "کلاسیک متعادل · ۲ به ۵",
-    whyEn:
-      "Gives Town a full 1-mislynch safety buffer with pure deduction before introducing night shooters.",
-    whyFa:
-      "به شهروندان فرصت یک خطای رأی‌گیری می‌دهد و بدون شلوغی نقش‌های شب، تمرکز را روی استدلال نگه می‌دارد.",
   },
   8: {
     config: {
@@ -233,12 +172,6 @@ export const RECOMMENDED_LINEUPS = {
       mayor: 0,
       civilian: 3,
     },
-    tagEn: "Tactical Sweet Spot · 2v6",
-    tagFa: "ترکیب طلایی ۸ نفره · ۲ به ۶",
-    whyEn:
-      "25% Mafia sweet spot: Sniper enters for Town, balanced by Dr. Lecter protecting Mafia from night shots.",
-    whyFa:
-      "نسبت ایده‌آل ۲ به ۶: ورود حرفه‌ای (اسنایپر) به شهر با حضور دکتر لکتر در تیم مافیا بالانس می‌شود.",
   },
   9: {
     config: {
@@ -253,12 +186,6 @@ export const RECOMMENDED_LINEUPS = {
       mayor: 0,
       civilian: 3,
     },
-    tagEn: "Pro 9-Player · 3v6",
-    tagFa: "کلاسیک پیشرفته · ۳ به ۶",
-    whyEn:
-      "3rd Mafia joins at 9 players (1:2 ratio); Sniper and Doctor give Town counter-play at night.",
-    whyFa:
-      "در ۹ نفر مافیای سوم وارد می‌شود و شهروندان با کمک اسنایپر و دکتر تعادل شب را حفظ می‌کنند.",
   },
   10: {
     config: {
@@ -273,12 +200,6 @@ export const RECOMMENDED_LINEUPS = {
       mayor: 0,
       civilian: 3,
     },
-    tagEn: "Gold Standard · 3v7",
-    tagFa: "استاندارد ۱۰ نفره · ۳ به ۷",
-    whyEn:
-      "Die-Hard's night armor absorbs one kill and unlocks role inquiries, creating the classic 3v7 balance.",
-    whyFa:
-      "اضافه شدن جان‌سخت با زره شب و استعلام خارج‌شده‌ها، محبوب‌ترین تعادل ۳ به ۷ را می‌سازد.",
   },
   11: {
     config: {
@@ -293,12 +214,6 @@ export const RECOMMENDED_LINEUPS = {
       mayor: 1,
       civilian: 3,
     },
-    tagEn: "Specialist 11P · 3v8",
-    tagFa: "حرفه‌ای ۱۱ نفره · ۳ به ۸",
-    whyEn:
-      "4 Mafia is too heavy at 11 players; upgrading Simple Mafia to Natasha + adding Mayor keeps 3v8 tense.",
-    whyFa:
-      "۴ مافیا در ۱۱ نفر سنگین است؛ جایگزینی مافیای ساده با ناتاشا در برابر شهردار، بازی ۳ به ۸ را دقیق نگه می‌دارد.",
   },
   12: {
     config: {
@@ -313,12 +228,6 @@ export const RECOMMENDED_LINEUPS = {
       mayor: 1,
       civilian: 3,
     },
-    tagEn: "Shab-haye Mafia · 4v8",
-    tagFa: "استاندارد شب‌های مافیا · ۴ به ۸",
-    whyEn:
-      "Official 12-player tournament ratio: 4 Mafia (Godfather, Lecter, Natasha, Simple) vs 5 Town specialists + 3 Citizens.",
-    whyFa:
-      "ترکیب رسمی تورنمنت ۱۲ نفره (۴ مافیا و ۸ شهروند) با حضور کامل ۵ نقش ویژه شهر و ۳ شهروند ساده.",
   },
   13: {
     config: {
@@ -333,12 +242,6 @@ export const RECOMMENDED_LINEUPS = {
       mayor: 1,
       civilian: 4,
     },
-    tagEn: "Extended Tournament · 4v9",
-    tagFa: "تورنمنت ۱۳ نفره · ۴ به ۹",
-    whyEn:
-      "4 Mafia vs 9 Town gives a clean 2-mislynch cushion for larger discussion circles.",
-    whyFa:
-      "۴ مافیا در برابر ۹ شهروند با ۴ شهروند ساده، فضای کافی برای استدلال در جمع‌های بزرگ‌تر می‌دهد.",
   },
   14: {
     config: {
@@ -353,12 +256,6 @@ export const RECOMMENDED_LINEUPS = {
       mayor: 1,
       civilian: 5,
     },
-    tagEn: "Large Table · 4v10",
-    tagFa: "دورهمی ۱۴ نفره · ۴ به ۱۰",
-    whyEn:
-      "Keeps power roles capped at 1 each so nights stay brisk while 5 Citizens drive daytime deduction.",
-    whyFa:
-      "حفظ یک نسخه از هر نقش ویژه باعث سرعت شب‌ها می‌شود و ۵ شهروند ساده بازی روز را جذاب می‌کنند.",
   },
   15: {
     config: {
@@ -373,12 +270,6 @@ export const RECOMMENDED_LINEUPS = {
       mayor: 1,
       civilian: 5,
     },
-    tagEn: "Full Council · 5v10",
-    tagFa: "حداکثر ظرفیت کلاسیک · ۵ به ۱۰",
-    whyEn:
-      "Classic 15-player ceiling (exact 1:2 ratio): 5 Mafia vs 5 Town specialists + 5 Simple Citizens.",
-    whyFa:
-      "سقف استاندارد ۱۵ نفره با نسبت دقیق یک‌سوم (۵ مافیا در برابر ۵ نقش ویژه و ۵ شهروند ساده).",
   },
 };
 
@@ -387,17 +278,11 @@ export const PLAYER_COUNT_PILLS = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 export function getRecommendedLineupForCount(count) {
   const clamped = Math.max(5, Math.round(Number(count) || 8));
   if (RECOMMENDED_LINEUPS[clamped]) {
-    const entry = RECOMMENDED_LINEUPS[clamped];
     return {
       players: clamped,
-      config: { ...entry.config },
-      tagEn: entry.tagEn,
-      tagFa: entry.tagFa,
-      whyEn: entry.whyEn,
-      whyFa: entry.whyFa,
+      config: { ...RECOMMENDED_LINEUPS[clamped].config },
     };
   }
-  // Smooth scaling for 16+ players (~30% Mafia, capped power roles so nights stay fast)
   const totalMafia = Math.max(5, Math.floor(clamped * 0.31));
   const simpleMafia = Math.max(2, totalMafia - 3);
   const totalTown = clamped - (3 + simpleMafia);
@@ -416,12 +301,6 @@ export function getRecommendedLineupForCount(count) {
       mayor: 1,
       civilian,
     },
-    tagEn: `Large Party · ${3 + simpleMafia}v${5 + civilian}`,
-    tagFa: `جمع بزرگ · ${toFaDigits(3 + simpleMafia)} به ${toFaDigits(5 + civilian)}`,
-    whyEn:
-      "Scales Mafia to ~30% while keeping 1 of each specialist so night phases stay fast.",
-    whyFa:
-      "نسبت ۳۰٪ مافیا را حفظ می‌کند و با ثابت نگه داشتن نقش‌های شب، از طولانی شدن شب‌ها جلوگیری می‌کند.",
   };
 }
 
@@ -438,62 +317,46 @@ export const UI_TEXT = {
   en: {
     appTitle: "Mafia",
     playersLabel: "Players",
-    autoBalancedBadge: "Best Mix",
-    customMixBadge: "Custom Mix",
-    resetToBestBtn: "Use Best Mix",
-    guideBtn: "Lineup Guide",
-    guideSheetTitle: "Lineup Guide (5–15P)",
-    guideSheetSub:
-      "Balanced using parity math and standard Shab-haye Mafia / Classic Pro rules. Tap any row to load.",
+    resetToBestBtn: "Auto-Balance",
+    guideBtn: "Guide",
+    guideSheetTitle: "Lineups (5–15)",
     loadLineupBtn: "Use",
     activeLineupBtn: "Active",
     playerNamesBtn: "Names",
     namesModalTitle: "Player Names",
-    namesModalHint:
-      "Optional — saved for your next round. Leave blank for seat numbers.",
-    clearNames: "Clear All",
+    clearNames: "Clear",
     doneBtn: "Done",
-    closeBtn: "Close",
     playerPlaceholder: (num) => `Player ${num}`,
-    mafiaSection: "Mafia Team",
-    townSection: "Town Team",
+    mafiaSection: "Mafia",
+    townSection: "Town",
     mafiaShort: "Mafia",
     townShort: "Town",
-    balanceNeedMafia: "Select at least 1 Mafia role",
-    balanceNeedTownMajority: "Town must outnumber Mafia",
-    balanceMinPlayers: "Need at least 4 players",
+    balanceNeedMafia: "Add 1+ Mafia",
+    balanceNeedTownMajority: "Town must exceed Mafia",
+    balanceMinPlayers: "Min 4 players",
     balanceReady: (m, t) => `${m} Mafia · ${t} Town`,
     dealCta: (n) => `Deal ${n} Cards`,
-    seatLabel: (n) => `Seat ${n}`,
-    dealingStep: (idx, total) => `${idx} of ${total}`,
+    seatLabel: (n) => `#${n}`,
+    dealingStep: (idx, total) => `${idx} / ${total}`,
     exitBtn: "Exit",
-    confirmAbortTitle: "End Current Game?",
-    confirmAbortBody: "All dealt roles and round history will be cleared.",
-    confirmYes: "End Game",
+    confirmAbortTitle: "End Game?",
+    confirmYes: "End",
     confirmCancel: "Cancel",
-    passDeviceTo: "Pass phone to",
-    tapCardPrompt: "Tap anywhere on the card to view your secret role",
-    revealButton: "Tap to Reveal Role",
-    secretKeepHidden: "Memorize your role, then hide before passing",
-    teamMafiaBadge: "Mafia Team",
-    teamTownBadge: "Town Team",
-    hideAndPassTo: (nextName) => `Hide & Pass to ${nextName}`,
-    hideAndFinish: "Hide & Finish Dealing",
-    gameReadyTitle: "Roles Dealt",
-    gameReadySubtitle: "All identities are safely hidden",
+    passDeviceTo: "Pass to",
+    revealButton: "Reveal Role",
+    teamMafiaBadge: "Mafia",
+    teamTownBadge: "Town",
+    hideAndPassTo: (nextName) => `Next · ${nextName}`,
+    hideAndFinish: "Finish Dealing",
+    gameReadyTitle: "Game Ready",
     playersStat: "Players",
-    lineupSummary: "Roles in This Game",
-    handoffTitle: "Hand Phone to Moderator",
-    handoffNotice:
-      "Press and hold below to enter God's Eyes. A quick tap won't open it.",
-    holdToUnlock: "Hold for Moderator Panel",
-    holdingUnlock: "Keep Holding…",
-    redealSame: "Redeal Roles",
-    editSetup: "Edit Setup",
-    confirmRedealTitle: "Redeal Same Lineup?",
-    confirmRedealBody: "Roles will be reshuffled and dealt again from Seat 1.",
+    lineupSummary: "Roles",
+    holdToUnlock: "Hold for Moderator",
+    holdingUnlock: "Hold…",
+    redealSame: "Redeal",
+    editSetup: "Setup",
+    confirmRedealTitle: "Redeal Roles?",
     confirmRedealYes: "Redeal",
-    godTitle: "God's Eyes",
     dayPhase: (r) => `Day ${r}`,
     nightPhase: (r) => `Night ${r}`,
     lockPanel: "Lock",
@@ -505,122 +368,94 @@ export const UI_TEXT = {
     filterMafia: "Mafia",
     filterTown: "Town",
     outBadge: "Out",
-    markOutVote: "Vote Out",
+    markOutVote: "Out",
     revivePlayer: "Restore",
-    armorIntact: "Armor Ready",
-    armorBroken: "Armor Spent",
-    selfSaveReady: "Self-Save Ready",
-    selfSaveUsed: "Self-Save Used",
-    vetoReady: "Veto Ready",
-    vetoUsed: "Veto Used",
-    silencedToday: "🔇 Silenced Today",
-    bulletsLeft: (n) => `${n} Bullet${n === 1 ? "" : "s"}`,
-    inquiriesLeft: (used, max) => `Inquiry ${used}/${max}`,
-    renameSeatTitle: "Rename Player",
+    armorIntact: "Armor",
+    armorBroken: "No Armor",
+    selfSaveReady: "Self-Save",
+    selfSaveUsed: "Self-Saved",
+    vetoReady: "Veto",
+    vetoUsed: "Vetoed",
+    silencedToday: "🔇 Silenced",
+    bulletsLeft: (n) => `${n} 🎯`,
+    inquiriesLeft: (used, max) => `Inq ${used}/${max}`,
+    renameSeatTitle: "Player",
     saveBtn: "Save",
-    townWinsTitle: "Town Wins!",
-    townWinsDesc: "Every Mafia member has been eliminated.",
-    mafiaWinsTitle: "Mafia Wins!",
-    mafiaWinsParity: "Mafia has reached numerical parity with the Town.",
-    mafiaWinsHandshake: "Final 2 Handshake — Mafia takes the city.",
-    chaosBanner: "Final 3 — Chaos Day (1 Mafia vs 2 Town)",
-    nightHeader: (r) => `Night ${r} Actions`,
-    nightSub: "Tap a player under each wake step. Tap again to clear.",
+    townWinsTitle: "Town Wins",
+    mafiaWinsTitle: "Mafia Wins",
+    chaosBanner: "Final 3 · Chaos",
     stepMafiaShot: "Mafia Shot",
-    stepLecterSave: "Dr. Lecter Save",
+    stepLecterSave: "Lecter Save",
     stepSilencer: "Natasha Silence",
     stepDoctorSave: "Doctor Save",
-    stepDetective: "Detective Inquiry",
-    stepSniper: "Sniper Shot",
-    stepDieHard: "Die-Hard Inquiry",
-    skippedBadge: "Skipped",
-    selfSaveLimitNote: "Self-save used",
-    repeatSilenceNote: "Last night's target locked",
-    noBulletsNote: "No bullets left",
-    detectivePositive: "Thumbs Up — Mafia",
-    detectiveNegative: "Thumbs Down — Citizen",
-    detectiveGodfatherNote: "Godfather reads as Citizen",
-    dieHardToggleLabel: "Request eliminated roles at Dawn",
-    dieHardAnnouncement: "Shuffled roles out of the game:",
-    dieHardNoneOut: "No players eliminated yet.",
-    dawnPreviewTitle: "Dawn Summary",
-    dawnNoCasualties: "Silent night — nobody leaves at Dawn.",
-    dawnCasualtiesLabel: "Eliminated at Dawn:",
-    dawnCasualtiesHint: "Tap any player chip below to override for house rules:",
-    dawnSavedNote: (name, by) => `${name} was saved by ${by}.`,
-    dawnArmorNote: (name) => `${name}'s Die-Hard armor absorbed the shot.`,
-    dawnSilencedNote: (name) => `${name} is silenced for the upcoming Day.`,
-    dawnSniperBackfire: (sniperName, targetName) =>
-      `${sniperName} shot Citizen ${targetName} — Sniper leaves!`,
-    applyDawnBtn: (nextDay) => `Confirm Dawn & Start Day ${nextDay}`,
-    emptyLog: "Round events and night outcomes will appear here.",
-    logDayOut: (day, name, role) => `Day ${day}: ${name} (${role}) voted out.`,
-    logMayorVeto: (day, name) => `Day ${day}: Mayor (${name}) vetoed the vote.`,
-    logRestored: (name) => `${name} restored to the game.`,
+    stepDetective: "Detective",
+    stepSniper: "Sniper",
+    stepDieHard: "Die-Hard",
+    detectivePositive: "👍 Mafia",
+    detectiveNegative: "👎 Citizen",
+    detectiveGodfatherNote: "Godfather",
+    dieHardToggleLabel: "Eliminated Roles Inquiry",
+    dieHardNoneOut: "None out yet",
+    dawnPreviewTitle: "Dawn",
+    dawnNoCasualties: "No casualties",
+    dawnCasualtiesLabel: "Out:",
+    dawnSavedNote: (name, by) => `${name} saved (${by})`,
+    dawnArmorNote: (name) => `${name} armor hit`,
+    dawnSilencedNote: (name) => `🔇 ${name}`,
+    dawnSniperBackfire: (sniperName) => `${sniperName} misfired`,
+    applyDawnBtn: (nextDay) => `Start Day ${nextDay}`,
+    emptyLog: "No events yet",
+    logDayOut: (day, name, role) => `Day ${day}: ${name} (${role}) out`,
+    logMayorVeto: (day, name) => `Day ${day}: Mayor veto (${name})`,
+    logRestored: (name) => `${name} restored`,
     logNightSummary: (night, casualtiesText, notesText) =>
       `Night ${night}: ${casualtiesText}${notesText ? ` · ${notesText}` : ""}`,
-    logNobodyDied: "Silent night (no casualties)",
-    logEliminated: (names) => `Out at Dawn: ${names}`,
+    logNobodyDied: "No casualties",
+    logEliminated: (names) => `Out: ${names}`,
   },
   fa: {
     appTitle: "مافیا",
-    playersLabel: "تعداد بازیکنان",
-    autoBalancedBadge: "بهترین ترکیب",
-    customMixBadge: "ترکیب دستی",
-    resetToBestBtn: "چیدمان استاندارد",
-    guideBtn: "راهنمای ترکیب",
-    guideSheetTitle: "راهنمای ترکیب (۵ تا ۱۵ نفر)",
-    guideSheetSub:
-      "بر اساس ریاضیات تعادل بازی و استاندارد شب‌های مافیا / کلاسیک. برای انتخاب روی هر ردیف بزنید.",
+    playersLabel: "بازیکنان",
+    resetToBestBtn: "استاندارد",
+    guideBtn: "راهنما",
+    guideSheetTitle: "ترکیب‌ها (۵ تا ۱۵)",
     loadLineupBtn: "انتخاب",
     activeLineupBtn: "فعال",
     playerNamesBtn: "نام‌ها",
     namesModalTitle: "نام بازیکنان",
-    namesModalHint:
-      "اختیاری — برای دست‌های بعد ذخیره می‌شود. در صورت خالی بودن شماره صندلی نمایش داده می‌شود.",
-    clearNames: "پاک کردن همه",
+    clearNames: "پاک کردن",
     doneBtn: "تأیید",
-    closeBtn: "بستن",
     playerPlaceholder: (num) => `بازیکن ${toFaDigits(num)}`,
-    mafiaSection: "تیم مافیا",
-    townSection: "تیم شهروند",
+    mafiaSection: "مافیا",
+    townSection: "شهروند",
     mafiaShort: "مافیا",
     townShort: "شهروند",
-    balanceNeedMafia: "حداقل ۱ نقش مافیا انتخاب کنید",
-    balanceNeedTownMajority: "شهروندان باید بیشتر از مافیا باشند",
-    balanceMinPlayers: "حداقل ۴ بازیکن لازم است",
+    balanceNeedMafia: "حداقل ۱ مافیا",
+    balanceNeedTownMajority: "شهروند بیشتر از مافیا باشد",
+    balanceMinPlayers: "حداقل ۴ نفر",
     balanceReady: (m, t) => `${toFaDigits(m)} مافیا · ${toFaDigits(t)} شهروند`,
-    dealCta: (n) => `توزیع ${toFaDigits(n)} کارت نقش`,
-    seatLabel: (n) => `صندلی ${toFaDigits(n)}`,
-    dealingStep: (idx, total) => `${toFaDigits(idx)} از ${toFaDigits(total)}`,
+    dealCta: (n) => `توزیع ${toFaDigits(n)} کارت`,
+    seatLabel: (n) => `#${toFaDigits(n)}`,
+    dealingStep: (idx, total) => `${toFaDigits(idx)} / ${toFaDigits(total)}`,
     exitBtn: "خروج",
-    confirmAbortTitle: "پایان بازی فعلی؟",
-    confirmAbortBody: "تمام نقش‌های توزیع‌شده و گزارش بازی پاک می‌شود.",
-    confirmYes: "پایان بازی",
+    confirmAbortTitle: "پایان بازی؟",
+    confirmYes: "پایان",
     confirmCancel: "انصراف",
-    passDeviceTo: "گوشی را بدهید به",
-    tapCardPrompt: "برای دیدن محرمانه نقش خود روی کارت بزنید",
-    revealButton: "نمایش نقش من",
-    secretKeepHidden: "نقش را به خاطر بسپارید و پیش از دادن گوشی پنهان کنید",
-    teamMafiaBadge: "تیم مافیا",
-    teamTownBadge: "تیم شهروند",
-    hideAndPassTo: (nextName) => `پنهان کردن و دادن به ${nextName}`,
-    hideAndFinish: "پنهان کردن و پایان توزیع",
-    gameReadyTitle: "نقش‌ها پخش شد",
-    gameReadySubtitle: "تمام هویت‌ها پنهان هستند",
+    passDeviceTo: "بدهید به",
+    revealButton: "نمایش نقش",
+    teamMafiaBadge: "مافیا",
+    teamTownBadge: "شهروند",
+    hideAndPassTo: (nextName) => `نفر بعد · ${nextName}`,
+    hideAndFinish: "پایان توزیع",
+    gameReadyTitle: "آماده شروع",
     playersStat: "بازیکنان",
-    lineupSummary: "نقش‌های حاضر در بازی",
-    handoffTitle: "گوشی را به گرداننده بدهید",
-    handoffNotice:
-      "برای باز کردن پنل گرداننده دکمه زیر را نگه دارید. با لمس عادی باز نمی‌شود.",
-    holdToUnlock: "نگه دارید: پنل گرداننده",
+    lineupSummary: "نقش‌ها",
+    holdToUnlock: "نگه دارید: گرداننده",
     holdingUnlock: "نگه دارید…",
-    redealSame: "توزیع دوباره",
-    editSetup: "ویرایش ترکیب",
-    confirmRedealTitle: "توزیع مجدد همین ترکیب؟",
-    confirmRedealBody: "نقش‌ها دوباره بُر خورده و از صندلی ۱ پخش می‌شوند.",
+    redealSame: "توزیع مجدد",
+    editSetup: "ترکیب",
+    confirmRedealTitle: "توزیع مجدد؟",
     confirmRedealYes: "توزیع مجدد",
-    godTitle: "پنل گرداننده",
     dayPhase: (r) => `روز ${toFaDigits(r)}`,
     nightPhase: (r) => `شب ${toFaDigits(r)}`,
     lockPanel: "قفل",
@@ -632,62 +467,50 @@ export const UI_TEXT = {
     filterMafia: "مافیا",
     filterTown: "شهروند",
     outBadge: "خارج",
-    markOutVote: "خروج با رأی",
+    markOutVote: "حذف",
     revivePlayer: "بازگشت",
-    armorIntact: "زره سالم",
-    armorBroken: "زره شکسته",
-    selfSaveReady: "نجات خود: دارد",
-    selfSaveUsed: "نجات خود: زده",
-    vetoReady: "وتو آماده",
-    vetoUsed: "وتو استفاده شد",
-    silencedToday: "🔇 ساکت امروز",
-    bulletsLeft: (n) => `${toFaDigits(n)} تیر`,
+    armorIntact: "زره",
+    armorBroken: "بی‌زره",
+    selfSaveReady: "نجات خود",
+    selfSaveUsed: "نجات زده",
+    vetoReady: "وتو",
+    vetoUsed: "وتو زده",
+    silencedToday: "🔇 ساکت",
+    bulletsLeft: (n) => `${toFaDigits(n)} 🎯`,
     inquiriesLeft: (used, max) => `استعلام ${toFaDigits(used)}/${toFaDigits(max)}`,
-    renameSeatTitle: "تغییر نام بازیکن",
+    renameSeatTitle: "بازیکن",
     saveBtn: "ذخیره",
-    townWinsTitle: "پیروزی شهروندان!",
-    townWinsDesc: "تمام اعضای مافیا از بازی خارج شدند.",
-    mafiaWinsTitle: "پیروزی مافیا!",
-    mafiaWinsParity: "تعداد مافیا و شهروند برابر شد.",
-    mafiaWinsHandshake: "روز بیعت (۱ به ۱) — پیروزی مافیا.",
-    chaosBanner: "روز فینال / کی‌آس (۱ مافیا و ۲ شهروند)",
-    nightHeader: (r) => `نوبت‌های شب ${toFaDigits(r)}`,
-    nightSub: "در هر بخش روی نام هدف بزنید. برای لغو دوباره روی همان نام بزنید.",
+    townWinsTitle: "برد شهروند",
+    mafiaWinsTitle: "برد مافیا",
+    chaosBanner: "فینال ۳ نفره (کی‌آس)",
     stepMafiaShot: "شلیک مافیا",
-    stepLecterSave: "نجات دکتر لکتر",
+    stepLecterSave: "نجات لکتر",
     stepSilencer: "سکوت ناتاشا",
-    stepDoctorSave: "نجات دکتر شهر",
-    stepDetective: "استعلام کارآگاه",
-    stepSniper: "شلیک اسنایپر",
-    stepDieHard: "استعلام جان‌سخت",
-    skippedBadge: "رد شد",
-    selfSaveLimitNote: "نجات خود استفاده شده",
-    repeatSilenceNote: "هدف دیشب قفل است",
-    noBulletsNote: "تیر تمام شده",
-    detectivePositive: "استعلام مثبت — مافیا 👍",
-    detectiveNegative: "استعلام منفی — شهروند 👎",
-    detectiveGodfatherNote: "پدرخوانده استعلام شهروند دارد",
-    dieHardToggleLabel: "درخواست اعلام نقش‌های خارج‌شده در صبح",
-    dieHardAnnouncement: "نقش‌های خارج‌شده (بُرخورده):",
-    dieHardNoneOut: "هنوز کسی خارج نشده است.",
-    dawnPreviewTitle: "نتیجه صبح",
-    dawnNoCasualties: "شب بدون کشته — کسی خارج نمی‌شود.",
-    dawnCasualtiesLabel: "خروجی صبح:",
-    dawnCasualtiesHint: "در صورت نیاز برای قوانین جمع خودتان تغییر دهید:",
-    dawnSavedNote: (name, by) => `${name} توسط ${by} نجات یافت.`,
-    dawnArmorNote: (name) => `زره جان‌سخت (${name}) شلیک را دفع کرد.`,
-    dawnSilencedNote: (name) => `${name} در روز پیش‌رو ساکت است.`,
-    dawnSniperBackfire: (sniperName, targetName) =>
-      `${sniperName} به شهروند (${targetName}) شلیک کرد — خروج اسنایپر!`,
-    applyDawnBtn: (nextDay) => `ثبت نتیجه و شروع روز ${toFaDigits(nextDay)}`,
-    emptyLog: "گزارش رأی‌گیری‌ها و شب‌های بازی اینجا ثبت می‌شود.",
-    logDayOut: (day, name, role) => `روز ${toFaDigits(day)}: ${name} (${role}) با رأی خارج شد.`,
-    logMayorVeto: (day, name) => `روز ${toFaDigits(day)}: شهردار (${name}) رأی‌گیری را ملغی کرد.`,
-    logRestored: (name) => `${name} به بازی بازگشت.`,
+    stepDoctorSave: "نجات دکتر",
+    stepDetective: "کارآگاه",
+    stepSniper: "حرفه‌ای",
+    stepDieHard: "جان‌سخت",
+    detectivePositive: "👍 مافیا",
+    detectiveNegative: "👎 شهروند",
+    detectiveGodfatherNote: "پدرخوانده",
+    dieHardToggleLabel: "استعلام نقش‌های خارج‌شده",
+    dieHardNoneOut: "بدون خروجی",
+    dawnPreviewTitle: "نتیجه شب",
+    dawnNoCasualties: "بدون کشته",
+    dawnCasualtiesLabel: "خروجی:",
+    dawnSavedNote: (name, by) => `نجات ${name} (${by})`,
+    dawnArmorNote: (name) => `زره ${name}`,
+    dawnSilencedNote: (name) => `🔇 ${name}`,
+    dawnSniperBackfire: (sniperName) => `خطای ${sniperName}`,
+    applyDawnBtn: (nextDay) => `شروع روز ${toFaDigits(nextDay)}`,
+    emptyLog: "گزارشی ثبت نشده",
+    logDayOut: (day, name, role) => `روز ${toFaDigits(day)}: حذف ${name} (${role})`,
+    logMayorVeto: (day, name) => `روز ${toFaDigits(day)}: وتو شهردار (${name})`,
+    logRestored: (name) => `بازگشت ${name}`,
     logNightSummary: (night, casualtiesText, notesText) =>
       `شب ${toFaDigits(night)}: ${casualtiesText}${notesText ? ` · ${notesText}` : ""}`,
-    logNobodyDied: "شب بدون کشته",
-    logEliminated: (names) => `خروجی صبح: ${names}`,
+    logNobodyDied: "بدون کشته",
+    logEliminated: (names) => `خروجی: ${names}`,
   },
 };
 
@@ -718,7 +541,8 @@ export function getRolePrimaryTitle(roleKey, lang) {
 export function getRoleSecondaryTitle(roleKey, lang) {
   const def = ROLE_DEFINITIONS[roleKey];
   if (!def) return "";
-  return lang === "fa" ? def.en : def.fa;
+  // Show Persian subtitle in English mode; keep Persian mode clean without duplicate English
+  return lang === "fa" ? "" : def.fa;
 }
 
 export function getRoleDescription(roleKey, lang) {
@@ -735,7 +559,7 @@ export function summarizeConfigRoles(config, lang) {
     const title = getRolePrimaryTitle(key, lang);
     parts.push(cnt > 1 ? `${title} ×${formatNum(cnt, lang)}` : title);
   });
-  return parts.join(lang === "fa" ? "، " : ", ");
+  return parts.join(lang === "fa" ? " · " : " · ");
 }
 
 export function secureShuffle(items) {
@@ -938,7 +762,7 @@ export function computeNightPreview(players, draft, lang) {
     const targetName = getPlayerDisplayName(sniperTarget, lang);
     if (sniperTarget.team === "town") {
       suggestedCasualtyIds.add(sniperPlayer.id);
-      notes.push(t.dawnSniperBackfire(sniperName, targetName));
+      notes.push(t.dawnSniperBackfire(sniperName));
     } else {
       if (lecterSave && lecterSave.id === sniperTarget.id) {
         notes.push(

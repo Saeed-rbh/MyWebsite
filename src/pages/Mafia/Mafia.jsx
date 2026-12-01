@@ -93,33 +93,30 @@ const Mafia = () => {
     Array.isArray(initialSaved?.gameLog) ? initialSaved.gameLog : []
   );
 
-  // Mobile-friendly bottom sheets & dialogs
   const [roleInfoSheetKey, setRoleInfoSheetKey] = useState(null);
   const [isNamesSheetOpen, setIsNamesSheetOpen] = useState(false);
   const [isGuideSheetOpen, setIsGuideSheetOpen] = useState(false);
-  const [confirmModal, setConfirmModal] = useState(null); // null | 'abort' | 'redeal' | 'setup'
+  const [confirmModal, setConfirmModal] = useState(null);
   const [renameTargetPlayer, setRenameTargetPlayer] = useState(null);
   const [renameDraft, setRenameDraft] = useState("");
 
-  // 3D Card dealing state
   const [isFlipped, setIsFlipped] = useState(false);
   const [showBackContent, setShowBackContent] = useState(false);
   const [canConfirmRole, setCanConfirmRole] = useState(false);
   const [isCardBusy, setIsCardBusy] = useState(false);
 
-  // Hold-to-unlock Moderator gate
   const [holdProgress, setHoldProgress] = useState(0);
   const holdRafRef = useRef(null);
   const holdStartRef = useRef(null);
 
-  // Moderator ("God's Eyes") state
-  const [godTab, setGodTab] = useState("roster"); // 'roster' | 'night' | 'log'
-  const [rosterFilter, setRosterFilter] = useState("all"); // 'all' | 'alive' | 'mafia' | 'town'
+  const [godTab, setGodTab] = useState("roster");
+  const [rosterFilter, setRosterFilter] = useState("all");
   const [nightDraft, setNightDraft] = useState(() => createEmptyNightDraft());
   const [manualCasualtyOverrides, setManualCasualtyOverrides] = useState({});
 
   const countStripRef = useRef(null);
   const timersRef = useRef([]);
+
   const queueTimer = useCallback((fn, delay) => {
     const id = window.setTimeout(() => {
       timersRef.current = timersRef.current.filter((item) => item !== id);
@@ -193,13 +190,8 @@ const Mafia = () => {
     () => isMatchingRecommended(rolesConfig),
     [rolesConfig]
   );
-  const currentRecommendation = useMemo(
-    () => getRecommendedLineupForCount(Math.max(5, teamCounts.total)),
-    [teamCounts.total]
-  );
   const winState = useMemo(() => evaluateWinState(players), [players]);
 
-  // Keep the active player-count pill centered in the horizontal strip
   useEffect(() => {
     if (gameState !== "setup" || !countStripRef.current) return;
     const activeChip = countStripRef.current.querySelector(
@@ -574,12 +566,12 @@ const Mafia = () => {
       UI_TEXT.en.logNightSummary(
         round,
         casualtiesTextEn,
-        nightPreviewEn.notes.join(" ")
+        nightPreviewEn.notes.join(" · ")
       ),
       UI_TEXT.fa.logNightSummary(
         round,
         casualtiesTextFa,
-        nightPreviewFa.notes.join(" ")
+        nightPreviewFa.notes.join(" · ")
       )
     );
 
@@ -646,6 +638,7 @@ const Mafia = () => {
     if (!roleInfoSheetKey) return null;
     const def = ROLE_DEFINITIONS[roleInfoSheetKey];
     if (!def) return null;
+    const secondary = getRoleSecondaryTitle(roleInfoSheetKey, lang);
 
     return (
       <div
@@ -665,7 +658,7 @@ const Mafia = () => {
             </div>
             <div className="sheet-role-titles">
               <h3>{getRolePrimaryTitle(roleInfoSheetKey, lang)}</h3>
-              <span>{getRoleSecondaryTitle(roleInfoSheetKey, lang)}</span>
+              {secondary && <span>{secondary}</span>}
             </div>
             <button
               type="button"
@@ -709,15 +702,12 @@ const Mafia = () => {
             </button>
           </div>
 
-          <p className="sheet-subhint">{t.guideSheetSub}</p>
-
           <div className="sheet-scroll-body">
             <div className="guide-rows-list">
               {PLAYER_COUNT_PILLS.map((count) => {
                 const entry = RECOMMENDED_LINEUPS[count];
                 const counts = getTeamCounts(entry.config);
-                const isActive =
-                  isBestMix && teamCounts.total === count;
+                const isActive = isBestMix && teamCounts.total === count;
 
                 return (
                   <button
@@ -734,9 +724,15 @@ const Mafia = () => {
                         <span className="guide-num-pill">
                           {formatNum(count, lang)}
                         </span>
-                        <strong>
-                          {lang === "fa" ? entry.tagFa : entry.tagEn}
-                        </strong>
+                        <div className="guide-mini-counts">
+                          <span className="gmc-mafia">
+                            {formatNum(counts.mafia, lang)} {t.mafiaShort}
+                          </span>
+                          <span>·</span>
+                          <span className="gmc-town">
+                            {formatNum(counts.town, lang)} {t.townShort}
+                          </span>
+                        </div>
                       </div>
 
                       <span
@@ -749,20 +745,6 @@ const Mafia = () => {
                     <p className="guide-roles-line">
                       {summarizeConfigRoles(entry.config, lang)}
                     </p>
-
-                    <p className="guide-why-line">
-                      {lang === "fa" ? entry.whyFa : entry.whyEn}
-                    </p>
-
-                    <div className="guide-mini-counts">
-                      <span className="gmc-mafia">
-                        {formatNum(counts.mafia, lang)} {t.mafiaShort}
-                      </span>
-                      <span>·</span>
-                      <span className="gmc-town">
-                        {formatNum(counts.town, lang)} {t.townShort}
-                      </span>
-                    </div>
                   </button>
                 );
               })}
@@ -812,8 +794,6 @@ const Mafia = () => {
               {t.doneBtn}
             </button>
           </div>
-
-          <p className="sheet-subhint">{t.namesModalHint}</p>
 
           <div className="sheet-scroll-body">
             <div className="grouped-inputs-list">
@@ -896,7 +876,6 @@ const Mafia = () => {
           onClick={(e) => e.stopPropagation()}
         >
           <h3>{isRedeal ? t.confirmRedealTitle : t.confirmAbortTitle}</h3>
-          <p>{isRedeal ? t.confirmRedealBody : t.confirmAbortBody}</p>
           <div className="alert-actions">
             <button
               type="button"
@@ -930,7 +909,6 @@ const Mafia = () => {
     const isSelected = (rolesConfig[roleKey] || 0) > 0;
     const primary = getRolePrimaryTitle(roleKey, lang);
     const secondary = getRoleSecondaryTitle(roleKey, lang);
-    const shortHint = lang === "fa" ? def.shortFa : def.shortEn;
 
     return (
       <div
@@ -956,8 +934,7 @@ const Mafia = () => {
           </div>
           <div className="role-tile-text">
             <span className="rt-primary">{primary}</span>
-            <span className="rt-secondary">{secondary}</span>
-            <span className="rt-hint">{shortHint}</span>
+            {secondary && <span className="rt-secondary">{secondary}</span>}
           </div>
         </button>
 
@@ -994,7 +971,7 @@ const Mafia = () => {
           </span>
           <div className="stepper-titles">
             <span className="st-primary">{primary}</span>
-            <span className="st-secondary">{secondary}</span>
+            {secondary && <span className="st-secondary">{secondary}</span>}
           </div>
         </button>
 
@@ -1033,18 +1010,8 @@ const Mafia = () => {
       .slice(0, teamCounts.total)
       .filter((n) => n && n.trim()).length;
 
-    const recTag =
-      lang === "fa"
-        ? currentRecommendation.tagFa
-        : currentRecommendation.tagEn;
-    const recWhy =
-      lang === "fa"
-        ? currentRecommendation.whyFa
-        : currentRecommendation.whyEn;
-
     return (
       <div className="mafia-screen setup-screen">
-        {/* Liquid Glass Top Toolbar */}
         <header className="glass-topbar">
           <div className="topbar-brand">
             <img src={mafiaLogo} alt="" className="brand-avatar" />
@@ -1070,23 +1037,29 @@ const Mafia = () => {
           </div>
         </header>
 
-        {/* Scrollable Content Layer */}
         <div className="screen-scroll-content setup-scroll">
-          {/* Smart Auto-Balanced Player Count Card */}
           <section className="hero-count-card">
             <div className="hero-count-top">
               <div className="hero-count-labels">
-                <div className="hc-title-row">
-                  <span className="hc-title">{t.playersLabel}</span>
-                  <span
-                    className={`mix-mode-pill ${
-                      isBestMix ? "is-best" : "is-custom"
-                    }`}
+                <span className="hc-title">{t.playersLabel}</span>
+                <div className="rec-actions-row">
+                  <button
+                    type="button"
+                    className="inline-link-pill"
+                    onClick={() => setIsGuideSheetOpen(true)}
                   >
-                    {isBestMix ? `✦ ${t.autoBalancedBadge}` : t.customMixBadge}
-                  </span>
+                    {t.guideBtn}
+                  </button>
+                  {!isBestMix && teamCounts.total >= 5 && (
+                    <button
+                      type="button"
+                      className="inline-link-pill accent"
+                      onClick={() => selectRecommendedCount(teamCounts.total)}
+                    >
+                      {t.resetToBestBtn}
+                    </button>
+                  )}
                 </div>
-                <span className="hc-tag">{recTag}</span>
               </div>
 
               <div className="touch-stepper hero-stepper">
@@ -1114,7 +1087,6 @@ const Mafia = () => {
               </div>
             </div>
 
-            {/* Scrollable 5..15 Player Count Strip */}
             <div
               ref={countStripRef}
               className="counts-scroll-strip"
@@ -1135,32 +1107,8 @@ const Mafia = () => {
                 </button>
               ))}
             </div>
-
-            {/* Balance Rationale & Quick Guide / Reset Actions */}
-            <div className="rec-rationale-bar">
-              <p className="rec-why-text">{recWhy}</p>
-              <div className="rec-actions-row">
-                <button
-                  type="button"
-                  className="inline-link-pill"
-                  onClick={() => setIsGuideSheetOpen(true)}
-                >
-                  {t.guideBtn}
-                </button>
-                {!isBestMix && teamCounts.total >= 5 && (
-                  <button
-                    type="button"
-                    className="inline-link-pill accent"
-                    onClick={() => selectRecommendedCount(teamCounts.total)}
-                  >
-                    {t.resetToBestBtn}
-                  </button>
-                )}
-              </div>
-            </div>
           </section>
 
-          {/* Mafia Team Section */}
           <section className="team-block">
             <div className="section-heading heading-mafia">
               <div className="sh-left">
@@ -1176,7 +1124,6 @@ const Mafia = () => {
             {renderStepperRow("simpleMafia")}
           </section>
 
-          {/* Town Team Section */}
           <section className="team-block">
             <div className="section-heading heading-town">
               <div className="sh-left">
@@ -1193,7 +1140,6 @@ const Mafia = () => {
           </section>
         </div>
 
-        {/* Floating Liquid Glass Bottom Action Bar */}
         <footer className="glass-bottom-bar">
           <div className={`bottom-balance-strip tone-${setupValidation.tone}`}>
             <span className="balance-text">{setupValidation.reason}</span>
@@ -1230,12 +1176,12 @@ const Mafia = () => {
 
     const total = players.length;
     const displayName = getPlayerDisplayName(currentPlayer, lang);
-    const hasCustomName = Boolean((currentPlayer.name || "").trim());
     const isLastPlayer = currentPlayerIndex + 1 >= total;
     const nextPlayer = !isLastPlayer ? players[currentPlayerIndex + 1] : null;
     const nextDisplayName = nextPlayer
       ? getPlayerDisplayName(nextPlayer, lang)
       : "";
+    const secondaryTitle = getRoleSecondaryTitle(currentPlayer.roleKey, lang);
 
     return (
       <div className="mafia-screen dealing-screen">
@@ -1274,7 +1220,6 @@ const Mafia = () => {
         <div className="card-deal-stage">
           <div className="card-perspective">
             <div className={`playing-card ${isFlipped ? "flipped" : ""}`}>
-              {/* FRONT FACE */}
               <div
                 className="playing-card-face card-front"
                 role="button"
@@ -1299,12 +1244,6 @@ const Mafia = () => {
                   <div className="card-front-hero">
                     <span className="pass-eyebrow">{t.passDeviceTo}</span>
                     <h2 className="dealing-player-name">{displayName}</h2>
-                    {hasCustomName && (
-                      <span className="dealing-seat-sub">
-                        {t.playerPlaceholder(currentPlayer.id)}
-                      </span>
-                    )}
-                    <p className="dealing-tap-instruction">{t.tapCardPrompt}</p>
                   </div>
 
                   <button
@@ -1320,7 +1259,6 @@ const Mafia = () => {
                 </div>
               </div>
 
-              {/* BACK FACE */}
               <div
                 className="playing-card-face card-back"
                 aria-hidden={!isFlipped}
@@ -1345,15 +1283,15 @@ const Mafia = () => {
                       <h2 className="revealed-role-title">
                         {getRolePrimaryTitle(currentPlayer.roleKey, lang)}
                       </h2>
-                      <span className="revealed-role-sub">
-                        {getRoleSecondaryTitle(currentPlayer.roleKey, lang)}
-                      </span>
+                      {secondaryTitle && (
+                        <span className="revealed-role-sub">
+                          {secondaryTitle}
+                        </span>
+                      )}
 
                       <div className="revealed-ability-card">
                         <p>{getRoleDescription(currentPlayer.roleKey, lang)}</p>
                       </div>
-
-                      <p className="memorize-caption">{t.secretKeepHidden}</p>
                     </div>
 
                     <button
@@ -1395,7 +1333,6 @@ const Mafia = () => {
             <img src={mafiaLogo} alt="" className="brand-avatar" />
             <div className="brand-heading">
               <h1>{t.gameReadyTitle}</h1>
-              <p className="brand-sub">{t.gameReadySubtitle}</p>
             </div>
           </div>
           {renderLangSwitch()}
@@ -1433,11 +1370,6 @@ const Mafia = () => {
                 </span>
               ))}
             </div>
-          </section>
-
-          <section className="moderator-handoff-card">
-            <h3>{t.handoffTitle}</h3>
-            <p>{t.handoffNotice}</p>
           </section>
         </div>
 
@@ -1500,7 +1432,6 @@ const Mafia = () => {
       return (
         <div className="status-banner banner-town">
           <strong>{t.townWinsTitle}</strong>
-          <span>{t.townWinsDesc}</span>
         </div>
       );
     }
@@ -1508,11 +1439,6 @@ const Mafia = () => {
       return (
         <div className="status-banner banner-mafia">
           <strong>{t.mafiaWinsTitle}</strong>
-          <span>
-            {winState.reason === "handshake"
-              ? t.mafiaWinsHandshake
-              : t.mafiaWinsParity}
-          </span>
         </div>
       );
     }
@@ -1557,6 +1483,7 @@ const Mafia = () => {
         <div className="roster-cards-list">
           {filtered.map((player) => {
             const displayName = getPlayerDisplayName(player, lang);
+            const secondaryRole = getRoleSecondaryTitle(player.roleKey, lang);
             const hasResources =
               player.silencedToday ||
               player.roleKey === "dieHard" ||
@@ -1595,7 +1522,7 @@ const Mafia = () => {
                       <strong>
                         {getRolePrimaryTitle(player.roleKey, lang)}
                       </strong>
-                      <em>{getRoleSecondaryTitle(player.roleKey, lang)}</em>
+                      {secondaryRole && <em>{secondaryRole}</em>}
                     </span>
                   </button>
 
@@ -1733,12 +1660,6 @@ const Mafia = () => {
 
     return (
       <div className="god-view-stack">
-        <div className="night-header-box">
-          <h3>{t.nightHeader(round)}</h3>
-          <p>{t.nightSub}</p>
-        </div>
-
-        {/* 1. Mafia Night Shot */}
         {aliveMafia.length > 0 && (
           <section className="night-card">
             <div className="night-card-head">
@@ -1746,9 +1667,6 @@ const Mafia = () => {
                 <RoleIcon roleKey="godfather" size={18} />
                 <span>{t.stepMafiaShot}</span>
               </div>
-              {!nightDraft.mafiaTargetId && (
-                <span className="nc-meta">{t.skippedBadge}</span>
-              )}
             </div>
             {renderTargetChipGroup(
               alivePlayers,
@@ -1758,7 +1676,6 @@ const Mafia = () => {
           </section>
         )}
 
-        {/* 2. Dr. Lecter Save */}
         {lecter && (
           <section className="night-card">
             <div className="night-card-head">
@@ -1766,9 +1683,6 @@ const Mafia = () => {
                 <RoleIcon roleKey="drLecter" size={18} />
                 <span>{t.stepLecterSave}</span>
               </div>
-              <span className="nc-meta">
-                {lecter.selfSaveUsed ? t.selfSaveLimitNote : ""}
-              </span>
             </div>
             {renderTargetChipGroup(
               aliveMafia,
@@ -1779,7 +1693,6 @@ const Mafia = () => {
           </section>
         )}
 
-        {/* 3. Natasha / Silencer */}
         {silencer && (
           <section className="night-card">
             <div className="night-card-head">
@@ -1787,9 +1700,6 @@ const Mafia = () => {
                 <RoleIcon roleKey="silencer" size={18} />
                 <span>{t.stepSilencer}</span>
               </div>
-              {lastSilencedId && (
-                <span className="nc-meta">{t.repeatSilenceNote}</span>
-              )}
             </div>
             {renderTargetChipGroup(
               alivePlayers,
@@ -1800,7 +1710,6 @@ const Mafia = () => {
           </section>
         )}
 
-        {/* 4. Town Doctor Save */}
         {doctor && (
           <section className="night-card">
             <div className="night-card-head">
@@ -1808,9 +1717,6 @@ const Mafia = () => {
                 <RoleIcon roleKey="doctor" size={18} />
                 <span>{t.stepDoctorSave}</span>
               </div>
-              <span className="nc-meta">
-                {doctor.selfSaveUsed ? t.selfSaveLimitNote : ""}
-              </span>
             </div>
             {renderTargetChipGroup(
               alivePlayers,
@@ -1821,7 +1727,6 @@ const Mafia = () => {
           </section>
         )}
 
-        {/* 5. Detective Inquiry */}
         {detective && (
           <section className="night-card">
             <div className="night-card-head">
@@ -1857,30 +1762,23 @@ const Mafia = () => {
           </section>
         )}
 
-        {/* 6. Sniper Shot */}
-        {sniper && (
+        {sniper && sniper.bullets > 0 && (
           <section className="night-card">
             <div className="night-card-head">
               <div className="nc-title">
                 <RoleIcon roleKey="sniper" size={18} />
                 <span>{t.stepSniper}</span>
               </div>
-              <span className="nc-meta">
-                {sniper.bullets > 0
-                  ? t.bulletsLeft(sniper.bullets)
-                  : t.noBulletsNote}
-              </span>
+              <span className="nc-meta">{t.bulletsLeft(sniper.bullets)}</span>
             </div>
-            {sniper.bullets > 0 &&
-              renderTargetChipGroup(
-                alivePlayers.filter((p) => p.id !== sniper.id),
-                nightDraft.sniperTargetId,
-                "sniperTargetId"
-              )}
+            {renderTargetChipGroup(
+              alivePlayers.filter((p) => p.id !== sniper.id),
+              nightDraft.sniperTargetId,
+              "sniperTargetId"
+            )}
           </section>
         )}
 
-        {/* 7. Die-Hard Inquiry */}
         {dieHard && (
           <section className="night-card">
             <div className="night-card-head">
@@ -1910,7 +1808,6 @@ const Mafia = () => {
 
             {nightDraft.dieHardInquire && (
               <div className="diehard-roles-callout">
-                <p>{t.dieHardAnnouncement}</p>
                 {shuffledEliminatedRoleKeys.length === 0 ? (
                   <em>{t.dieHardNoneOut}</em>
                 ) : (
@@ -1931,7 +1828,6 @@ const Mafia = () => {
           </section>
         )}
 
-        {/* Dawn Resolution Card */}
         <section className="dawn-summary-card">
           <h4>{t.dawnPreviewTitle}</h4>
 
@@ -1959,7 +1855,6 @@ const Mafia = () => {
                   .join(lang === "fa" ? "، " : ", ")}`}
           </p>
 
-          <span className="dawn-subhint">{t.dawnCasualtiesHint}</span>
           <div className="target-chips-wrap">
             {alivePlayers.map((p) => {
               const markedOut = effectiveCasualtyIds.includes(p.id);
