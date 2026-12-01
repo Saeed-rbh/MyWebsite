@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { useSpring, animated } from "react-spring";
 
 import { useSelector } from "react-redux";
@@ -12,6 +12,7 @@ import { useDispatch } from "react-redux";
 import { updateMenu, updateCurrentPage } from "../../actions/Actions";
 import FooterLattice from "./FooterLattice";
 import FooterHoverIcon from "./FooterHoverIcon";
+import FooterLiquidGlass from "./FooterLiquidGlass";
 import { PopupModal } from "react-calendly";
 import { backgroundBehind, throughGlass, readableText } from "./footerContrast";
 
@@ -28,6 +29,8 @@ const Footer = ({ accent = "#d49d81" }) => {
   const [screenWidth, setScreenWidth] = useState(window.innerWidth);
   const [isCalendlyOpen, setIsCalendlyOpen] = useState(false);
   const [isScrollHidden, setIsScrollHidden] = useState(false);
+  const [liquidGlassReady, setLiquidGlassReady] = useState(false);
+  const handleLiquidReady = useCallback((ready) => setLiquidGlassReady(ready), []);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
@@ -70,7 +73,9 @@ const Footer = ({ accent = "#d49d81" }) => {
   }, [location.pathname, isMenuOpen, isCalendlyOpen, visibility]);
 
   const footerHiddenClass = isScrollHidden ? ' footer-scroll-hidden' : '';
-  const profileGlassClass = /^\/AcademicCV\/?$/i.test(location.pathname) ? ' footer-profile-glass' : '';
+  const isProfileRoute = /^\/AcademicCV\/?$/i.test(location.pathname);
+  const profileGlassClass = isProfileRoute ? ' footer-profile-glass' : '';
+  const glassTheme = accent === "#0645ee" ? "cfe" : isProfileRoute ? "profile" : "dark";
 
   const navigateTo = (path) => {
     dispatch(updateCurrentPage(path));
@@ -168,7 +173,21 @@ const Footer = ({ accent = "#d49d81" }) => {
   return (
     visibility && (
       <>
-      <div ref={glassRef} className={`HomePage-M-T-F HomeLandingFooter footer-glass-layer${footerHiddenClass}${profileGlassClass}`} aria-hidden="true">
+      <FooterLiquidGlass
+        glassRootRef={glassRef}
+        inkRootRef={inkRef}
+        theme={glassTheme}
+        isMobile={mobileFooter}
+        hidden={isScrollHidden || isMenuOpen}
+        pathname={location.pathname}
+        onReadyChange={handleLiquidReady}
+      />
+      <div
+        ref={glassRef}
+        data-liquid-glass={liquidGlassReady ? "ready" : undefined}
+        className={`HomePage-M-T-F HomeLandingFooter footer-glass-layer${footerHiddenClass}${profileGlassClass}`}
+        aria-hidden="true"
+      >
         <animated.div className="HomeConsole" style={{ ...contactInfoOpenSpring,
           "--footer-pill-width": contactInfoOpenSpring.width.to(value => `${value}px`),
           "--footer-pill-height": contactInfoOpenSpring.height.to(value => `${value}px`),
@@ -178,7 +197,13 @@ const Footer = ({ accent = "#d49d81" }) => {
           transform: actionPillSpring.separation.to(value => `translate3d(${-46 * (1 - value)}px, 0, 0) scale(${.82 + .18 * value}, ${.78 + .22 * value})`),
         }} />}
       </div>
-      <div ref={inkRef} className={`HomePage-M-T-F HomeLandingFooter footer-ink-layer${footerHiddenClass}`} inert={isMenuOpen || isScrollHidden ? true : undefined} aria-hidden={isScrollHidden || undefined}>
+      <div
+        ref={inkRef}
+        data-liquid-glass={liquidGlassReady ? "ready" : undefined}
+        className={`HomePage-M-T-F HomeLandingFooter footer-ink-layer${footerHiddenClass}`}
+        inert={isMenuOpen || isScrollHidden ? true : undefined}
+        aria-hidden={isScrollHidden || undefined}
+      >
         <PopupModal
           url="https://calendly.com/arabha-yorku/30min"
           onModalClose={() => setIsCalendlyOpen(false)}

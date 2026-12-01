@@ -51,7 +51,7 @@ function AppContent({ onRouteReady, introComplete }) {
 
   const isCommercialization = normalizedPath.replace(/\/$/, '') === '/venture';
   const isWorkStoryPage = normalizedPath === '/R&D-Portfolio' || normalizedPath === '/work-story';
-  const isMafia = normalizedPath === '/Mafia';
+  const isMafia = normalizedPath.replace(/\/$/, '').toLowerCase() === '/mafia';
 
   return (
     <div className="App" data-site-theme={isCommercialization ? "cfe" : "dark"}>
@@ -61,10 +61,10 @@ function AppContent({ onRouteReady, introComplete }) {
       {/* Floating carbon lattice — root-level so z-index works correctly */}
       {visibility && !isWorkStoryPage && !isMafia && <BackgroundLattice theme={isCommercialization ? "light" : "dark"} />}
       {/* Show Mouse on desktop dark portfolio routes */}
-      {visibility && !isCommercialization && <Mouse />}
+      {visibility && !isCommercialization && !isMafia && <Mouse />}
 
       {/* Use one shared header and menu across the public portfolio pages. */}
-      {visibility && introComplete && (
+      {visibility && introComplete && !isMafia && (
         <div
           role={isMenuOpen ? "dialog" : undefined}
           aria-modal={isMenuOpen ? true : undefined}
@@ -74,7 +74,7 @@ function AppContent({ onRouteReady, introComplete }) {
           <Menu />
         </div>
       )}
-      {visibility && introComplete && <Footer accent={isCommercialization ? "#0645ee" : "#d49d81"} />}
+      {visibility && introComplete && !isMafia && <Footer accent={isCommercialization ? "#0645ee" : "#d49d81"} />}
 
       <ErrorBoundary key={location.pathname} onError={onRouteReady}>
           <Suspense fallback={null}>
@@ -96,7 +96,8 @@ function AppContent({ onRouteReady, introComplete }) {
                   <Route path="/metrology" element={<Metrology />} />
                   <Route exact path="/Graphene" element={<Graphene />} />
                   <Route path="/graphene" element={<Navigate to="/Graphene" replace />} />
-                  <Route path="/Mafia" element={<Mafia />} />
+                  <Route caseSensitive path="/Mafia" element={<Mafia />} />
+                  <Route path="/mafia" element={<Navigate to="/Mafia" replace />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
                 <SiteMotionObserver />

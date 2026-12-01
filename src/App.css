@@ -221,6 +221,10 @@ html.site-document-exit .App {
   --menu-contact: #263f6c;
   --menu-glow: rgba(6, 69, 238, .07);
   --menu-hover: rgba(6, 69, 238, .07);
+  --menu-color-scheme: light;
+  --menu-scrollbar-thumb: rgba(49, 90, 165, .2);
+  --menu-scrollbar-thumb-hover: rgba(49, 90, 165, .34);
+  --menu-scrollbar-thumb-strong: rgba(6, 69, 238, .56);
   --chrome-text: #071337;
   --chrome-accent: #0645ee;
   --chrome-divider: #a2b0cc;
@@ -328,7 +332,20 @@ html.site-document-exit .App {
 /* Keep the existing glass and foreground layers independent. */
 .App .HomeLandingFooter.footer-glass-layer { z-index: 99; pointer-events: none; }
 .App .HomeLandingFooter.footer-glass-layer * { pointer-events: none !important; }
-.App .HomeLandingFooter.footer-ink-layer { mix-blend-mode: normal; }
+.App .HomeLandingFooter.footer-ink-layer { z-index: 101; mix-blend-mode: normal; }
+@media (max-width: 640px) {
+  .App .HomeLandingFooter.footer-ink-layer { z-index: 101; }
+}
+/* Let WebGL LiquidGlass supply blurred refraction + zRadius behind the original pill design. */
+.App .HomeLandingFooter.footer-glass-layer[data-liquid-glass="ready"] :is(.HomeConsole, .footer-action-pill) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.App .HomeLandingFooter.footer-ink-layer[data-liquid-glass="ready"] .footer-articles-panel {
+  background: rgba(23, 19, 17, .78);
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
 .App .HomeLandingFooter.footer-ink-layer :is(.HomeConsole, .footer-action-pill) {
   background: transparent !important;
   border-color: transparent !important;

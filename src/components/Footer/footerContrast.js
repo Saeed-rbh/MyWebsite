@@ -25,11 +25,41 @@ const parse = value => {
   return channels?.length >= 3 ? channels : [0, 0, 0, 0];
 };
 
+function splitGradientLayers(bgImage) {
+  if (!bgImage || bgImage === 'none') return [];
+  const layers = [];
+  let depth = 0, start = 0;
+  for (let i = 0; i < bgImage.length; i++) {
+    if (bgImage[i] === '(') depth++;
+    else if (bgImage[i] === ')') depth = Math.max(0, depth - 1);
+    else if (bgImage[i] === ',' && depth === 0) {
+      layers.push(bgImage.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  const tail = bgImage.slice(start).trim();
+  if (tail) layers.push(tail);
+  return layers;
+}
+
 export function backgroundBehind(x, y) {
-  const hit = document.elementsFromPoint(x, y).find(element => !element.closest('.HomeLandingFooter'));
+  const hit = document.elementsFromPoint(x, y).find(
+    element => !element.closest('.HomeLandingFooter, [data-liquid-glass-stage]')
+  );
   const ancestors = [];
   for (let node = hit; node; node = node.parentElement) ancestors.unshift(node);
-  return ancestors.reduce((color, element) => composite(parse(getComputedStyle(element).backgroundColor), color), WHITE);
+  return ancestors.reduce((color, element) => {
+    const style = getComputedStyle(element);
+    let next = composite(parse(style.backgroundColor), color);
+    const layers = splitGradientLayers(style.backgroundImage);
+    if (layers.length) {
+      const rect = element.getBoundingClientRect();
+      for (let i = layers.length - 1; i >= 0; i--) {
+        next = composite(gradientAt(layers[i], rect, x, y), next);
+      }
+    }
+    return next;
+  }, WHITE);
 }
 function gradientAt(image, rect, x, y) {
   const stops = [...image.matchAll(/(rgba?\([^)]+\)|transparent)(?:\s+([\d.]+)%)?/g)].map(match => ({

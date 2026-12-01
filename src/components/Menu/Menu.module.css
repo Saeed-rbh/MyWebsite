@@ -172,8 +172,70 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-padding-block: 8px;
+  color-scheme: var(--menu-color-scheme, dark);
+  scrollbar-width: thin;
+  scrollbar-color: var(--menu-scrollbar-thumb, rgba(212, 157, 129, .24)) transparent;
   padding: 8px max(var(--gutter), env(safe-area-inset-right))
     max(24px, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+}
+@supports selector(::-webkit-scrollbar) {
+  .content {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+}
+.content::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.content::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.content::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 10px max(18px, env(safe-area-inset-bottom));
+}
+.content::-webkit-scrollbar-thumb {
+  min-height: 40px;
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-color: var(--menu-scrollbar-thumb, rgba(212, 157, 129, .22));
+  background-clip: padding-box;
+  transition: background-color 260ms ease;
+}
+.content:hover::-webkit-scrollbar-thumb,
+.content:focus-within::-webkit-scrollbar-thumb {
+  background-color: var(--menu-scrollbar-thumb-hover, rgba(212, 157, 129, .36));
+}
+.content::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+  background-color: var(--menu-scrollbar-thumb-strong, rgba(212, 157, 129, .62));
+}
+.content::-webkit-scrollbar-thumb:active {
+  border-width: 2px;
+  background-color: var(--menu-accent, #d49d81);
+}
+.content::-webkit-scrollbar-corner {
+  background: transparent;
+}
+.overlay[data-state='closing'] .content {
+  scrollbar-color: transparent transparent;
+}
+.overlay[data-state='closing'] .content::-webkit-scrollbar-thumb {
+  background-color: transparent;
+}
+@media (pointer: coarse) {
+  .content::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .content::-webkit-scrollbar-thumb,
+  .content::-webkit-scrollbar-thumb:hover,
+  .content::-webkit-scrollbar-thumb:active {
+    border-width: 2px;
+  }
 }
 .content .layout { margin: 0 auto; gap: clamp(20px, 3vh, 36px); padding: 0; }
 .content .navigation h2 { font-size: clamp(40px, 7vh, 68px); margin-bottom: 22px; }
