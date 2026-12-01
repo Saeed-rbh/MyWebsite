@@ -198,7 +198,7 @@
 
 .App .HomeLandingFooter.footer-ink-layer :is(a, button)[aria-current="page"],
 .App .HomeLandingFooter.footer-ink-layer .footer-articles-trigger[data-active] {
-  color: #d49d81 !important;
+  color: var(--footer-active-text, var(--footer-text, #d49d81)) !important;
 }
 
 .HomeLandingFooter [aria-current="page"] .footer-page-label::after,
@@ -210,7 +210,7 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #d49d81;
+  background: var(--footer-active-dot, var(--footer-active-text, #d49d81));
   transform: translateX(-50%);
   pointer-events: none;
 }

@@ -14,7 +14,7 @@ import FooterLattice from "./FooterLattice";
 import FooterHoverIcon from "./FooterHoverIcon";
 import FooterLiquidGlass from "./FooterLiquidGlass";
 import { PopupModal } from "react-calendly";
-import { backgroundBehind, throughGlass, readableText } from "./footerContrast";
+import { backgroundBehind, throughGlass, applyControlContrast } from "./footerContrast";
 
 const Footer = ({ accent = "#d49d81" }) => {
   const navigate = useNavigate();
@@ -135,14 +135,23 @@ const Footer = ({ accent = "#d49d81" }) => {
       if (!ink || !glass) return;
       ink.querySelectorAll('a, button').forEach(control => {
         if (control.closest('.footer-articles-panel')) return;
-        const rect = control.getBoundingClientRect();
+        // When WebGL LiquidGlass is ready, FooterLiquidGlass samples live rendered pixels directly.
+        if (glass.dataset.liquidGlass === "ready") return;
+        const labelEl = control.querySelector('.footer-page-label, p, span') || control;
+        const rect = labelEl.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
         const action = control.closest('.footer-action-pill');
         const pane = glass.querySelector(action ? '.footer-action-pill' : '.HomeConsole');
-        const text = readableText(throughGlass(backgroundBehind(x, y), pane, x, y));
-        control.style.setProperty('--footer-text', text.color);
-        control.dataset.footerContrastRatio = text.contrast.toFixed(2);
+        const y = rect.top + rect.height / 2;
+        const xs = [0.15, 0.38, 0.5, 0.62, 0.85].map(t => rect.left + rect.width * t);
+        const samples = xs.map(x => throughGlass(backgroundBehind(x, y), pane, x, y));
+        const cx = Math.max(0, Math.min(window.innerWidth - 1, rect.left + rect.width * 0.5));
+        const cy = Math.max(0, Math.min(window.innerHeight - 1, y));
+        const hit = document
+          .elementsFromPoint(cx, cy)
+          .find(el => !el.closest('.HomeLandingFooter, [data-liquid-glass-stage]'));
+        const surfaceHint = hit?.closest('[data-footer-surface]')?.dataset.footerSurface || null;
+        applyControlContrast(control, samples, glassTheme, surfaceHint);
       });
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };

@@ -209,7 +209,12 @@ html.site-document-exit .App {
 }
 
 /* Shared navigation adopts the active page palette. */
-.App { transition: background-color 480ms ease; }
+.App {
+  --footer-text: #ffffff;
+  --footer-active-text: #eec2a7;
+  --footer-active-dot: #eec2a7;
+  transition: background-color 480ms ease;
+}
 .App[data-site-theme="cfe"] {
   --menu-surface: rgba(246, 249, 255, .97);
   --menu-text: #071337;
@@ -231,6 +236,9 @@ html.site-document-exit .App {
   --chrome-logo-fill: rgba(6, 69, 238, .08);
   --footer-glass-tint: rgba(213, 227, 255, .16);
   --footer-glass-edge: rgba(100, 137, 202, .4);
+  --footer-text: #102648;
+  --footer-active-text: #0645ee;
+  --footer-active-dot: #0645ee;
   background-color: #f6f8fc;
 }
 .App .HomeLandingHeader .MenuIcon-T,
@@ -342,7 +350,7 @@ html.site-document-exit .App {
   backdrop-filter: none !important;
 }
 .App .HomeLandingFooter.footer-ink-layer[data-liquid-glass="ready"] .footer-articles-panel {
-  background: rgba(23, 19, 17, .78);
+  background: rgba(20, 16, 14, .85);
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
@@ -355,17 +363,25 @@ html.site-document-exit .App {
 }
 .App .HomeLandingFooter.footer-ink-layer :is(.HomeConsole, .footer-action-pill)::before { content: none; }
 .App .HomeLandingFooter.footer-ink-layer .footer-liquid-bridge { display: none; }
-.App .HomeLandingFooter :is(a,button),
-.App .HomeLandingFooter :is(a,button):is(:hover,:focus-visible),
-.App .HomeLandingFooter :is(a,button) span {
-  color: var(--footer-text, #102648) !important;
+.App .HomeLandingFooter :is(a,button):not(:where(.footer-articles-panel a)),
+.App .HomeLandingFooter :is(a,button):not(:where(.footer-articles-panel a)):is(:hover,:focus-visible),
+.App .HomeLandingFooter :is(a,button):not(:where(.footer-articles-panel a)) :is(span, p) {
+  color: var(--footer-text, #ffffff) !important;
   -webkit-text-fill-color: currentColor !important;
-  text-shadow: none !important;
-  opacity: 1;
+  text-shadow: var(--footer-text-halo, none) !important;
+  opacity: 1 !important;
+  transition: color 180ms ease, text-shadow 180ms ease;
 }
-.App .HomeLandingFooter :is(a,button) span { background: none !important; color: inherit !important; }
+.App .HomeLandingFooter :is(a,button):not(:where(.footer-articles-panel a)) :is(span, p) { background: none !important; color: inherit !important; }
+.App .HomeLandingFooter.footer-ink-layer :is(a, button)[aria-current="page"],
+.App .HomeLandingFooter.footer-ink-layer :is(a, button)[aria-current="page"] :is(span, p),
+.App .HomeLandingFooter.footer-ink-layer .footer-articles-trigger[data-active],
+.App .HomeLandingFooter.footer-ink-layer .footer-articles-trigger[data-active] :is(span, p) {
+  color: var(--footer-active-text, var(--footer-text, #eec2a7)) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
 .App .HomeLandingFooter .bookCallBtn { background: transparent !important; border-color: rgba(255,255,255,.3) !important; }
-.App .HomeLandingFooter .footer-action-divider { background: rgba(127,127,127,.3); }
+.App .HomeLandingFooter .footer-action-divider { background: var(--footer-divider-color, rgba(127,127,127,.34)) !important; }
 .App .HomeLandingFooter .social :is(a,button)::after { background: currentColor; box-shadow: none; }
 
 /* Preserve the original header layout with a softly frosted background. */

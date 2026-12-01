@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { LiquidGlass } from "@ybouane/liquidglass";
+import { applyControlContrast, throughGlass } from "./footerContrast";
 
 const SAMPLE_PAD = 26;
 
@@ -457,8 +458,15 @@ export default function FooterLiquidGlass({
     let settleUntil = performance.now() + 2600;
     let sceneDirty = true;
     let lastLatticeTick = 0;
+    let lastContrastProbe = 0;
     const sharedRange = document.createRange();
     const motionPref = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const PROBE_W = 240;
+    const PROBE_H = 36;
+    const probeCanvas = document.createElement("canvas");
+    probeCanvas.width = PROBE_W;
+    probeCanvas.height = PROBE_H;
+    const probeCtx = probeCanvas.getContext("2d", { willReadFrequently: true });
 
     const applyConfigs = () => {
       const { theme: curTheme, isMobile: curMobile, mainHover, actionHover, actionPressed } = stateRef.current;
@@ -768,6 +776,78 @@ export default function FooterLiquidGlass({
 
       ctx.restore();
       lgInstance?.markChanged(sceneCanvas);
+
+      // Update per-label text & active contrast directly from the rendered backdrop strip.
+      const now = performance.now();
+      if (probeCtx && (sceneDirty || now < settleUntil || now - lastContrastProbe >= 90)) {
+        lastContrastProbe = now;
+        const inkRoot = inkRootRef.current;
+        const glassRoot = glassRootRef.current;
+        if (inkRoot && glassRoot) {
+          try {
+            probeCtx.clearRect(0, 0, PROBE_W, PROBE_H);
+            if ("filter" in probeCtx) probeCtx.filter = "blur(1.5px)";
+            probeCtx.drawImage(
+              sceneCanvas,
+              sampleBox.left * dpr,
+              sampleBox.top * dpr,
+              sampleBox.width * dpr,
+              sampleBox.height * dpr,
+              0,
+              0,
+              PROBE_W,
+              PROBE_H
+            );
+            if ("filter" in probeCtx) probeCtx.filter = "none";
+            const imgData = probeCtx.getImageData(0, 0, PROBE_W, PROBE_H).data;
+            const mainGlassEl = glassRoot.querySelector(".HomeConsole:not(.footer-action-pill)");
+            const actionGlassEl = glassRoot.querySelector(".footer-action-pill");
+            const curTheme = stateRef.current.theme;
+
+            inkRoot.querySelectorAll("a, button").forEach(control => {
+              if (control.closest(".footer-articles-panel")) return;
+              const labelEl = control.querySelector(".footer-page-label, p, span") || control;
+              const r = labelEl.getBoundingClientRect();
+              if (!r.width || !r.height) return;
+              const isAction = Boolean(control.closest(".footer-action-pill"));
+              const paneEl = isAction ? actionGlassEl : mainGlassEl;
+              const samples = [];
+              const xSteps = [0.08, 0.24, 0.4, 0.5, 0.6, 0.76, 0.92];
+              const ySteps = [0.22, 0.5, 0.78];
+              for (const yt of ySteps) {
+                const sy = r.top + r.height * yt;
+                const py = Math.max(0, Math.min(PROBE_H - 1, Math.round(((sy - sampleBox.top) / sampleBox.height) * (PROBE_H - 1))));
+                for (const xt of xSteps) {
+                  const sx = r.left + r.width * xt;
+                  const px = Math.max(0, Math.min(PROBE_W - 1, Math.round(((sx - sampleBox.left) / sampleBox.width) * (PROBE_W - 1))));
+                  const idx = (py * PROBE_W + px) * 4;
+                  const rawRgb = [imgData[idx], imgData[idx + 1], imgData[idx + 2]];
+                  samples.push(throughGlass(rawRgb, paneEl, sx, sy));
+                }
+              }
+              const cx = Math.max(0, Math.min(vw - 1, r.left + r.width * 0.5));
+              const cy = Math.max(0, Math.min(vh - 1, r.top + r.height * 0.5));
+              const hit = document
+                .elementsFromPoint(cx, cy)
+                .find(el => !el.closest(".HomeLandingFooter, [data-liquid-glass-stage]"));
+              const surfaceHint = hit?.closest("[data-footer-surface]")?.dataset.footerSurface || null;
+              applyControlContrast(control, samples, curTheme, surfaceHint);
+            });
+
+            const inkActionPill = inkRoot.querySelector(".footer-action-pill");
+            if (inkActionPill) {
+              const firstActionCtrl = inkActionPill.querySelector("button, a");
+              const darkMode = firstActionCtrl?.dataset.footerInkMode === "dark";
+              inkActionPill.style.setProperty(
+                "--footer-divider-color",
+                darkMode ? "rgba(16, 38, 72, 0.24)" : "rgba(255, 255, 255, 0.26)"
+              );
+            }
+          } catch {
+            // Keep prior contrast variables if canvas readback fails.
+          }
+        }
+      }
     };
 
     const markInteractiveSettle = (durationMs = 600) => {
