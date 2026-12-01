@@ -6,7 +6,15 @@ import { atomsArticle } from '../src/data/atomsArticle.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { commercializationSeo, schemaFor } from '../src/data/siteSeo.mjs';
+import {
+  buildAtomsSchema,
+  buildGrapheneSchema,
+  buildMetrologySchema,
+  commercializationSeo,
+  defaultSocialAlt,
+  defaultSocialImage,
+  schemaFor,
+} from '../src/data/siteSeo.mjs';
 import { renderCommercialization } from './render-commercialization.mjs';
 import { grapheneArticle } from '../src/data/grapheneArticle.mjs';
 
@@ -32,6 +40,7 @@ const snapshotImage = (image, priority = 'loading="lazy"') => {
   const responsive = image.inlineSrcSet ? ` srcset="${escape(image.inlineSrcSet)}" sizes="(max-width: 972px) calc(100vw - 152px), 820px"` : '';
   return `<img src="${escape(image.inlineSrc ?? image.src)}"${responsive}${dimensions} alt="${escape(image.alt)}" ${priority}>`;
 };
+const grapheneFigureImage = image => `<a href="${escape(image.src)}">${snapshotImage(image)}</a>`;
 const json = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
 const nav = `<nav aria-label="Main navigation">${[
   ["/", "Home"], ["/R&D-Portfolio", "R&D portfolio"], [researchProfile.href, researchProfile.label],
@@ -63,7 +72,7 @@ const pages = [
     title: `${metrologyArticle.title} | Saeed Arabha`,
     description: metrologyArticle.description,
     type: 'article',
-    schema: schemaFor('/metrology'),
+    schema: buildMetrologySchema(metrologyArticle),
     body: `<h1>${escape(metrologyArticle.title)}</h1>${paragraph(metrologyArticle.intro)}
       ${metrologyArticle.sections.map(s => `<section id="${s.id}"><h2>${escape(s.title)}</h2>${s.paragraphs.map(paragraph).join('')}${s.resultParagraphs?.length ? '<h3>My thesis results</h3>' + s.resultParagraphs.map(paragraph).join('') + (s.technicalDetails?.length ? '<details><summary>Go deeper: measurements and scientific details</summary>' + s.technicalDetails.map(paragraph).join('') + '</details>' : '') : s.method ? paragraph('No original thesis result is presented here for this method.') : ''}</section>`).join('')}
       <section><h2>The instruments</h2>${metrologyArticle.instruments.map(i => `<h3>${escape(i.name)}</h3>${i.illustration ? `<figure><img src="${i.illustration.src}" width="${i.illustration.width}" height="${i.illustration.height}" alt="${escape(i.illustration.alt)}" loading="lazy"><figcaption>${escape(i.illustration.caption)}</figcaption></figure>` : ''}${paragraph(i.question)}${paragraph(i.howItWorks)}${paragraph(i.output)}${paragraph(i.limitation)}${paragraph(i.thesisRole)}`).join('')}</section>
@@ -75,17 +84,17 @@ const pages = [
   },
   {
     path: '/simulate-atoms', title: `${atomsArticle.title} | Saeed Arabha`, description: atomsArticle.description,
-    type: 'article', schema: schemaFor('/simulate-atoms'),
+    type: 'article', schema: buildAtomsSchema(atomsArticle),
     body: `<h1>${escape(atomsArticle.title)}</h1>${paragraph(atomsArticle.intro)}
       <section id="atoms-explorer"><h2>Explore water molecules in motion</h2><p>Three interactive teaching models connect atomic structure, interactions and motion.</p>${atomsArticle.simulationExamples.map(e => `<h3>${escape(e.label)}: ${escape(e.subtitle)}</h3>${paragraph(e.explanation)}${paragraph(e.measure)}`).join('')}</section>
       ${atomsArticle.sections.map(s => `<section id="${s.id}"><h2>${escape(s.title)}</h2>${s.paragraphs.map(paragraph).join('')}${link(atomsArticle.sources[s.source].url, 'Source')}${atomsArticle.diagrams.filter(d => d.chapter === s.id).map(d => `<figure><img src="${d.src}" width="960" height="540" alt="${escape(d.alt)}"><figcaption>${escape(d.title)} ${escape(d.caption)}</figcaption></figure>`).join('')}</section>`).join('')}
       <section id="water-research"><h2>${escape(atomsArticle.waterStudy.title)}</h2>${paragraph(atomsArticle.waterStudy.intro)}${paragraph(atomsArticle.waterStudy.result)}${paragraph(atomsArticle.waterStudy.check)}<figure><img src="${atomsArticle.waterStudy.figure.src}" width="${atomsArticle.waterStudy.figure.width}" height="${atomsArticle.waterStudy.figure.height}" alt="${escape(atomsArticle.waterStudy.figure.alt)}"><figcaption>${escape(atomsArticle.waterStudy.figure.caption)}</figcaption></figure>${link(atomsArticle.waterStudy.url, 'Original paper')}</section>
-      <section id="simulation-papers"><h2>What can the same method tell us about sheets and interfaces?</h2>${paragraph(atomsArticle.grapheneBridge)}${atomsArticle.research.map(r => `<h3>${escape(r.title)}</h3>${paragraph(r.problem)}${paragraph(r.text)}${paragraph(r.implication)}<figure><img src="${r.figure.src}" alt="${escape(r.figure.alt)}"><figcaption>${escape(r.figure.source)}. ${escape(r.paperTitle)}</figcaption></figure>${link(r.url,'Original paper')}`).join('')}</section>
+      <section id="simulation-papers"><h2>What can the same method tell us about graphene?</h2>${paragraph(atomsArticle.grapheneBridge)}${atomsArticle.research.map(r => `<h3>${escape(r.title)}</h3>${paragraph(r.problem)}${paragraph(r.text)}${paragraph(r.implication)}<figure><img src="${r.figure.src}" alt="${escape(r.figure.alt)}"><figcaption>${escape(r.figure.source)}. ${escape(r.paperTitle)}</figcaption></figure>${link(r.url,'Original paper')}`).join('')}</section>
       <section id="simulation-software"><h2>Which software does what?</h2>${atomsArticle.software.map(t => `<h3>${escape(t.name)}: ${escape(t.role)}</h3>${paragraph(t.text)}${paragraph(t.detail)}${link(t.url, 'Official documentation')}`).join('')}</section>
       <section><h2>Key takeaways</h2>${atomsArticle.takeaways.map(paragraph).join('')}</section>
       <section><h2>Common questions</h2>${atomsArticle.faq.map(s => `<h3>${escape(s.question)}</h3>${paragraph(s.answer)}`).join('')}</section>
       <section><h2>Sources and further reading</h2>${atomsArticle.sources.map(s => link(s.url, s.label)).join('')}</section>
-      ${link('/Graphene', 'Explore graphene')}${link('/nanofluids', 'Explore nanofluids')}${link('/metrology', 'Explore metrology')}${link('/journal/', 'Read the research')}`,
+      ${link('/Graphene', 'Explore graphene')}${link('/journal/', 'Read the research')}`,
   },
   {
     path: "/venture",
@@ -150,13 +159,13 @@ const pages = [
     title: `${grapheneArticle.title} | Saeed Arabha`,
     description: grapheneArticle.description,
     type: 'article',
-    schema: schemaFor('/Graphene'),
+    schema: buildGrapheneSchema(grapheneArticle),
     body: `<h1>${escape(grapheneArticle.title)}</h1>${paragraph(grapheneArticle.intro)}
       <section><h2>Explore the carbon lattice in 3D</h2><p>Rotate the model, separate its layers, and isolate one graphene sheet. The illustration uses exaggerated atom sizes and spacing for clarity.</p></section>
-      <section><h2>See the bigger picture</h2>${grapheneArticle.gallery.map(item => `<figure><img src="${item.src}" width="${item.width}" height="${item.height}" alt="${escape(item.alt)}" loading="lazy"><figcaption>${escape(item.title)}. ${escape(item.caption)}</figcaption></figure>`).join('')}</section>
+      <section><h2>See the bigger picture</h2>${grapheneArticle.gallery.map(item => `<figure>${grapheneFigureImage(item)}<figcaption>${escape(item.title)}. ${escape(item.caption)}</figcaption></figure>`).join('')}</section>
       <section><h2>Measured properties</h2>${grapheneArticle.measurements.map(item => `<h3>${escape(item.value)}: ${escape(item.label)}</h3>${paragraph(item.detail)}`).join('')}</section>
       <section><h2>Production routes</h2>${grapheneArticle.methods.map(row => `<h3>${escape(row[0])}</h3>${paragraph(row[1] + ' ' + row[2])}`).join('')}</section>
-      ${grapheneArticle.sections.map(section => `<section id="${section.id}"><h2>${escape(section.title)}</h2>${section.paragraphs.map((text, i) => paragraph(text) + ((section.paragraphSources || i === section.paragraphs.length - 1) ? link(grapheneArticle.sources[section.paragraphSources?.[i] ?? section.source].url, 'Source') : '')).join('')}${grapheneArticle.diagrams.filter(item => item.chapter === section.id).map(item => `<figure><h3>${escape(item.title)}</h3>${item.generated ? `<img src="${item.src}" width="${item.width}" height="${item.height}" alt="${escape(item.alt)}" loading="lazy">${paragraph("AI-generated teaching illustration; atomic sizes and spacing are illustrative.")}` : ""}${item.steps.map(step => `${step.src ? `<img src="${step.src}" width="${step.width || 320}" height="${step.height || 180}" alt="${escape(step.alt || "")}" loading="lazy">` : ""}<h4>${escape(step.title)}</h4>${paragraph(step.text)}${step.generated ? paragraph("AI-generated conceptual illustration; not to scale.") : ""}${step.stages ? paragraph(step.stages.join(" → ")) : ""}${step.result ? paragraph(step.result) : ""}`).join('')}<figcaption>${escape(item.takeaway)}</figcaption></figure>`).join('')}${grapheneArticle.literatureFigures.filter(item => item.chapter === section.id).map(item => `<figure><h3>${escape(item.title)}</h3>${paragraph(item.takeaway)}${paragraph(item.startHere)}<img src="${item.src}" alt="${escape(item.alt)}" loading="lazy"><figcaption>${paragraph(item.caption)}${paragraph(item.reading)}${paragraph(item.credit)}${link(item.url, 'Original paper / DOI')}${link(item.figureUrl, 'Publisher figure')}${link(item.licenseUrl, item.license)}${paragraph(item.changes)}</figcaption></figure>`).join('')}</section>`).join('')}
+      ${grapheneArticle.sections.map(section => `<section id="${section.id}"><h2>${escape(section.title)}</h2>${section.paragraphs.map((text, i) => paragraph(text) + ((section.paragraphSources || i === section.paragraphs.length - 1) ? link(grapheneArticle.sources[section.paragraphSources?.[i] ?? section.source].url, 'Source') : '')).join('')}${grapheneArticle.diagrams.filter(item => item.chapter === section.id).map(item => `<figure><h3>${escape(item.title)}</h3>${item.generated ? `${grapheneFigureImage(item)}${paragraph("Conceptual teaching illustration; atomic sizes and spacing are illustrative.")}` : ""}${item.steps.map(step => `${step.src ? `<img src="${step.src}" width="${step.width || 320}" height="${step.height || 180}" alt="${escape(step.alt || "")}" loading="lazy">` : ""}<h4>${escape(step.title)}</h4>${paragraph(step.text)}${step.generated ? paragraph("Conceptual illustration; not to scale.") : ""}${step.stages ? paragraph(step.stages.join(" → ")) : ""}${step.result ? paragraph(step.result) : ""}`).join('')}<figcaption>${escape(item.takeaway)}</figcaption></figure>`).join('')}${grapheneArticle.literatureFigures.filter(item => item.chapter === section.id).map(item => `<figure><h3>${escape(item.title)}</h3>${paragraph(item.takeaway)}${paragraph(item.startHere)}<img src="${item.src}" alt="${escape(item.alt)}" loading="lazy"><figcaption>${paragraph(item.caption)}${paragraph(item.reading)}${paragraph(item.credit)}${link(item.url, 'Original paper / DOI')}${link(item.figureUrl, 'Publisher figure')}${link(item.licenseUrl, item.license)}${paragraph(item.changes)}</figcaption></figure>`).join('')}</section>`).join('')}
       <section><h2>Graphene applications</h2>${grapheneArticle.applications.map(item => `<section id="${item.id}"><h3>${escape(item.title)}</h3>${paragraph(item.text)}<figure><img src="${item.figure.src}" alt="${escape(item.figure.alt)}" loading="lazy"><figcaption>${paragraph(item.figure.caption)}${paragraph(item.figure.credit)}${link(item.figure.url,"Research behind this idea")}</figcaption></figure><h4>Where does it go?</h4>${paragraph(item.form)}<h4>How can it help?</h4>${paragraph(item.contribution)}<h4>What must work?</h4>${paragraph(item.challenge)}${link(grapheneArticle.sources[item.source].url, 'Source')}</section>`).join('')}</section>
       <section><h2>Key takeaways</h2>${grapheneArticle.takeaways.map(paragraph).join('')}</section>
       <section><h2>Common questions about graphene</h2>${grapheneArticle.faq.map(item => `<h3>${escape(item.question)}</h3>${paragraph(item.answer)}`).join('')}</section>
@@ -164,7 +173,6 @@ const pages = [
       <section><h2>Continue exploring</h2>${link('/R&D-Portfolio', 'Explore my R&D work')}${link('/journal/', 'Read the research')}</section>
       <section><h2>Sources and further reading</h2>${grapheneArticle.sources.map(source => link(source.url, source.label)).join('')}</section>`,
   },
-
 ];
 
 pages.push({
@@ -200,8 +208,10 @@ const snapshotStyle = `<style id="seo-snapshot-style">#root>.seo-snapshot{box-si
 
 for (const page of pages) {
   const canonical = `${site}${page.path}`;
-  const imageUrl = page.image ? new URL(page.image, site).href : null;
-  const meta = `<title>${escape(page.title)}</title><meta name="description" content="${escape(page.description)}"><link rel="canonical" href="${escape(canonical)}"><meta property="og:type" content="${page.type || "website"}"><meta property="og:site_name" content="Saeed Arabha"><meta property="og:url" content="${escape(canonical)}"><meta property="og:title" content="${escape(page.title)}"><meta property="og:description" content="${escape(page.description)}"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="${imageUrl ? 'summary_large_image' : 'summary'}"><meta name="twitter:title" content="${escape(page.title)}"><meta name="twitter:description" content="${escape(page.description)}">${imageUrl ? `<meta property="og:image" content="${escape(imageUrl)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(page.imageAlt)}"><meta name="twitter:image" content="${escape(imageUrl)}"><meta name="twitter:image:alt" content="${escape(page.imageAlt)}">` : ''}${page.schema ? `<script id="site-structured-data" type="application/ld+json">${json(page.schema)}</script>` : ""}`;
+  const resolvedImage = page.image || defaultSocialImage;
+  const resolvedAlt = page.image ? (page.imageAlt || defaultSocialAlt) : defaultSocialAlt;
+  const imageUrl = new URL(resolvedImage, site).href;
+  const meta = `<title>${escape(page.title)}</title><meta name="description" content="${escape(page.description)}"><link rel="canonical" href="${escape(canonical)}"><meta property="og:type" content="${page.type || "website"}"><meta property="og:site_name" content="Saeed Arabha"><meta property="og:url" content="${escape(canonical)}"><meta property="og:title" content="${escape(page.title)}"><meta property="og:description" content="${escape(page.description)}"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(page.title)}"><meta name="twitter:description" content="${escape(page.description)}"><meta property="og:image" content="${escape(imageUrl)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${escape(resolvedAlt)}"><meta name="twitter:image" content="${escape(imageUrl)}"><meta name="twitter:image:alt" content="${escape(resolvedAlt)}">${page.schema ? `<script id="site-structured-data" type="application/ld+json">${json(page.schema)}</script>` : ""}`;
   const html = template
     .replace(/<meta name="description"[\s\S]*?>/, "")
     .replace(/<title>[\s\S]*?<\/title>/, "")
@@ -213,5 +223,26 @@ for (const page of pages) {
   writeFileSync(output, html);
 }
 
+// Emit real static 404.html for unknown routes (served with HTTP 404 by Vercel)
+const notFoundMeta = `<title>Page not found | Saeed Arabha</title><meta name="description" content="The requested page could not be found on Saeed Arabha's website."><meta name="robots" content="noindex">`;
+const notFoundBody = `<main><h1>Page not found.</h1><p class="lead">The address you followed does not match a published page.</p><p>Continue exploring: ${link("/", "Home")} · ${link("/R&D-Portfolio", "R&D Portfolio")} · ${link("/AcademicCV", "Research Profile")} · ${link("/venture", "Venture")} · ${link("/journal/", "The Journal")}</p></main>`;
+const notFoundHtml = template
+  .replace(/<meta name="description"[\s\S]*?>/, "")
+  .replace(/<title>[\s\S]*?<\/title>/, "")
+  .replace("</head>", `${notFoundMeta.replace(/<(title|meta)\b/g, '<$1 data-rh="true" data-seo-snapshot="true"')}${snapshotStyle}</head>`)
+  .replace('<div id="root"></div>', `<div id="root"><div class="seo-snapshot">${nav}${notFoundBody}</div></div>`)
+  .replace(/^[ \t]+$/gm, "");
+writeFileSync(join(dist, "404.html"), notFoundHtml);
+
+// Emit unlisted static shell for /Mafia so it resolves without a catch-all SPA fallback
+const mafiaMeta = `<title>Mafia | Saeed Arabha</title><meta name="description" content="Mafia role dealer."><meta name="robots" content="noindex">`;
+const mafiaHtml = template
+  .replace(/<meta name="description"[\s\S]*?>/, "")
+  .replace(/<title>[\s\S]*?<\/title>/, "")
+  .replace("</head>", `${mafiaMeta.replace(/<(title|meta)\b/g, '<$1 data-rh="true" data-seo-snapshot="true"')}</head>`)
+  .replace(/^[ \t]+$/gm, "");
+mkdirSync(join(dist, "Mafia"), { recursive: true });
+writeFileSync(join(dist, "Mafia", "index.html"), mafiaHtml);
+
 writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((page) => `  <url><loc>${escape(`${site}${page.path}`)}</loc></url>`).join("\n")}\n</urlset>\n`);
-console.log(`Generated ${pages.length} crawlable public pages and sitemap.xml`);
+console.log(`Generated ${pages.length} crawlable public pages, 404.html, Mafia shell, and sitemap.xml`);

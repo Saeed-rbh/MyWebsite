@@ -292,6 +292,8 @@ export const grapheneArticle = {
     },
     {
       "src": "/story/structure.png",
+      "inlineSrc": "/images/graphene/structure-560.webp",
+      "inlineSrcSet": "/images/graphene/structure-560.webp 560w, /images/graphene/structure-1024.webp 1024w",
       "width": 1024,
       "height": 1024,
       "title": "The atomic idea",
@@ -300,6 +302,8 @@ export const grapheneArticle = {
     },
     {
       "src": "/story/electronics.png",
+      "inlineSrc": "/images/graphene/electronics-560.webp",
+      "inlineSrcSet": "/images/graphene/electronics-560.webp 560w, /images/graphene/electronics-1024.webp 1024w",
       "width": 1024,
       "height": 1024,
       "title": "The engineering ambition",
@@ -565,6 +569,7 @@ export const grapheneArticle = {
     {
       "chapter": "graphene-family",
       "src": "/images/graphene/learning-family-illustration.png",
+      "inlineSrc": "/images/graphene/learning-family-illustration.webp",
       "title": "Why are these materials different?",
       "alt": "Comparison of monolayer graphene, a few-layer stack and graphene oxide with coloured markers for oxygen-containing groups.",
       "caption": "Layer count and chemical modification are separate distinctions. Markers indicate chemical groups illustrationally; they do not specify an atomic configuration or oxygen concentration.",
@@ -575,14 +580,17 @@ export const grapheneArticle = {
       "steps": [
         {
           "title": "Graphene",
+          "panelSrc": "/images/graphene/learning-family-monolayer.webp",
           "text": "One carbon sheet."
         },
         {
           "title": "Few-layer graphene",
+          "panelSrc": "/images/graphene/learning-family-few-layer.webp",
           "text": "A small stack of sheets."
         },
         {
           "title": "Graphene oxide",
+          "panelSrc": "/images/graphene/learning-family-oxide.webp",
           "text": "A chemically modified sheet with oxygen-containing groups."
         }
       ],
@@ -687,7 +695,7 @@ export const grapheneArticle = {
           "alt": "Compressible-flow exfoliation (CFE): gas carries layered particles through a nozzle; processed flakes leave the open nozzle outlet with the gas."
         }
       ],
-      "takeaway": "Read each route from left to right. CFE and liquid-phase exfoliation separate existing layers; CVD grows a film. These schematics show mechanisms, not operating recipes or guaranteed monolayer output. The generated illustrations simplify equipment and atomic structures; they are not experimental images. In CFE, the inset illustrates a possible separation mechanism, not a measured location inside the nozzle."
+      "takeaway": "Read each route from left to right. CFE and liquid-phase exfoliation separate existing layers; CVD grows a film. These schematics show mechanisms, not operating recipes or guaranteed monolayer output. The illustrations simplify equipment and atomic structures; they are not experimental images. In CFE, the inset illustrates a possible separation mechanism, not a measured location inside the nozzle."
     },
     {
       "chapter": "measuring-graphene",

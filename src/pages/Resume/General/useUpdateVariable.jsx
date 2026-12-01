@@ -54,44 +54,7 @@ const useUpdateVariable = () => {
     isTablet && isVerticalTablet, // Stage 4
   ], [isMobile, isTablet, isVerticalTablet]);
 
-  // Fetch DB Data
-  const [dbData, setDbData] = useState(localData);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const { getCVData } = await import("../../../services/api");
-        const { data } = await getCVData();
-        if (data && data.length > 0) {
-          // Merge local layout config (column) into server data
-          const mergedData = data.map((serverItem) => {
-            const localItem = localData.find((l) => l.name === serverItem.name);
-            return {
-              ...serverItem,
-              column: localItem?.column ?? 0,
-              // The journal is the maintained publication source, including new papers.
-              list: serverItem.name === "Published Papers" ? localItem.list :
-                serverItem.name === "Qualifications" ? serverItem.list.map(qualification => {
-                  if (qualification.id === 1) return { ...qualification, ...localItem.list[0] };
-                  if (qualification.id === 2) {
-                    const { title, Date } = localItem.list.find(item => item.id === 2);
-                    return { ...qualification, title, Date };
-                  }
-                  return qualification;
-                }) : serverItem.name === "Teaching" ? serverItem.list.map(item =>
-                  item.id === 1 ? { ...item, Teaching: localItem.list[0].Teaching } : item
-                ) : serverItem.list,
-            };
-          });
-          setDbData(mergedData);
-        }
-      } catch (err) {
-        console.log("Using local JSON data (API unavailable)", err);
-        // No need to setDbData(localData) as it is the initial state
-      }
-    };
-    fetchData();
-  }, []);
+  const dbData = localData;
 
   // Dispatch Home and Contact data separately
   useEffect(() => {

@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import SEO from '../../components/SEO/SEO';
+import { buildMetrologySchema } from '../../data/siteSeo.mjs';
 import { metrologyArticle as article } from '../../data/metrologyArticle.mjs';
 import useGrapheneReveals from './useGrapheneReveals';
 import useSoftScroll from './useSoftScroll';
@@ -103,6 +104,7 @@ function StoryNavigation({ activeChapter, onNavigate }) {
               <li
                 key={stop.id}
                 aria-hidden={Math.abs(index - activeIndex) > 1 || undefined}
+                inert={Math.abs(index - activeIndex) > 1 || undefined}
                 data-visited={index < activeIndex || undefined}
               >
                 <a
@@ -145,7 +147,7 @@ function StoryNavigation({ activeChapter, onNavigate }) {
         </svg>
       </button>
 
-      <div id="metrology-story-chapters" className={shared.storyPanel} hidden={!open}>
+      <div id="metrology-story-chapters" className={shared.storyPanel} hidden={!open} aria-hidden={!open || undefined} inert={!open || undefined}>
         <div className={shared.storyGroups}>
           {storyGroups.map(group => (
             <section key={group.title} aria-label={group.title}>
@@ -481,7 +483,7 @@ export default function Metrology() {
 
   return (
     <div ref={pageRef} className={`${shared.page} ${styles.page}`} data-site-motion-ignore="true">
-      <SEO title={`${article.title} | Saeed Arabha`} description={article.description} type="article" />
+      <SEO title={`${article.title} | Saeed Arabha`} description={article.description} type="article" schema={buildMetrologySchema(article)} />
       <a
         href="#why-measure"
         className={styles.skip}

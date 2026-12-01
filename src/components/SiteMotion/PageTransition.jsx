@@ -23,6 +23,8 @@ export function pageIdentity(path) {
     "/journal": ["Journal", "Papers and research explained"],
     "/academiccv": [researchProfile.label, "Experience, publications, skills"],
     "/simulate-atoms": ["Atomic simulation", "Following atoms, one step at a time"],
+    "/metrology": ["Metrology", "Characterization of 2D materials"],
+    "/nanofluids": ["Nanofluids", "Heat transfer at solid–liquid interfaces"],
     "/graphene": ["Graphene", "Exploring materials at the nanoscale"],
     "/mafia": ["Mafia", "Let the game begin"],
   })[page] || ["Saeed Arabha", "Materials · Research · Engineering"];
@@ -36,7 +38,6 @@ const BOTTOM_FLAT = "M 0 0 C 24 0 76 0 100 0 L 100 -1 L 0 -1 Z";
 const BOTTOM_SWELL = "M 0 0 C 18 112 72 130 100 0 L 100 -1 L 0 -1 Z";
 const BOTTOM_SETTLE = "M 0 0 C 28 58 82 36 100 0 L 100 -1 L 0 -1 Z";
 
-const isPrivate = (path) => /^\/(admin|login)(\/|$)/i.test(path);
 const CONTENT_REST = { opacity: 1, y: 0, scale: 1 };
 const CONTENT_ENTER = { opacity: 0, y: 42, scale: 0.986 };
 const EASE_ENTER = [0.22, 1, 0.36, 1];
@@ -124,7 +125,7 @@ export default function PageTransition({ children, onInitialReady }) {
 
     async function transition() {
       const samePage = canonicalPath(displayed.current.pathname) === canonicalPath(location.pathname);
-      if (reducedMotion || isPrivate(location.pathname) || isPrivate(displayed.current.pathname) || (samePage && !transitioning.current)) {
+      if (reducedMotion || (samePage && !transitioning.current)) {
         commit();
         content.set(CONTENT_REST);
         curtain.set({ y: "110%" });

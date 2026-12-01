@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/
 import useGrapheneReveals from './useGrapheneReveals';
 import useSoftScroll from './useSoftScroll';
 import SEO from '../../components/SEO/SEO';
+import { buildGrapheneSchema } from '../../data/siteSeo.mjs';
 import { grapheneArticle as article } from '../../data/grapheneArticle.mjs';
 import styles from './GrapheneArticle.module.css';
 import GrapheneLab from './GrapheneLab';
@@ -93,7 +94,7 @@ function StoryNavigation({ activeChapter, onNavigate }) {
         <motion.ol className={styles.railChapters} initial={false}
           animate={{ y: -Math.max(0, Math.min(storyStops.length - 2, activeIndex - 1)) * 72 }}
           transition={{ duration: reduceMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}>
-          {storyStops.map((stop, index) => <li key={stop.id} aria-hidden={Math.abs(index - activeIndex) > 1 || undefined} data-visited={index < activeIndex || undefined}>
+          {storyStops.map((stop, index) => <li key={stop.id} aria-hidden={Math.abs(index - activeIndex) > 1 || undefined} inert={Math.abs(index - activeIndex) > 1 || undefined} data-visited={index < activeIndex || undefined}>
             <a href={`#${stop.id}`} tabIndex={Math.abs(index - activeIndex) > 1 ? -1 : 0} aria-current={stop.id === activeChapter ? 'location' : undefined} onClick={event => {
               event.preventDefault();
               onNavigate(stop.id);
@@ -108,7 +109,7 @@ function StoryNavigation({ activeChapter, onNavigate }) {
       <svg className={styles.storyChevron} width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.5" /></svg>
     </button>
     <a className={styles.storyExplorer} href="#graphene-explorer">3D explorer <span aria-hidden="true">↗</span></a>
-    <div id="graphene-story-chapters" className={styles.storyPanel} hidden={!open}>
+    <div id="graphene-story-chapters" className={styles.storyPanel} hidden={!open} aria-hidden={!open || undefined} inert={!open || undefined}>
       <div className={styles.storyGroups}>{storyGroups.map(group => <section key={group.title} aria-label={group.title}>
         <h2>{group.title}</h2>
         <ol>{group.ids.map(id => {
@@ -293,9 +294,7 @@ function LearningIllustration({ item }) {
   if (item.chapter === 'graphene-family') return <ol className={styles.familySteps} aria-label="Compare three forms of graphene">
     {item.steps.map((step, index) => <ScrollFade as="li" key={step.title} stagger={index}>
       <a className={styles.familyPanel} href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge ${step.title} illustration`}>
-        <svg viewBox={`${index * 514 + 4} 140 502 670`} role="img" aria-label={step.title + ': ' + step.text}>
-          <image href={item.src} width={item.width} height={item.height} />
-        </svg>
+        <img src={step.panelSrc} width="502" height="670" alt={step.title + ': ' + step.text} loading="lazy" decoding="async" />
       </a>
       <div className={styles.familyDescription}><span className={styles.eyebrow}>Compare 0{index + 1}</span><h4><span className={styles.textAccent}>{step.title}</span></h4><p>{step.text}</p></div>
     </ScrollFade>)}
@@ -356,7 +355,7 @@ export default function Graphene() {
   const outgoingStart = stackRight - 20;
   const transmittedBeamHeight = 64 * transmission / 100;
   return <ScrollRoot.Provider value={pageRef}><div ref={pageRef} className={styles.page} data-site-motion-ignore="true">
-    <SEO title={`${article.title} | Saeed Arabha`} description={article.description} type="article" />
+    <SEO title={`${article.title} | Saeed Arabha`} description={article.description} type="article" schema={buildGrapheneSchema(article)} />
     <main className={styles.main}>
       <header className={styles.hero}>
         <div className={styles.heroIdentity}><span className={styles.ghostWord} data-graphene-entrance="atmosphere" aria-hidden="true">Carbon.</span><span className={styles.eyebrow} data-graphene-entrance="eyebrow">A closer look at materials</span><h1><span className={styles.heroPrefix} data-graphene-entrance="prefix">Meet</span> <em data-graphene-entrance="title">Graphene.</em></h1><p className={styles.heroKicker} data-graphene-entrance="kicker">An extraordinary sheet inside an ordinary pencil.</p></div>
@@ -379,7 +378,14 @@ export default function Graphene() {
 
           {section.id === 'what-is-graphene' && <section className={styles.visualStory} aria-labelledby="visual-title">
         <span className={styles.eyebrow}>Material / Structure / Possibility</span><h2 id="visual-title">See the bigger picture.</h2>
-        <div className={styles.gallery}>{article.gallery.map((item, index) => <ScrollFade as="figure" key={item.src} stagger={index}><img src={item.src} width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" /><figcaption><h3>{item.title}</h3><p>{item.caption}</p></figcaption></ScrollFade>)}</div>
+        <div className={styles.gallery}>{article.gallery.map((item, index) => (
+          <ScrollFade as="figure" key={item.src} stagger={index}>
+            <a href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge illustration: ${item.title}`}>
+              <img src={item.inlineSrc ?? item.src} srcSet={item.inlineSrcSet} sizes={item.inlineSrcSet ? '280px' : undefined} width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" />
+            </a>
+            <figcaption><h3>{item.title}</h3><p>{item.caption}</p></figcaption>
+          </ScrollFade>
+        ))}</div>
       </section>}
           {section.id === 'graphene-transparency' && <section id="graphene-light-experiment" className={`${styles.optics} ${styles.opticsExperiment}`} aria-labelledby="optics-title">
             <header className={styles.opticsIntro}><span className={styles.eyebrow}>Explore the idea</span><h2 id="optics-title">Almost transparent.<br /><span className={styles.headingAccent}>Still measurable.</span></h2><p>One suspended layer of graphene absorbs about 2.3% of visible light. Add layers to explore how much light passes through in this simplified model. <Source index={3} /></p>
@@ -443,7 +449,7 @@ export default function Graphene() {
 
           <StoryHandoff to={section.handoff.to}>{section.handoff.text}</StoryHandoff>
         </section>
-        {section.id === 'graphene-discovery' && <><GrapheneLab /><StoryHandoff to="why-it-matters">We have one sheet. Would something so thin tear easily?</StoryHandoff></>}
+        {section.id === 'graphene-discovery' && <><GrapheneLab scrollRoot={pageRef} /><StoryHandoff to="why-it-matters">We have one sheet. Would something so thin tear easily?</StoryHandoff></>}
         {section.id === 'making-it-useful' && <><ResearchCarousel /><StoryHandoff to="measuring-graphene">A model suggests how it happens. How do we check the material?</StoryHandoff></>}
         </React.Fragment>)}
       </article>

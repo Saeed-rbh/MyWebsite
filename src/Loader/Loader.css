@@ -18,7 +18,7 @@
   z-index: 99999;
   overflow: hidden;
   opacity: 1;
-  transition: opacity 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 160ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 #Intro { z-index: 100000; }
@@ -57,9 +57,9 @@
   min-height: min(520px, 82vh);
   width: min(520px, calc(100vw - 40px));
   opacity: 0;
-  transform: translate3d(0, 16px, 0) scale(0.97);
-  transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 12px, 0) scale(0.98);
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -70,8 +70,8 @@
 
 .Intro--retiring .GrapheneIntro {
   opacity: 0;
-  transform: translate3d(0, -10px, 0) scale(1.015);
-  transition-duration: 220ms;
+  transform: translate3d(0, -8px, 0) scale(1.01);
+  transition-duration: 110ms;
   transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
 }
 
@@ -135,23 +135,23 @@
   stroke-linecap: round;
   stroke-dasharray: 52;
   stroke-dashoffset: 52;
-  animation: loaderBondDraw 590ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: loaderBondDraw 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--cell-delay) + var(--segment-delay));
 }
 
 .loader-atomHalo {
   fill: rgba(235, 163, 122, 0.12);
   opacity: 0;
-  animation: loaderNodeReveal 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--cell-delay) + var(--segment-delay) + 130ms);
+  animation: loaderNodeReveal 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--cell-delay) + var(--segment-delay) + 50ms);
 }
 
 .loader-atom {
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  animation: loaderNodeReveal 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(var(--cell-delay) + var(--segment-delay) + 130ms);
+  animation: loaderNodeReveal 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--cell-delay) + var(--segment-delay) + 50ms);
 }
 
 @keyframes loaderBondDraw {

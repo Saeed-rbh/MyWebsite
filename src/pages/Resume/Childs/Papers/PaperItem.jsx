@@ -4,7 +4,6 @@ import { HiArrowSmRight } from "react-icons/hi";
 import { SiGooglescholar } from "react-icons/si";
 import { useSpring, animated, easings } from "react-spring";
 import { useInView } from "react-intersection-observer";
-import { Stage } from "@react-three/drei";
 
 const PaperItem = ({
   paper,

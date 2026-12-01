@@ -229,6 +229,15 @@ const InteractiveDiv = (props) => {
     <animated.div
       className={name}
       id={name}
+      tabIndex={0}
+      aria-label={title}
+      aria-expanded={isActive}
+      onKeyDown={(event) => {
+        if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          handleClickClose();
+        }
+      }}
       data-page-entrance="intro"
       data-entrance-order={seqId}
       style={{

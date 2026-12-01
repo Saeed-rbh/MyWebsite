@@ -7,7 +7,8 @@
   position: absolute;
   inset: 84px 0 0;
   height: calc(100dvh - 84px);
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: transparent;
   color: var(--ink);
   text-align: left;
@@ -65,7 +66,8 @@
 .heroProof a { display: inline-flex; align-items: center; gap: 15px; font-size: 11px; min-height: 44px; color: var(--blue); }
 .credits { border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 30px; padding: 23px 0 28px; margin-top: 20px; }
 .credits small { display: block; color: #71819d; font-size: 8px; letter-spacing: .12em; line-height: 1.7; margin-bottom: 7px; }.credits strong { font-size: 11px; font-weight: 400; }
-.chapterNav { position: sticky; top: 2px; z-index: 6; display: flex; align-items: center; justify-content: center; gap: clamp(20px, 5vw, 75px); padding: 0 20px; border-block: 1px solid rgba(177,198,233,.3); background: rgba(247,249,253,.88); backdrop-filter: blur(20px); }
+.chapterNav { position: sticky; top: 2px; z-index: 6; width: 100%; max-width: 100%; display: flex; align-items: center; justify-content: center; gap: clamp(20px, 5vw, 75px); padding: 0 20px; border-block: 1px solid rgba(177,198,233,.3); background: rgba(247,249,253,.88); backdrop-filter: blur(20px); scrollbar-width: none; }
+.chapterNav::-webkit-scrollbar { display: none; }
 .chapterNav a { font-size: 10px; line-height: 1.4; min-height: 50px; display: inline-flex; align-items: center; gap: 10px; color: #63738d; border-bottom: 1px solid transparent; transition: color 250ms ease, border-color 250ms ease; }.chapterNav a>span { font-size: 8px; color: #91a3c2; }.chapterNav a[aria-current] { color: var(--blue); border-color: var(--blue); }
 .section { max-width: 1260px; margin: auto; padding: 105px clamp(24px, 6vw, 70px); }
 .section h2 { font: 400 clamp(38px, 4.5vw, 62px)/1.06 'DM Serif Display', serif; letter-spacing: -.04em; text-wrap: balance; }

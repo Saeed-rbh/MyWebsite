@@ -28,6 +28,7 @@ const AwardsMain = ({
     marginLeft: 30,
     paddingBottom: isActive ? 10 : 0,
     height: isActive ? "max-content" : "100%",
+    immediate: ["height"],
     // width: stages[1] ? elementSize - 5 : elementSize - size[1] - 20,
     // minWidth: stages[1] ? elementSize - size[1] - 20 : size[1],
     // maxWidth: stages[1] ? size[1] : elementSize - 5,

@@ -5,10 +5,8 @@ import "./Loader.css";
 import { updateVisibility } from "../actions/Actions";
 import { hasSeenIntro, markIntroSeen } from "./introSession";
 
-const PREPARE_TIME = 300;
-const MINIMUM_DISPLAY_TIME = 1150;
-const CONTENT_EXIT_TIME = 220;
-const EXIT_TIME = 500;
+const CONTENT_EXIT_TIME = 70;
+const EXIT_TIME = 160;
 
 const Loader = ({ routeReady, onComplete }) => {
   const dispatch = useDispatch();
@@ -18,7 +16,6 @@ const Loader = ({ routeReady, onComplete }) => {
   const [retiring, setRetiring] = useState(false);
   const [fade, setFade] = useState(false);
   const [showLoader, setShowLoader] = useState(!introSeen);
-  const [minimumElapsed, setMinimumElapsed] = useState(introSeen);
   const [reducedMotion] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   const dataReady = useSelector((state) => state.data.academicData.length > 0);
@@ -43,22 +40,14 @@ const Loader = ({ routeReady, onComplete }) => {
   }, []);
 
   useEffect(() => {
-    if (introSeen) return undefined;
-    const timer = setTimeout(() => setMinimumElapsed(true), reducedMotion ? 0 : MINIMUM_DISPLAY_TIME);
-    return () => clearTimeout(timer);
-  }, [introSeen, reducedMotion]);
+    if (dataReady && !visibility) dispatch(updateVisibility(true));
+  }, [dataReady, dispatch, visibility]);
 
   useEffect(() => {
-    if (!dataReady || visibility) return undefined;
-    const timer = setTimeout(() => dispatch(updateVisibility(true)), reducedMotion || introSeen ? 0 : PREPARE_TIME);
+    if (!showLoader || !entered || !visibility || !routeReady) return undefined;
+    const timer = setTimeout(() => setRetiring(true), reducedMotion ? 0 : 90);
     return () => clearTimeout(timer);
-  }, [dataReady, dispatch, introSeen, reducedMotion, visibility]);
-
-  useEffect(() => {
-    if (!visibility || !routeReady || !minimumElapsed) return undefined;
-    const timer = setTimeout(() => setRetiring(true), reducedMotion ? 0 : 120);
-    return () => clearTimeout(timer);
-  }, [minimumElapsed, reducedMotion, routeReady, visibility]);
+  }, [entered, reducedMotion, routeReady, showLoader, visibility]);
 
   useEffect(() => {
     if (!retiring) return undefined;
@@ -71,7 +60,7 @@ const Loader = ({ routeReady, onComplete }) => {
     const timer = setTimeout(() => {
       markIntroSeen();
       setShowLoader(false);
-    }, reducedMotion ? 0 : EXIT_TIME + 150);
+    }, reducedMotion ? 0 : EXIT_TIME + 60);
     return () => clearTimeout(timer);
   }, [fade, reducedMotion]);
 

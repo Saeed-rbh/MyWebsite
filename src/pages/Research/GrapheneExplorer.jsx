@@ -5,11 +5,11 @@ import { useReducedMotion } from 'motion/react';
 import * as THREE from 'three';
 
 // Preserve the authored lattice while keeping this explorer focused on its layers.
-const modelUrls = ['/grapheneNew1.gltf', '/grapheneNew2.gltf', '/grapheneNew3.gltf'];
+const modelUrl = '/grapheneNew1.gltf';
 const cameraViews = { perspective: [7.8, 8, 10], top: [0, 16, 0.01], edge: [0, 0.2, 17] };
 
 function Layer({ index, separation, single, reducedMotion }) {
-  const { scene: original } = useGLTF(modelUrls[index]);
+  const { scene: original } = useGLTF(modelUrl);
   const group = useRef();
   const visibility = useRef(1);
   const { invalidate } = useThree();

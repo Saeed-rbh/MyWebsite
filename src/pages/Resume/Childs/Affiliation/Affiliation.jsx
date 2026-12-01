@@ -17,7 +17,6 @@ export const Affiliation = () => {
     name,
     size,
     title,
-    padding,
     top,
     rand,
     isActive,
@@ -168,9 +167,7 @@ export const Affiliation = () => {
       <ContentDiv
         animatedStyle={animatedStyle}
         name={name}
-        size={size}
         title={title}
-        padding={padding}
         height={height}
       />
     </animated.div>

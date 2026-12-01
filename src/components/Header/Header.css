@@ -93,9 +93,11 @@
   from { stroke-dashoffset: 2500; fill: transparent; stroke: var(--chrome-accent, #d49d81); }
   to { stroke-dashoffset: 0; fill: var(--chrome-logo-fill, rgba(212, 157, 129, .12)); stroke: var(--chrome-accent, #d49d81); }
 }
-@media (max-width: 640px) {
-  .HomePage-M-T-H.HomeLandingHeader { top: 16px; }
+@media (max-width: 640px), (pointer: coarse) {
+  .HomePage-M-T-H.HomeLandingHeader { top: 16px; height: 48px; }
+  .HomeLandingHeader .HomePage-M-T-L button { min-height: 48px; min-width: 48px; }
   .HomeLandingHeader .HomePage-M-T-L button svg { width: 24px; height: 24px; margin-right: 6px; }
+  .HomeLandingHeader .HomePage-M-T-R { flex: 0 0 48px; width: 48px; height: 48px; right: -11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .HomeLandingHeader .animated-logo-path { animation: none; stroke-dashoffset: 0; fill: var(--chrome-logo-fill, rgba(212, 157, 129, .12)); }

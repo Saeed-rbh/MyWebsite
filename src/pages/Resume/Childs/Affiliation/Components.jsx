@@ -18,7 +18,7 @@ const ImageDiv = ({ animatedStyle, imageSrc, height }) => (
   </animated.div>
 );
 
-const ContentDiv = ({ animatedStyle, name, size, title, height }) => (
+const ContentDiv = ({ animatedStyle, name, title, height }) => (
   <animated.div className={name} style={animatedStyle}>
     <animated.p
       style={{
@@ -27,15 +27,13 @@ const ContentDiv = ({ animatedStyle, name, size, title, height }) => (
     >
       {title}
     </animated.p>
-    <animated.h1>
-      PhD, <ExternalLink href="https://www.picssl.ca/">PICSSL Lab</ExternalLink>
-    </animated.h1>
-    <animated.h1>Lassonde School of Engineering</animated.h1>
+    <animated.h1>PhD in Mechanical Engineering</animated.h1>
+    <animated.h1>Doctoral research at <ExternalLink href="https://www.picssl.ca/">PICSSL Lab</ExternalLink></animated.h1>
     <div style={{ display: 'flex', alignItems: 'center', marginTop: "2px" }}>
       <animated.h1 style={{ margin: 0, marginRight: "5px" }}>
         <ExternalLink href="https://www.yorku.ca/">York University</ExternalLink>
       </animated.h1>
-      <animated.h1 style={{ margin: 0 }}>Toronto, CA</animated.h1>
+      <animated.h1 style={{ margin: 0 }}>Toronto</animated.h1>
     </div>
   </animated.div>
 );

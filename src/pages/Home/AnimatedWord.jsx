@@ -2,7 +2,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { popupsData } from "../../data/homePopupsData";
-import semImage from "../../assets/gallery/sem.png";
+import semImage from "../../assets/gallery/sem.webp";
 import styles from "./AnimatedWord.module.css";
 
 const previewImages = {

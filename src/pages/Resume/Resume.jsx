@@ -38,11 +38,11 @@ const projectTabs = new Map([
 const profileEntrance = {
   autoOpening: false,
   openingTimings: {
-    profile: { delay: 0, duration: 540, y: 16 },
-    navigation: { delay: 90, duration: 460, y: 8 },
-    heading: { delay: 170, duration: 480, y: 10 },
-    feature: { delay: 250, duration: 500, y: 14 },
-    shortcuts: { delay: 350, duration: 480, y: 12 },
+    profile: { delay: 0, duration: 280, y: 10 },
+    navigation: { delay: 30, duration: 260, y: 6 },
+    heading: { delay: 60, duration: 280, y: 8 },
+    feature: { delay: 90, duration: 300, y: 10 },
+    shortcuts: { delay: 120, duration: 280, y: 8 },
   },
 };
 

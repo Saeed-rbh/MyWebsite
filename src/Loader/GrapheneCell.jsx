@@ -22,7 +22,7 @@ const GrapheneSVG = ({ points, className }) => {
       {points.map((point, index) => {
         const next = points[(index + 1) % points.length];
         return (
-          <g key={index} style={{ "--segment-delay": `${index * 70}ms` }}>
+          <g key={index} style={{ "--segment-delay": `${index * 30}ms` }}>
             <line className="loader-bondBase" x1={point.x} y1={point.y} x2={next.x} y2={next.y} />
             <line
               className="loader-bond"

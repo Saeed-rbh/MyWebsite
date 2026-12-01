@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { animated } from "react-spring";
-import { ContactDetails, PersonalTitle, PersonalDetails } from "./ExternalLink";
+import { PersonalTitle } from "./ExternalLink";
+import { cvResearch } from "../../../../data/cvResearch.mjs";
+import { homeResume } from "../../../../data/homeResume.mjs";
 import { useUtilize } from "../../Styles/useUtilize";
 import { useSelector } from "react-redux";
 import useScrollPosition from "../../General/useScrollPosition";
@@ -14,8 +16,6 @@ export const PersonalInfo = () => {
   const {
     id,
     size,
-    padding,
-    title,
     name,
     top,
     adjustViewport,
@@ -53,15 +53,6 @@ export const PersonalInfo = () => {
     boxSize: "border-box",
   };
 
-  const Main = {
-    padding: "0px 20px",
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-around",
-    alignItems: "center",
-    width: "100%",
-    margin: "7px",
-  };
   const [initial, setInitial] = useState(false);
   // Calculate dynamic blur
   // Starts blurring when component is 50px from the top (offset by menu height approx)
@@ -91,24 +82,41 @@ export const PersonalInfo = () => {
     scrollOpacity: opacityValue,
   });
 
-  const memoizedTitle = useMemo(
-    () => <PersonalTitle title={title} size={size} padding={padding} />,
-    [title, size, padding]
-  );
+  const email = list?.[0]?.email || "saeedarabha@outlook.com";
 
   return (
-    <animated.div
-      ref={ref}
-      style={{ ...Style, ...combinedStyle }}
-      className={name}
-      id={name}
-      data-page-entrance="intro"
-      data-entrance-order="0"
-    >
-      {memoizedTitle}
-      <PersonalDetails MainStyle={{ ...Main }} info={list ? list[0] : null} />
-      <ContactDetails MainStyle={{ ...Main }} info={list ? list[0] : null} />
-    </animated.div>
+    <>
+      <animated.div
+        ref={ref}
+        style={{ ...Style, ...combinedStyle }}
+        className={name}
+        id={name}
+        data-page-entrance="intro"
+        data-entrance-order="0"
+      >
+        <PersonalTitle title="Materials R&D" size={size} />
+        <div className="cv-profile">
+          <strong>Process development and metrology</strong>
+          <span>Recovered 316 mg of graphene from 1 g of graphite across three passes.</span>
+          <div className="cv-profile-actions">
+            <a className="cv-resume-link" href={homeResume.links[0].href} download>Résumé (PDF)</a>
+            <button type="button" popoverTarget="cv-research-results">Research results</button>
+            <a href={`mailto:${email}`}>Email</a>
+          </div>
+        </div>
+      </animated.div>
+      <section id="cv-research-results" popover="auto" aria-labelledby="cv-research-heading">
+        <button type="button" popoverTarget="cv-research-results" popoverTargetAction="hide">Close</button>
+        <h2 id="cv-research-heading">Selected research results</h2>
+        {cvResearch.map(({ title, text, url, source }) => (
+          <article key={title}>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            {url && <a href={url}>{source}</a>}
+          </article>
+        ))}
+      </section>
+    </>
   );
 };
 

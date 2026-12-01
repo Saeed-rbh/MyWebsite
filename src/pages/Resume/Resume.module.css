@@ -317,8 +317,8 @@
   .identity .kicker { font-size: 9px; margin-bottom: 6px; }
   .contact { max-width: none; margin-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 14px; }
   .contact .primary { margin: 0; }
-  .contact .email { grid-column: 1 / -1; justify-self: start; margin-top: 0; }
-  .contact > :is(.primary,button) { font-size: 12px; }
+  .contact .email { grid-column: 1 / -1; justify-self: start; margin-top: 0; min-height: 48px; }
+  .contact > :is(.primary,button) { font-size: 12px; min-height: 48px; }
   .panel { overflow: visible; scrollbar-gutter: auto; }
   .dossier { overflow: visible; }
   .tabs {
@@ -330,7 +330,8 @@
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
   }
-  .tabs button { font-size: 12px; }
+  .tabs button { font-size: 12px; min-height: 48px; }
+  .projectLink a, .entry > a { min-height: 48px; }
 
 }
 @container research-profile (max-width: 400px) {

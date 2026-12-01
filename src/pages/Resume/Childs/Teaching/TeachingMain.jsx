@@ -29,6 +29,7 @@ const TeachingMain = ({
     paddingBottom: isActive ? 10 : 0,
     overflow: isActive ? "auto" : "hidden",
     height: isActive ? "max-content" : "100%",
+    immediate: ["height"],
     // minWidth: stages[1] ? elementSize - size[1] - 20 : size[1],
     // maxWidth: stages[1] ? size[1] : elementSize - 5,
     // boxSizing: "border-box",

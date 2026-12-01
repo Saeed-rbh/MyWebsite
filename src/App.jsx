@@ -25,9 +25,8 @@ const WorkStory = lazy(() => import("./pages/WorkStory/WorkStory"));
 const Journal = lazy(() => import("./pages/Journal/Journal"));
 const JournalPaper = lazy(() => import("./pages/Journal/JournalPaper"));
 import Loader from "./Loader/Loader";
-const AdminDashboard = lazy(() => import("./pages/Admin/AdminDashboard"));
-const Login = lazy(() => import("./pages/Admin/Login"));
 const Mafia = lazy(() => import("./pages/Mafia/Mafia"));
+const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
 
 import { HelmetProvider } from "react-helmet-async";
 
@@ -50,9 +49,7 @@ function AppContent({ onRouteReady, introComplete }) {
     }
   })();
 
-  // Hide global elements on Admin Dashboard, Login page
   const isCommercialization = normalizedPath.replace(/\/$/, '') === '/venture';
-  const isDashboard = normalizedPath.startsWith('/admin') || normalizedPath === '/login';
   const isWorkStoryPage = normalizedPath === '/R&D-Portfolio' || normalizedPath === '/work-story';
   const isMafia = normalizedPath === '/Mafia';
 
@@ -62,12 +59,12 @@ function AppContent({ onRouteReady, introComplete }) {
         <div className="BackgroundColor1"></div>
       </div>
       {/* Floating carbon lattice — root-level so z-index works correctly */}
-      {visibility && !isDashboard && !isWorkStoryPage && !isMafia && <BackgroundLattice theme={isCommercialization ? "light" : "dark"} />}
-      {/* Show Mouse everywhere except Admin/Login */}
-      {visibility && !isDashboard && !isCommercialization && <Mouse />}
+      {visibility && !isWorkStoryPage && !isMafia && <BackgroundLattice theme={isCommercialization ? "light" : "dark"} />}
+      {/* Show Mouse on desktop dark portfolio routes */}
+      {visibility && !isCommercialization && <Mouse />}
 
       {/* Use one shared header and menu across the public portfolio pages. */}
-      {visibility && introComplete && !isDashboard && (
+      {visibility && introComplete && (
         <div
           role={isMenuOpen ? "dialog" : undefined}
           aria-modal={isMenuOpen ? true : undefined}
@@ -77,7 +74,7 @@ function AppContent({ onRouteReady, introComplete }) {
           <Menu />
         </div>
       )}
-      {visibility && introComplete && !isDashboard && <Footer accent={isCommercialization ? "#0645ee" : "#d49d81"} />}
+      {visibility && introComplete && <Footer accent={isCommercialization ? "#0645ee" : "#d49d81"} />}
 
       <ErrorBoundary key={location.pathname} onError={onRouteReady}>
           <Suspense fallback={null}>
@@ -98,9 +95,9 @@ function AppContent({ onRouteReady, introComplete }) {
                   <Route path="/nanofluids" element={<Nanofluids />} />
                   <Route path="/metrology" element={<Metrology />} />
                   <Route exact path="/Graphene" element={<Graphene />} />
+                  <Route path="/graphene" element={<Navigate to="/Graphene" replace />} />
                   <Route path="/Mafia" element={<Mafia />} />
-                  <Route exact path="/admin" element={<AdminDashboard />} />
-                  <Route exact path="/login" element={<Login />} />
+                  <Route path="*" element={<NotFound />} />
                 </Routes>
                 <SiteMotionObserver />
                 <RouteReady onReady={onRouteReady} />

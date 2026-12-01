@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import useGrapheneReveals from './useGrapheneReveals';
 import AtomisticThoughtExperiment from './AtomisticThoughtExperiment';
 import SEO from '../../components/SEO/SEO';
+import { buildAtomsSchema } from '../../data/siteSeo.mjs';
 import { atomsArticle as article } from '../../data/atomsArticle.mjs';
 import { ScrollFade } from '../Commercialization/StoryMotion';
 import AtomisticExplorer from './AtomisticExplorer';
@@ -409,7 +410,7 @@ export default function Atoms() {
 
   return (
     <div ref={pageRef} className={`${styles.page} ${s.page}`} data-site-motion-ignore="true">
-      <SEO title={`${article.title} | Saeed Arabha`} description={article.description} type="article" />
+      <SEO title={`${article.title} | Saeed Arabha`} description={article.description} type="article" schema={buildAtomsSchema(article)} />
       <a
         href="#atoms-explorer"
         className={s.skip}

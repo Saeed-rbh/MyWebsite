@@ -12,7 +12,8 @@ class ModelBoundary extends React.Component {
   render() { return this.state.failed ? null : this.props.children; }
 }
 
-export default function GrapheneLab() {
+export default function GrapheneLab({ scrollRoot }) {
+  const sectionRef = React.useRef(null);
   const [mounted, setMounted] = useState(false);
   const [status, setStatus] = useState('loading');
   const [attempt, setAttempt] = useState(0);
@@ -23,17 +24,29 @@ export default function GrapheneLab() {
   const onReady = useCallback(() => setStatus('ready'), []);
   const onUnavailable = useCallback(() => setStatus('unavailable'), []);
   const onOrbitStart = useCallback(() => setView(current => current.name === 'custom' ? current : { name: 'custom' }), []);
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    if (!window.IntersectionObserver || window.location.hash === '#graphene-explorer') {
+      setMounted(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      setMounted(true);
+    }, { root: scrollRoot.current, rootMargin: '400px 0px' });
+    observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, [scrollRoot]);
 
-  return <section id="graphene-explorer" className={styles.experience} aria-labelledby="explorer-title">
+  return <section ref={sectionRef} id="graphene-explorer" className={styles.experience} aria-labelledby="explorer-title">
     <header className={styles.explorerHeading} data-graphene-reveal="0">
       <div><span className={styles.eyebrow}>Explore the structure</span><h2 id="explorer-title">From graphite to <span className={styles.textAccent}>graphene.</span></h2></div>
       <span className={styles.labBadge}>Interactive 3D</span>
     </header>
     <div className={styles.lab}>
       <div className={styles.labStage}>
-        <div className={styles.viewport} data-interactive={status === 'ready'} role="group" aria-label="Carbon structure explorer" aria-busy={status === 'loading'}>
-          {status !== 'ready' && <div className={styles.labPlaceholder} role="status">
+        <div className={styles.viewport} data-interactive={status === 'ready'} role="group" aria-label="Carbon structure explorer" aria-busy={mounted && status === 'loading'}>
+          {mounted && status !== 'ready' && <div className={styles.labPlaceholder} role="status">
             {status === 'loading' ? <><span className={styles.labLoader} aria-hidden="true" /><p>Loading the structure…</p></> : <><p>The 3D model could not load.</p><button type="button" onClick={() => { setAttempt(value => value + 1); setStatus('loading'); }}>Try again</button></>}
           </div>}
           {mounted && status !== 'unavailable' && <ModelBoundary key={attempt} onUnavailable={onUnavailable}>

@@ -1,0 +1,49 @@
+# Saeed Arabha
+
+> Materials scientist and PhD mechanical engineer (Toronto, Canada) working on graphene and two-dimensional nanomaterials, compressible flow exfoliation (CFE), experimental characterization and metrology, and molecular dynamics modeling.
+
+Canonical site: https://www.saeedarabha.com
+Sitemap: https://www.saeedarabha.com/sitemap.xml
+Resume (PDF): https://www.saeedarabha.com/materials-rd-resume.pdf
+LinkedIn: https://www.linkedin.com/in/saeedarabha/
+
+## When to use this site
+
+Use this site when an agent or reader needs primary source material on:
+- Evaluating Saeed Arabha for materials R&D, process development, metrology, or computational materials roles and research collaborations.
+- Understanding compressible flow exfoliation (CFE), gas-assisted layer separation of graphite, hexagonal boron nitride (hBN), and molybdenum disulfide (MoS2), and how gas pressure, temperature, and flow conditions affect exfoliated sheet quality.
+- Reviewing experimental 2D materials characterization workflows across Raman spectroscopy, X-ray photoelectron spectroscopy (XPS), transmission and scanning electron microscopy (TEM/SEM), atomic force microscopy (AFM), and UV-Vis spectroscopy.
+- Exploring interactive and plain-language guides to graphene, solid-liquid nanofluid heat transfer, and classical or machine-learning interatomic potential molecular dynamics simulations.
+- Examining customer discovery findings (40+ industry interviews), candidate business models (graphite/mining licensing vs. concrete/composite additives), and pilot validation plans from the CFE commercialization case study.
+
+How to query this site:
+- Send `Accept: text/markdown` to any canonical URL below to receive a concise Markdown representation with `Vary: Accept`.
+- Fetch `/sitemap.xml` for the complete list of 22 indexable URLs.
+
+## Core portfolio and technical guides
+
+- [Home](https://www.saeedarabha.com/): Overview of Saeed Arabha's materials science, process engineering, and metrology work.
+- [R&D Portfolio](https://www.saeedarabha.com/R&D-Portfolio): End-to-end research narrative connecting compressible flow exfoliation apparatus design, characterization feedback, and atomistic/continuum modeling.
+- [Research Profile & Academic CV](https://www.saeedarabha.com/AcademicCV): Experience, PhD research, methods in practice, technical toolset, awards, teaching, and full publication record.
+- [Venture — Materials Commercialization](https://www.saeedarabha.com/venture): Lab2Market / Inventor to Founder case study translating 40+ customer interviews into entry-market choices and a six-month pilot validation plan.
+- [Meet Graphene](https://www.saeedarabha.com/Graphene): Interactive 3D lattice explorer and scientific guide covering graphene properties, production routes, characterization, and applications.
+- [Metrology of 2D Materials](https://www.saeedarabha.com/metrology): Six characterization methods (UV-Vis, TEM, AFM, SEM, XPS, Raman) with original dissertation data and spectra.
+- [Atomic Simulation](https://www.saeedarabha.com/simulate-atoms): Interactive water and Lennard-Jones molecular dynamics teaching guide connected to published thermal-transport studies.
+- [Nanofluids & Interfacial Heat Transfer](https://www.saeedarabha.com/nanofluids): How structured liquid nanolayers around nanoparticles govern density, viscosity, and interfacial thermal conductance.
+- [The Journal](https://www.saeedarabha.com/journal/): Plain-language research stories and figures for 13 peer-reviewed publications (2018–2026).
+
+## Peer-reviewed publication stories
+
+- [Free-Energy Mapping of Gas-Assisted Exfoliation Pathways for Graphene under Compressible Flow (2026)](https://www.saeedarabha.com/journal/free-energy-mapping-of-gas-assisted-exfoliation-pathways-for-graphene-under-compressible-flow-im/)
+- [Compressible Flow Exfoliation of Two-Dimensional Nanomaterials: Insights Into Layer Separation Informed by Gas Dynamics (2026)](https://www.saeedarabha.com/journal/compressible-flow-exfoliation-of-two-dimensional-nanomaterials-insights-into-layer-separation-in/)
+- [Nonreciprocal forces enable cold-to-hot heat transfer between nanoparticles (2023)](https://www.saeedarabha.com/journal/nonreciprocal-forces-enable-cold-to-hot-heat-transfer-between-nanoparticles/)
+- [Lattice thermal conductivity and Young's modulus of XN4 (X = Be, Mg, Pt) 2D materials using machine learning interatomic potentials (2023)](https://www.saeedarabha.com/journal/lattice-thermal-conductivity-and-young-s-modulus-of-xn-4-x-be-mg-and-pt-2d-materials-using-machi/)
+- [Interfacial thermal conductance between TiO2 nanoparticle and water: A molecular dynamics study (2022)](https://www.saeedarabha.com/journal/interfacial-thermal-conductance-between-tio2-nanoparticle-and-water-a-molecular-dynamics-study/)
+- [Interactions of gas particles with graphene during high-throughput compressible flow exfoliation (2022)](https://www.saeedarabha.com/journal/interactions-of-gas-particles-with-graphene-during-high-throughput-compressible-flow-exfoliation/)
+- [Recent advances in lattice thermal conductivity calculation using machine-learning interatomic potentials (2021)](https://www.saeedarabha.com/journal/recent-advances-in-lattice-thermal-conductivity-calculation-using-machine-learning-interatomic-p/)
+- [Thermo-mechanical properties of nitrogenated holey graphene (C2N): ML vs. classical potentials (2021)](https://www.saeedarabha.com/journal/thermo-mechanical-properties-of-nitrogenated-holey-graphene-c2n-a-comparison-of-machine-learning/)
+- [Elucidation of thermo-mechanical properties of silicon nanowires from a molecular dynamics perspective (2021)](https://www.saeedarabha.com/journal/elucidation-of-thermo-mechanical-properties-of-silicon-nanowires-from-a-molecular-dynamics-persp/)
+- [Engineered porous borophene with tunable anisotropic properties (2020)](https://www.saeedarabha.com/journal/engineered-porous-borophene-with-tunable-anisotropic-properties/)
+- [Effect of planar torsional deformation on the thermal conductivity of 2D nanomaterials (2020)](https://www.saeedarabha.com/journal/effect-of-planar-torsional-deformation-on-the-thermal-conductivity-of-2d-nanomaterials-a-molecul/)
+- [Thermal transport at a nanoparticle-water interface: MD and continuum modeling (2019)](https://www.saeedarabha.com/journal/thermal-transport-at-a-nanoparticle-water-interface-a-molecular-dynamics-and-continuum-modeling/)
+- [Importance of nanolayer formation in nanofluid properties: Ag-water MD simulations (2018)](https://www.saeedarabha.com/journal/importance-of-nanolayer-formation-in-nanofluid-properties-equilibrium-molecular-dynamic-simulati/)

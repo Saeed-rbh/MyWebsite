@@ -1,0 +1,8 @@
+# Generated builds, local previews, and Graphify's own output
+/tmp/
+/dist/
+/graphify-out/
+/.codex/previews/
+
+# Installed dependencies, including tracked copies in subprojects
+node_modules/

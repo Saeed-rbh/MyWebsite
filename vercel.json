@@ -16,6 +16,11 @@
             "permanent": true
         },
         {
+            "source": "/graphene",
+            "destination": "/Graphene",
+            "permanent": true
+        },
+        {
             "source": "/commercialization",
             "destination": "/venture",
             "permanent": true
@@ -33,20 +38,41 @@
     ],
     "headers": [
         {
-            "source": "/admin",
+            "source": "/(.*)",
             "headers": [
                 {
-                    "key": "X-Robots-Tag",
-                    "value": "noindex"
+                    "key": "X-Content-Type-Options",
+                    "value": "nosniff"
+                },
+                {
+                    "key": "Referrer-Policy",
+                    "value": "strict-origin-when-cross-origin"
+                },
+                {
+                    "key": "X-Frame-Options",
+                    "value": "SAMEORIGIN"
+                },
+                {
+                    "key": "Permissions-Policy",
+                    "value": "camera=(), microphone=(), geolocation=()"
                 }
             ]
         },
         {
-            "source": "/login",
+            "source": "/assets/(.*)",
             "headers": [
                 {
-                    "key": "X-Robots-Tag",
-                    "value": "noindex"
+                    "key": "Cache-Control",
+                    "value": "public, max-age=31536000, immutable"
+                }
+            ]
+        },
+        {
+            "source": "/grapheneNew1.gltf",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=31536000, immutable"
                 }
             ]
         },
@@ -98,8 +124,8 @@
             "destination": "/journal/:slug/index.html"
         },
         {
-            "source": "/(.*)",
-            "destination": "/index.html"
+            "source": "/Mafia",
+            "destination": "/Mafia/index.html"
         }
     ]
 }

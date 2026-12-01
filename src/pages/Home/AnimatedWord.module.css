@@ -52,8 +52,9 @@
   .specialBackground { transition: none; }
 }
 
-@media (max-width: 640px) {
-  .specialBackground { padding: 0 7px 1px; }
+@media (max-width: 640px), (pointer: coarse) {
+  .specialBackground { position: relative; padding: 0 7px 1px; }
+  .specialBackground::after { content: ""; position: absolute; inset: -12px -4px; }
 }
 
 
