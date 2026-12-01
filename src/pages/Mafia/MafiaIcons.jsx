@@ -16,7 +16,7 @@ export function RoleIcon({ roleKey, size = 22, className = "" }) {
 
   switch (roleKey) {
     case "godfather":
-      // Classic fedora hat & crown brim
+      // Classic fedora hat & brim
       return (
         <svg {...common}>
           <path d="M3 16c3.5-1.4 14.5-1.4 18 0" />
@@ -27,11 +27,21 @@ export function RoleIcon({ roleKey, size = 22, className = "" }) {
       );
 
     case "drLecter":
-      // Precision scalpel / dark pulse cross
+      // Mafia Doctor shield & pulse
       return (
         <svg {...common}>
           <path d="M12 3l8 4.2v5.3c0 4.8-3.3 7.9-8 9.5-4.7-1.6-8-4.7-8-9.5V7.2L12 3z" />
           <path d="M8.5 12.2h2.2l1.2-2.7 1.8 5 1.1-2.3h1.7" />
+        </svg>
+      );
+
+    case "silencer":
+      // Natasha / Silencer — muted speaker wave
+      return (
+        <svg {...common}>
+          <path d="M11 5 6.5 9H3.5v6h3L11 19V5z" />
+          <path d="m15.5 9.5 5 5" />
+          <path d="m20.5 9.5-5 5" />
         </svg>
       );
 
@@ -56,7 +66,7 @@ export function RoleIcon({ roleKey, size = 22, className = "" }) {
       );
 
     case "detective":
-      // Magnifying glass with glint
+      // Magnifying glass
       return (
         <svg {...common}>
           <circle cx="10.8" cy="10.8" r="6.3" />
@@ -88,9 +98,22 @@ export function RoleIcon({ roleKey, size = 22, className = "" }) {
         </svg>
       );
 
+    case "mayor":
+      // Civic gavel / pillars of city hall
+      return (
+        <svg {...common}>
+          <path d="M4 9.5 12 4l8 5.5" />
+          <path d="M5 9.5h14" />
+          <path d="M7.5 9.5v7.5" />
+          <path d="M12 9.5v7.5" />
+          <path d="M16.5 9.5v7.5" />
+          <path d="M4 19.5h16" />
+        </svg>
+      );
+
     case "civilian":
     default:
-      // Citizen silhouette & star
+      // Citizen silhouette
       return (
         <svg {...common}>
           <circle cx="12" cy="8.2" r="3.4" />

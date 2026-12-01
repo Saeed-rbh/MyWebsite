@@ -5,7 +5,8 @@ import mafiaLogo from "../../assets/mafia_logo.jpg";
 import { RoleIcon, TabIcon } from "./MafiaIcons";
 import {
   DEFAULT_ROLES_CONFIG,
-  PRESETS,
+  PLAYER_COUNT_PILLS,
+  RECOMMENDED_LINEUPS,
   ROLE_DEFINITIONS,
   ROLE_ORDER,
   UI_TEXT,
@@ -13,16 +14,18 @@ import {
   computeNightPreview,
   createEmptyNightDraft,
   evaluateWinState,
-  findMatchingPreset,
   formatNum,
   getPlayerDisplayName,
+  getRecommendedLineupForCount,
   getRoleDescription,
   getRolePrimaryTitle,
   getRoleSecondaryTitle,
   getTeamCounts,
+  isMatchingRecommended,
   loadSavedState,
   saveState,
   secureShuffle,
+  summarizeConfigRoles,
   validateSetup,
 } from "./mafiaData";
 
@@ -30,8 +33,8 @@ const HOLD_UNLOCK_MS = 1050;
 const CARD_FLIP_GUARD_MS = 400;
 const CARD_FLIP_BACK_MS = 500;
 
-const UNIQUE_MAFIA_KEYS = ["godfather", "drLecter"];
-const UNIQUE_TOWN_KEYS = ["doctor", "detective", "sniper", "dieHard"];
+const UNIQUE_MAFIA_KEYS = ["godfather", "drLecter", "silencer"];
+const UNIQUE_TOWN_KEYS = ["doctor", "detective", "sniper", "dieHard", "mayor"];
 
 const Mafia = () => {
   const initialSaved = useMemo(() => loadSavedState(), []);
@@ -57,7 +60,6 @@ const Mafia = () => {
     Array.isArray(initialSaved?.playerNames) ? initialSaved.playerNames : []
   );
 
-  // Never boot directly into 'god' on reload so roles stay locked on the table
   const [gameState, setGameState] = useState(() => {
     const savedMode = initialSaved?.gameState;
     const hasPlayers =
@@ -84,6 +86,9 @@ const Mafia = () => {
   const [isNightPhase, setIsNightPhase] = useState(() =>
     Boolean(initialSaved?.isNightPhase)
   );
+  const [lastSilencedId, setLastSilencedId] = useState(() =>
+    initialSaved?.lastSilencedId ?? null
+  );
   const [gameLog, setGameLog] = useState(() =>
     Array.isArray(initialSaved?.gameLog) ? initialSaved.gameLog : []
   );
@@ -91,6 +96,7 @@ const Mafia = () => {
   // Mobile-friendly bottom sheets & dialogs
   const [roleInfoSheetKey, setRoleInfoSheetKey] = useState(null);
   const [isNamesSheetOpen, setIsNamesSheetOpen] = useState(false);
+  const [isGuideSheetOpen, setIsGuideSheetOpen] = useState(false);
   const [confirmModal, setConfirmModal] = useState(null); // null | 'abort' | 'redeal' | 'setup'
   const [renameTargetPlayer, setRenameTargetPlayer] = useState(null);
   const [renameDraft, setRenameDraft] = useState("");
@@ -112,6 +118,7 @@ const Mafia = () => {
   const [nightDraft, setNightDraft] = useState(() => createEmptyNightDraft());
   const [manualCasualtyOverrides, setManualCasualtyOverrides] = useState({});
 
+  const countStripRef = useRef(null);
   const timersRef = useRef([]);
   const queueTimer = useCallback((fn, delay) => {
     const id = window.setTimeout(() => {
@@ -129,18 +136,24 @@ const Mafia = () => {
     };
   }, []);
 
-  // Close sheets on Escape
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key !== "Escape") return;
       if (roleInfoSheetKey) setRoleInfoSheetKey(null);
+      else if (isGuideSheetOpen) setIsGuideSheetOpen(false);
       else if (isNamesSheetOpen) setIsNamesSheetOpen(false);
       else if (renameTargetPlayer) setRenameTargetPlayer(null);
       else if (confirmModal) setConfirmModal(null);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [roleInfoSheetKey, isNamesSheetOpen, renameTargetPlayer, confirmModal]);
+  }, [
+    roleInfoSheetKey,
+    isGuideSheetOpen,
+    isNamesSheetOpen,
+    renameTargetPlayer,
+    confirmModal,
+  ]);
 
   useEffect(() => {
     saveState({
@@ -152,6 +165,7 @@ const Mafia = () => {
       currentPlayerIndex,
       round,
       isNightPhase,
+      lastSilencedId,
       gameLog,
     });
   }, [
@@ -163,6 +177,7 @@ const Mafia = () => {
     currentPlayerIndex,
     round,
     isNightPhase,
+    lastSilencedId,
     gameLog,
   ]);
 
@@ -174,13 +189,38 @@ const Mafia = () => {
     () => validateSetup(rolesConfig, lang),
     [rolesConfig, lang]
   );
-  const activePreset = useMemo(
-    () => findMatchingPreset(rolesConfig),
+  const isBestMix = useMemo(
+    () => isMatchingRecommended(rolesConfig),
     [rolesConfig]
+  );
+  const currentRecommendation = useMemo(
+    () => getRecommendedLineupForCount(Math.max(5, teamCounts.total)),
+    [teamCounts.total]
   );
   const winState = useMemo(() => evaluateWinState(players), [players]);
 
+  // Keep the active player-count pill centered in the horizontal strip
+  useEffect(() => {
+    if (gameState !== "setup" || !countStripRef.current) return;
+    const activeChip = countStripRef.current.querySelector(
+      `[data-count-pill="${teamCounts.total}"]`
+    );
+    if (activeChip && typeof activeChip.scrollIntoView === "function") {
+      activeChip.scrollIntoView({
+        behavior: "smooth",
+        inline: "center",
+        block: "nearest",
+      });
+    }
+  }, [teamCounts.total, gameState, lang]);
+
   // --- SETUP HANDLERS ---
+
+  const selectRecommendedCount = (targetCount) => {
+    const clamped = Math.max(5, Math.min(20, targetCount));
+    const rec = getRecommendedLineupForCount(clamped);
+    setRolesConfig({ ...rec.config });
+  };
 
   const toggleUniqueRole = (roleKey) => {
     setRolesConfig((prev) => ({
@@ -196,26 +236,6 @@ const Mafia = () => {
       if (ROLE_DEFINITIONS[roleKey].unique && nextVal > 1) return prev;
       return { ...prev, [roleKey]: nextVal };
     });
-  };
-
-  // Top-level total player +/- stepper adjusts Simple Citizen (or Simple Mafia if Citizens=0)
-  const adjustTotalPlayers = (delta) => {
-    setRolesConfig((prev) => {
-      if (delta > 0) {
-        return { ...prev, civilian: (prev.civilian || 0) + 1 };
-      }
-      if ((prev.civilian || 0) > 0) {
-        return { ...prev, civilian: prev.civilian - 1 };
-      }
-      if ((prev.simpleMafia || 0) > 0) {
-        return { ...prev, simpleMafia: prev.simpleMafia - 1 };
-      }
-      return prev;
-    });
-  };
-
-  const applyPreset = (presetConfig) => {
-    setRolesConfig({ ...presetConfig });
   };
 
   const updateSeatNameInSetup = (index, value) => {
@@ -237,6 +257,7 @@ const Mafia = () => {
     setCurrentPlayerIndex(0);
     setRound(1);
     setIsNightPhase(false);
+    setLastSilencedId(null);
     setGameLog([]);
     setGodTab("roster");
     setRosterFilter("all");
@@ -399,6 +420,31 @@ const Mafia = () => {
     );
   };
 
+  const toggleMayorVeto = (playerId) => {
+    const target = players.find((p) => p.id === playerId);
+    if (!target) return;
+    const willUse = (target.vetoesLeft ?? 1) > 0;
+    setPlayers((prev) =>
+      prev.map((p) =>
+        p.id === playerId ? { ...p, vetoesLeft: willUse ? 0 : 1 } : p
+      )
+    );
+    if (willUse) {
+      appendLog(
+        UI_TEXT.en.logMayorVeto(round, getPlayerDisplayName(target, "en")),
+        UI_TEXT.fa.logMayorVeto(round, getPlayerDisplayName(target, "fa"))
+      );
+    }
+  };
+
+  const togglePlayerSilencedBadge = (playerId) => {
+    setPlayers((prev) =>
+      prev.map((p) =>
+        p.id === playerId ? { ...p, silencedToday: !p.silencedToday } : p
+      )
+    );
+  };
+
   const cycleSniperBullets = (playerId) => {
     setPlayers((prev) =>
       prev.map((p) => {
@@ -443,7 +489,6 @@ const Mafia = () => {
     setRenameTargetPlayer(null);
   };
 
-  // Toggle tap-to-target chip in Night console (tap once to select, tap again to clear)
   const toggleNightTarget = (field, playerId) => {
     setNightDraft((prev) => ({
       ...prev,
@@ -495,6 +540,7 @@ const Mafia = () => {
   const applyNightAndAdvanceDay = () => {
     const casualtySet = new Set(effectiveCasualtyIds);
     const casualtyPlayers = players.filter((p) => casualtySet.has(p.id));
+    const newlySilencedId = nightPreviewEn.silencedPlayerId;
 
     const namesEn = casualtyPlayers
       .map(
@@ -539,7 +585,10 @@ const Mafia = () => {
 
     setPlayers((prev) =>
       prev.map((p) => {
-        const next = { ...p };
+        const next = {
+          ...p,
+          silencedToday: newlySilencedId === p.id && !casualtySet.has(p.id),
+        };
         if (casualtySet.has(p.id)) {
           next.isOut = true;
           next.outReason = "night";
@@ -564,6 +613,7 @@ const Mafia = () => {
       })
     );
 
+    setLastSilencedId(newlySilencedId || null);
     setNightDraft(createEmptyNightDraft());
     setManualCasualtyOverrides({});
     setRound((r) => r + 1);
@@ -628,6 +678,96 @@ const Mafia = () => {
           <p className="sheet-role-desc">
             {getRoleDescription(roleInfoSheetKey, lang)}
           </p>
+        </div>
+      </div>
+    );
+  };
+
+  const renderLineupGuideSheet = () => {
+    if (!isGuideSheetOpen) return null;
+
+    return (
+      <div
+        className="sheet-backdrop"
+        onClick={() => setIsGuideSheetOpen(false)}
+      >
+        <div
+          className="ios-sheet ios-sheet-tall"
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="sheet-grabber" aria-hidden="true" />
+          <div className="sheet-toolbar">
+            <h3 className="sheet-toolbar-title">{t.guideSheetTitle}</h3>
+            <button
+              type="button"
+              className="sheet-done-btn"
+              onClick={() => setIsGuideSheetOpen(false)}
+            >
+              {t.doneBtn}
+            </button>
+          </div>
+
+          <p className="sheet-subhint">{t.guideSheetSub}</p>
+
+          <div className="sheet-scroll-body">
+            <div className="guide-rows-list">
+              {PLAYER_COUNT_PILLS.map((count) => {
+                const entry = RECOMMENDED_LINEUPS[count];
+                const counts = getTeamCounts(entry.config);
+                const isActive =
+                  isBestMix && teamCounts.total === count;
+
+                return (
+                  <button
+                    key={count}
+                    type="button"
+                    className={`guide-row-card ${isActive ? "active" : ""}`}
+                    onClick={() => {
+                      selectRecommendedCount(count);
+                      setIsGuideSheetOpen(false);
+                    }}
+                  >
+                    <div className="guide-row-top">
+                      <div className="guide-count-title">
+                        <span className="guide-num-pill">
+                          {formatNum(count, lang)}
+                        </span>
+                        <strong>
+                          {lang === "fa" ? entry.tagFa : entry.tagEn}
+                        </strong>
+                      </div>
+
+                      <span
+                        className={`guide-use-tag ${isActive ? "active" : ""}`}
+                      >
+                        {isActive ? t.activeLineupBtn : t.loadLineupBtn}
+                      </span>
+                    </div>
+
+                    <p className="guide-roles-line">
+                      {summarizeConfigRoles(entry.config, lang)}
+                    </p>
+
+                    <p className="guide-why-line">
+                      {lang === "fa" ? entry.whyFa : entry.whyEn}
+                    </p>
+
+                    <div className="guide-mini-counts">
+                      <span className="gmc-mafia">
+                        {formatNum(counts.mafia, lang)} {t.mafiaShort}
+                      </span>
+                      <span>·</span>
+                      <span className="gmc-town">
+                        {formatNum(counts.town, lang)} {t.townShort}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -807,7 +947,10 @@ const Mafia = () => {
             <span className="role-tile-icon">
               <RoleIcon roleKey={roleKey} size={20} />
             </span>
-            <span className={`role-check ${isSelected ? "checked" : ""}`} aria-hidden="true">
+            <span
+              className={`role-check ${isSelected ? "checked" : ""}`}
+              aria-hidden="true"
+            >
               {isSelected ? "✓" : "+"}
             </span>
           </div>
@@ -890,6 +1033,15 @@ const Mafia = () => {
       .slice(0, teamCounts.total)
       .filter((n) => n && n.trim()).length;
 
+    const recTag =
+      lang === "fa"
+        ? currentRecommendation.tagFa
+        : currentRecommendation.tagEn;
+    const recWhy =
+      lang === "fa"
+        ? currentRecommendation.whyFa
+        : currentRecommendation.whyEn;
+
     return (
       <div className="mafia-screen setup-screen">
         {/* Liquid Glass Top Toolbar */}
@@ -920,24 +1072,29 @@ const Mafia = () => {
 
         {/* Scrollable Content Layer */}
         <div className="screen-scroll-content setup-scroll">
-          {/* Player Count & Quick Presets Hero Card */}
+          {/* Smart Auto-Balanced Player Count Card */}
           <section className="hero-count-card">
             <div className="hero-count-top">
               <div className="hero-count-labels">
-                <span className="hc-title">{t.playersLabel}</span>
-                <span className="hc-sub">{t.setupSubtitle}</span>
+                <div className="hc-title-row">
+                  <span className="hc-title">{t.playersLabel}</span>
+                  <span
+                    className={`mix-mode-pill ${
+                      isBestMix ? "is-best" : "is-custom"
+                    }`}
+                  >
+                    {isBestMix ? `✦ ${t.autoBalancedBadge}` : t.customMixBadge}
+                  </span>
+                </div>
+                <span className="hc-tag">{recTag}</span>
               </div>
 
               <div className="touch-stepper hero-stepper">
                 <button
                   type="button"
                   className="touch-step-btn"
-                  disabled={
-                    teamCounts.total <= 4 ||
-                    ((rolesConfig.civilian || 0) === 0 &&
-                      (rolesConfig.simpleMafia || 0) === 0)
-                  }
-                  onClick={() => adjustTotalPlayers(-1)}
+                  disabled={teamCounts.total <= 5}
+                  onClick={() => selectRecommendedCount(teamCounts.total - 1)}
                   aria-label="Decrease players"
                 >
                   −
@@ -948,7 +1105,8 @@ const Mafia = () => {
                 <button
                   type="button"
                   className="touch-step-btn"
-                  onClick={() => adjustTotalPlayers(1)}
+                  disabled={teamCounts.total >= 20}
+                  onClick={() => selectRecommendedCount(teamCounts.total + 1)}
                   aria-label="Increase players"
                 >
                   +
@@ -956,19 +1114,49 @@ const Mafia = () => {
               </div>
             </div>
 
-            <div className="presets-segmented">
-              {PRESETS.map((preset) => (
+            {/* Scrollable 5..15 Player Count Strip */}
+            <div
+              ref={countStripRef}
+              className="counts-scroll-strip"
+              role="group"
+              aria-label="Select player count"
+            >
+              {PLAYER_COUNT_PILLS.map((num) => (
                 <button
-                  key={preset.players}
+                  key={num}
                   type="button"
-                  className={`preset-seg-btn ${
-                    activePreset === preset.players ? "active" : ""
-                  }`}
-                  onClick={() => applyPreset(preset.config)}
+                  data-count-pill={num}
+                  className={`count-chip ${
+                    teamCounts.total === num && isBestMix ? "active" : ""
+                  } ${teamCounts.total === num && !isBestMix ? "current-custom" : ""}`}
+                  onClick={() => selectRecommendedCount(num)}
                 >
-                  {t.presetBadge(preset.players)}
+                  {formatNum(num, lang)}
                 </button>
               ))}
+            </div>
+
+            {/* Balance Rationale & Quick Guide / Reset Actions */}
+            <div className="rec-rationale-bar">
+              <p className="rec-why-text">{recWhy}</p>
+              <div className="rec-actions-row">
+                <button
+                  type="button"
+                  className="inline-link-pill"
+                  onClick={() => setIsGuideSheetOpen(true)}
+                >
+                  {t.guideBtn}
+                </button>
+                {!isBestMix && teamCounts.total >= 5 && (
+                  <button
+                    type="button"
+                    className="inline-link-pill accent"
+                    onClick={() => selectRecommendedCount(teamCounts.total)}
+                  >
+                    {t.resetToBestBtn}
+                  </button>
+                )}
+              </div>
             </div>
           </section>
 
@@ -1132,7 +1320,7 @@ const Mafia = () => {
                 </div>
               </div>
 
-              {/* BACK FACE — Uniform stealth obsidian prevents face-glow leaks in dim rooms */}
+              {/* BACK FACE */}
               <div
                 className="playing-card-face card-back"
                 aria-hidden={!isFlipped}
@@ -1348,7 +1536,6 @@ const Mafia = () => {
 
     return (
       <div className="god-view-stack">
-        {/* Segmented Filter Control */}
         <div className="ios-segmented">
           {[
             ["all", t.filterAll],
@@ -1371,8 +1558,10 @@ const Mafia = () => {
           {filtered.map((player) => {
             const displayName = getPlayerDisplayName(player, lang);
             const hasResources =
+              player.silencedToday ||
               player.roleKey === "dieHard" ||
               player.roleKey === "sniper" ||
+              player.roleKey === "mayor" ||
               player.roleKey === "doctor" ||
               player.roleKey === "drLecter";
 
@@ -1398,10 +1587,14 @@ const Mafia = () => {
                   >
                     <span className="roster-player-name">
                       {displayName}
-                      <i className="rename-glyph" aria-hidden="true">✎</i>
+                      <i className="rename-glyph" aria-hidden="true">
+                        ✎
+                      </i>
                     </span>
                     <span className="roster-role-line">
-                      <strong>{getRolePrimaryTitle(player.roleKey, lang)}</strong>
+                      <strong>
+                        {getRolePrimaryTitle(player.roleKey, lang)}
+                      </strong>
                       <em>{getRoleSecondaryTitle(player.roleKey, lang)}</em>
                     </span>
                   </button>
@@ -1419,6 +1612,16 @@ const Mafia = () => {
 
                 {hasResources && (
                   <div className="roster-resources-bar">
+                    {player.silencedToday && (
+                      <button
+                        type="button"
+                        className="resource-chip silenced"
+                        onClick={() => togglePlayerSilencedBadge(player.id)}
+                      >
+                        {t.silencedToday}
+                      </button>
+                    )}
+
                     {player.roleKey === "dieHard" && (
                       <>
                         <button
@@ -1455,6 +1658,18 @@ const Mafia = () => {
                       </button>
                     )}
 
+                    {player.roleKey === "mayor" && (
+                      <button
+                        type="button"
+                        className={`resource-chip ${
+                          (player.vetoesLeft ?? 1) > 0 ? "active" : "spent"
+                        }`}
+                        onClick={() => toggleMayorVeto(player.id)}
+                      >
+                        {(player.vetoesLeft ?? 1) > 0 ? t.vetoReady : t.vetoUsed}
+                      </button>
+                    )}
+
                     {(player.roleKey === "doctor" ||
                       player.roleKey === "drLecter") && (
                       <button
@@ -1477,7 +1692,12 @@ const Mafia = () => {
     );
   };
 
-  const renderTargetChipGroup = (candidates, selectedId, field, disabledPredicate) => (
+  const renderTargetChipGroup = (
+    candidates,
+    selectedId,
+    field,
+    disabledPredicate
+  ) => (
     <div className="target-chips-wrap">
       {candidates.map((p) => {
         const isSelected = selectedId === p.id;
@@ -1505,6 +1725,7 @@ const Mafia = () => {
     const aliveMafia = alivePlayers.filter((p) => p.team === "mafia");
 
     const lecter = alivePlayers.find((p) => p.roleKey === "drLecter");
+    const silencer = alivePlayers.find((p) => p.roleKey === "silencer");
     const doctor = alivePlayers.find((p) => p.roleKey === "doctor");
     const detective = alivePlayers.find((p) => p.roleKey === "detective");
     const sniper = alivePlayers.find((p) => p.roleKey === "sniper");
@@ -1558,7 +1779,28 @@ const Mafia = () => {
           </section>
         )}
 
-        {/* 3. Town Doctor Save */}
+        {/* 3. Natasha / Silencer */}
+        {silencer && (
+          <section className="night-card">
+            <div className="night-card-head">
+              <div className="nc-title">
+                <RoleIcon roleKey="silencer" size={18} />
+                <span>{t.stepSilencer}</span>
+              </div>
+              {lastSilencedId && (
+                <span className="nc-meta">{t.repeatSilenceNote}</span>
+              )}
+            </div>
+            {renderTargetChipGroup(
+              alivePlayers,
+              nightDraft.silencerTargetId,
+              "silencerTargetId",
+              (p) => p.id === lastSilencedId
+            )}
+          </section>
+        )}
+
+        {/* 4. Town Doctor Save */}
         {doctor && (
           <section className="night-card">
             <div className="night-card-head">
@@ -1579,7 +1821,7 @@ const Mafia = () => {
           </section>
         )}
 
-        {/* 4. Detective Inquiry */}
+        {/* 5. Detective Inquiry */}
         {detective && (
           <section className="night-card">
             <div className="night-card-head">
@@ -1615,7 +1857,7 @@ const Mafia = () => {
           </section>
         )}
 
-        {/* 5. Sniper Shot */}
+        {/* 6. Sniper Shot */}
         {sniper && (
           <section className="night-card">
             <div className="night-card-head">
@@ -1638,7 +1880,7 @@ const Mafia = () => {
           </section>
         )}
 
-        {/* 6. Die-Hard Inquiry */}
+        {/* 7. Die-Hard Inquiry */}
         {dieHard && (
           <section className="night-card">
             <div className="night-card-head">
@@ -1782,7 +2024,6 @@ const Mafia = () => {
 
   const renderGodPanel = () => (
     <div className="mafia-screen god-screen">
-      {/* Top Toolbar */}
       <header className="glass-topbar god-topbar">
         <button
           type="button"
@@ -1799,13 +2040,20 @@ const Mafia = () => {
           </strong>
         </button>
 
-        <div className="live-counts-pill">
-          <span className="lc-mafia">
-            {formatNum(winState.aliveMafia, lang)} {t.mafiaShort}
+        <div
+          className="live-counts-pill"
+          aria-label={`${winState.aliveMafia} ${t.mafiaShort}, ${winState.aliveTown} ${t.townShort}`}
+        >
+          <span className="lc-item lc-mafia">
+            <i className="sh-dot dot-mafia" aria-hidden="true" />
+            {formatNum(winState.aliveMafia, lang)}
           </span>
-          <span className="lc-sep">·</span>
-          <span className="lc-town">
-            {formatNum(winState.aliveTown, lang)} {t.townShort}
+          <span className="lc-sep" aria-hidden="true">
+            /
+          </span>
+          <span className="lc-item lc-town">
+            <i className="sh-dot dot-town" aria-hidden="true" />
+            {formatNum(winState.aliveTown, lang)}
           </span>
         </div>
 
@@ -1821,7 +2069,6 @@ const Mafia = () => {
         </div>
       </header>
 
-      {/* Scrollable Moderator Content */}
       <div className="screen-scroll-content god-scroll">
         {renderWinOrChaosBanner()}
         {godTab === "roster" && renderGodRoster()}
@@ -1829,12 +2076,15 @@ const Mafia = () => {
         {godTab === "log" && renderGodLog()}
       </div>
 
-      {/* Thumb-Friendly Floating Liquid Glass Bottom Tab Bar */}
       <nav className="glass-tabbar" aria-label="Moderator navigation">
         {[
           ["roster", t.tabRoster, null],
           ["night", t.tabNight, null],
-          ["log", t.tabLog, gameLog.length > 0 ? formatNum(gameLog.length, lang) : null],
+          [
+            "log",
+            t.tabLog,
+            gameLog.length > 0 ? formatNum(gameLog.length, lang) : null,
+          ],
         ].map(([key, label, badge]) => (
           <button
             key={key}
@@ -1875,6 +2125,7 @@ const Mafia = () => {
         {gameState === "god" && renderGodPanel()}
 
         {renderRoleInfoSheet()}
+        {renderLineupGuideSheet()}
         {renderNamesSheet()}
         {renderRenamePlayerSheet()}
         {renderConfirmModal()}
