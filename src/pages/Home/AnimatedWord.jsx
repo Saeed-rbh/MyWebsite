@@ -2,18 +2,17 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { createPortal } from "react-dom";
 import { popupsData } from "../../data/homePopupsData";
-import semImage from "../../assets/gallery/sem.webp";
 import styles from "./AnimatedWord.module.css";
 
 const previewImages = {
-  "materials-scientist": "/images/commercialization/graphene-concept-v2-1000.webp",
-  "2d-nanomaterials": "/images/commercialization/graphene-concept-v2-1000.webp",
-  "materials-processing": "/images/commercialization/cfe-process-concept-v2-600.webp",
-  "compressible-flow-exfoliation": "/images/commercialization/cfe-process-concept-v2-600.webp",
-  "experimental-characterization": semImage,
-  "computational-modeling": "/journal-figures/graphene-sliding.jpg",
-  "commercialization": "/images/commercialization/pilot-concept-v2-600.webp",
-  "heat-transfer": "/images/commercialization/thermal-transparent.webp",
+  "materials-scientist": { src: "/images/popovers/graphene-concept-520.webp", width: 520, height: 260 },
+  "2d-nanomaterials": { src: "/images/popovers/graphene-concept-520.webp", width: 520, height: 260 },
+  "materials-processing": { src: "/images/popovers/cfe-process-concept-520.webp", width: 520, height: 293 },
+  "compressible-flow-exfoliation": { src: "/images/popovers/cfe-process-concept-520.webp", width: 520, height: 293 },
+  "experimental-characterization": { src: "/images/popovers/sem-520.webp", width: 480, height: 480 },
+  "computational-modeling": { src: "/images/popovers/graphene-sliding-520.webp", width: 520, height: 344 },
+  "commercialization": { src: "/images/popovers/pilot-concept-520.webp", width: 520, height: 293 },
+  "heat-transfer": { src: "/images/popovers/thermal-transparent-520.webp", width: 480, height: 480 },
 };
 
 const AnimatedWord = ({ word, onClick }) => {
@@ -26,6 +25,9 @@ const AnimatedWord = ({ word, onClick }) => {
   const closeRef = useRef(null);
   const restoringFocus = useRef(false);
   const cardRef = useRef(null);
+  const triggerRef = useRef(null);
+  const dismissTimer = useRef(null);
+
   const closeCard = () => {
     if (closeTimer.current) return;
     if (!expanded) {
@@ -50,12 +52,12 @@ const AnimatedWord = ({ word, onClick }) => {
     setClosing(true);
     closeTimer.current = window.setTimeout(finish, 440);
   };
-  const triggerRef = useRef(null);
-  const dismissTimer = useRef(null);
+
   const keepPreview = () => {
     window.clearTimeout(dismissTimer.current);
     setHoverLeaving(false);
   };
+
   const hidePreviewSoon = () => {
     keepPreview();
     if (expanded || closing) return;
@@ -71,20 +73,28 @@ const AnimatedWord = ({ word, onClick }) => {
       }, 200);
     }, 150);
   };
-  useEffect(() => () => {
-    window.clearTimeout(dismissTimer.current);
-    window.clearTimeout(closeTimer.current);
-  }, []);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(dismissTimer.current);
+      window.clearTimeout(closeTimer.current);
+    },
+    []
+  );
 
   useEffect(() => {
-    if (!preview) return;
-    const dismiss = () => { if (!expanded) setPreview(null); };
-    const escape = (event) => { if (event.key === "Escape") closeCard(); };
+    if (!preview) return undefined;
+    const dismiss = () => {
+      if (!expanded) setPreview(null);
+    };
+    const escape = (event) => {
+      if (event.key === "Escape") closeCard();
+    };
     window.addEventListener("scroll", dismiss, true);
     window.addEventListener("resize", dismiss);
     window.addEventListener("keydown", escape);
 
-  return () => {
+    return () => {
       window.removeEventListener("scroll", dismiss, true);
       window.removeEventListener("resize", dismiss);
       window.removeEventListener("keydown", escape);
@@ -120,17 +130,21 @@ const AnimatedWord = ({ word, onClick }) => {
     }
   }
 
-  const topic = isSpecialWord && popupsData.find(item =>
-    item.keywordMatches.some(keyword => displayWord.toLowerCase().includes(keyword))
-  );
+  const topic =
+    isSpecialWord &&
+    popupsData.find((item) =>
+      item.keywordMatches.some((keyword) => displayWord.toLowerCase().includes(keyword))
+    );
+
   const showPreview = (event) => {
     keepPreview();
     if (expanded || closing || restoringFocus.current) return;
     if (!topic || (event.type !== "focus" && !window.matchMedia("(hover: hover) and (pointer: fine)").matches)) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const point = event.type === "focus"
-      ? position(rect.left + rect.width / 2, rect.top)
-      : position(event.clientX, event.clientY);
+    const point =
+      event.type === "focus"
+        ? position(rect.left + rect.width / 2, rect.top)
+        : position(event.clientX, event.clientY);
     setPreview(point);
   };
 
@@ -146,6 +160,14 @@ const AnimatedWord = ({ word, onClick }) => {
     setExpanded(true);
   };
 
+  const thumb = topic
+    ? {
+        src: topic.thumbnail || previewImages[topic.id]?.src,
+        width: topic.thumbnailWidth || previewImages[topic.id]?.width,
+        height: topic.thumbnailHeight || previewImages[topic.id]?.height,
+      }
+    : null;
+
   return (
     <>
       {isSpecialWord ? (
@@ -153,7 +175,10 @@ const AnimatedWord = ({ word, onClick }) => {
           <button
             ref={triggerRef}
             className={styles.specialBackground}
-            onClick={(event) => { if (topic) expandCard(); else onClick?.(displayWord, event); }}
+            onClick={(event) => {
+              if (topic) expandCard();
+              else onClick?.(displayWord, event);
+            }}
             onPointerEnter={showPreview}
             onPointerMove={(event) => {
               if (!cardRef.current || !preview || expanded) return;
@@ -163,7 +188,9 @@ const AnimatedWord = ({ word, onClick }) => {
             }}
             onPointerLeave={hidePreviewSoon}
             onFocus={showPreview}
-            onBlur={(event) => { if (!cardRef.current?.contains(event.relatedTarget)) hidePreviewSoon(); }}
+            onBlur={(event) => {
+              if (!cardRef.current?.contains(event.relatedTarget)) hidePreviewSoon();
+            }}
             type="button"
             aria-label={`Explore ${displayWord}`}
           >
@@ -174,62 +201,100 @@ const AnimatedWord = ({ word, onClick }) => {
       ) : (
         <span>{displayWord}</span>
       )}{" "}
-      {preview && topic && createPortal(
-        <>
-          {expanded && <div className={`${styles.previewBackdrop} ${closing ? styles.backdropClosing : ""}`} onClick={closeCard} />}
-          <div
-            ref={cardRef}
-            className={`${styles.preview} ${expanded ? styles.previewExpanded : ""} ${closing ? styles.previewClosing : ""} ${hoverLeaving && !expanded ? styles.hoverLeaving : ""}`}
-            style={{ ...preview, "--preview-left": `${preview.left}px`, "--preview-top": `${preview.top}px` }}
-            role={expanded ? "dialog" : undefined}
-            aria-modal={expanded ? true : undefined}
-            aria-labelledby={expanded ? titleId : undefined}
-            onPointerEnter={keepPreview}
-            onPointerLeave={hidePreviewSoon}
-            onFocus={keepPreview}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== triggerRef.current) hidePreviewSoon();
-            }}
-            onKeyDown={(event) => {
-              if (expanded && event.key === "Tab") {
+      {preview &&
+        topic &&
+        createPortal(
+          <>
+            {expanded && (
+              <div
+                className={`${styles.previewBackdrop} ${closing ? styles.backdropClosing : ""}`}
+                onClick={closeCard}
+              />
+            )}
+            <div
+              ref={cardRef}
+              className={`${styles.preview} ${expanded ? styles.previewExpanded : ""} ${closing ? styles.previewClosing : ""} ${hoverLeaving && !expanded ? styles.hoverLeaving : ""}`}
+              style={{ ...preview, "--preview-left": `${preview.left}px`, "--preview-top": `${preview.top}px` }}
+              role={expanded ? "dialog" : undefined}
+              aria-modal={expanded ? true : undefined}
+              aria-labelledby={expanded ? titleId : undefined}
+              onPointerEnter={keepPreview}
+              onPointerLeave={hidePreviewSoon}
+              onFocus={keepPreview}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget) && event.relatedTarget !== triggerRef.current) {
+                  hidePreviewSoon();
+                }
+              }}
+              onKeyDown={(event) => {
+                if (!expanded || event.key !== "Tab") return;
+                const controls = Array.from(
+                  cardRef.current?.querySelectorAll(
+                    'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                  ) || []
+                );
+                if (!controls.length) return;
                 event.preventDefault();
-                closeRef.current?.focus();
-              }
-            }}
-          >
-            <button
-              className={styles.previewOpen}
-              type="button"
-              aria-label={`Read about ${topic.shortTitle}`}
-              onClick={expandCard}
-              disabled={expanded}
-              tabIndex={expanded ? -1 : 0}
+                const current = controls.indexOf(document.activeElement);
+                const next = event.shiftKey
+                  ? current <= 0
+                    ? controls.length - 1
+                    : current - 1
+                  : (current + 1) % controls.length;
+                controls[next].focus();
+              }}
             >
-              <span className={styles.previewImage}>
-                <img src={previewImages[topic.id]} alt="" />
-              </span>
-              <span className={styles.previewCaption}>
-                <span id={titleId}>{topic.shortTitle}</span>
-                {!expanded && <span aria-hidden="true">↗</span>}
-              </span>
-            </button>
-            {expanded && <>
-              <button ref={closeRef} type="button" className={styles.previewClose} onClick={closeCard} aria-label="Close research description" />
-              <div className={styles.previewDescription}>
-                <p className={styles.previewLead}>{topic.lead}</p>
-                <p>{topic.description}</p>
-                <h3>My work</h3>
-                <p>{topic.work}</p>
-                <p className={styles.previewEvidence}>{topic.evidence}</p>
-                <h3>Why it matters</h3>
-                <p>{topic.value}</p>
-                {topic.id === "computational-modeling" && <Link to="/simulate-atoms" onClick={closeCard}>Matter, atom by atom: explore atomistic simulation ↗</Link>}
-              </div>
-            </>}
-          </div>
-        </>,
-        document.body
-      )}
+              <button
+                className={styles.previewOpen}
+                type="button"
+                aria-label={`Read about ${topic.shortTitle}`}
+                onClick={expandCard}
+                disabled={expanded}
+                tabIndex={expanded ? -1 : 0}
+              >
+                <span className={styles.previewImage}>
+                  <img
+                    src={thumb?.src}
+                    width={thumb?.width}
+                    height={thumb?.height}
+                    alt=""
+                    decoding="async"
+                  />
+                </span>
+                <span className={styles.previewCaption}>
+                  <span id={titleId}>{topic.shortTitle}</span>
+                  {!expanded && <span aria-hidden="true">↗</span>}
+                </span>
+              </button>
+              {expanded && (
+                <>
+                  <button
+                    ref={closeRef}
+                    type="button"
+                    className={styles.previewClose}
+                    onClick={closeCard}
+                    aria-label="Close research description"
+                  />
+                  <div className={styles.previewDescription}>
+                    <p className={styles.previewLead}>{topic.lead}</p>
+                    <p>{topic.description}</p>
+                    <h3>My work</h3>
+                    <p>{topic.work}</p>
+                    <p className={styles.previewEvidence}>{topic.evidence}</p>
+                    <h3>Why it matters</h3>
+                    <p>{topic.value}</p>
+                    {topic.id === "computational-modeling" && (
+                      <Link to="/simulate-atoms" onClick={closeCard}>
+                        Matter, atom by atom: explore atomistic simulation ↗
+                      </Link>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+          </>,
+          document.body
+        )}
     </>
   );
 };

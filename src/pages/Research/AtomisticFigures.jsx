@@ -9,7 +9,7 @@ const illustrations = {
   'what-is-atomistic': {
     title: 'A molecule has two levels of connection.',
     image: 'water-connections',
-    alt: 'Five bent water molecules with solid connections within each molecule and dashed teal contacts between neighbouring molecules.',
+    alt: 'Five bent water molecules with solid internal bonds and dashed teal contacts between neighbouring molecules.',
     steps: [
       {
         eyebrow: 'Intramolecular bond',
@@ -412,7 +412,7 @@ export function SimulationWorkflow() {
             <strong>Output:</strong> {step.output}
           </p>
           <a href={atomsArticle.sources[step.source].url} target="_blank" rel="noopener noreferrer">
-            Read documentation for this step ↗
+            {atomsArticle.sources[step.source].label} ↗
           </a>
         </div>
       </motion.div>

@@ -1,6 +1,7 @@
 export const grapheneArticle = {
   "title": "What is graphene, and why does it matter?",
-  "description": "Follow graphite from an ordinary pencil to a single graphene sheet, its properties, the challenge of production, my research, real uses and the wider world of 2D materials.",
+  "seoTitle": "What is graphene, and why does it matter? | Saeed Arabha",
+  "description": "Guide to graphene from pencil graphite to a single carbon sheet: measured properties, exfoliation routes, Raman checks, and 2D material uses.",
   "intro": "Start with the graphite in a pencil. Follow one carbon sheet through its discovery, remarkable properties, and the practical work of turning a scientific idea into a useful material.",
   "sections": [
     {
@@ -183,7 +184,9 @@ export const grapheneArticle = {
       "source": 1,
       "figure": {
         "src": "/images/graphene/application-sensor-illustration.webp",
-        "alt": "A wearable sensor. Molecules reaching a specially prepared graphene surface can change its electrical response. The device reads that change as a signal.",
+        "srcSet": "/images/graphene/application-sensor-illustration-400.webp 400w, /images/graphene/application-sensor-illustration-800.webp 800w, /images/graphene/application-sensor-illustration.webp 1536w",
+        "sizes": "(max-width: 700px) calc(100vw - 44px), (max-width: 1100px) 320px, 420px",
+        "alt": "Wearable graphene sensor illustration showing target molecules altering electrical conductance into a signal.",
         "caption": "Molecules reaching a specially prepared graphene surface can change its electrical response. The device reads that change as a signal.",
         "url": "https://doi.org/10.1038/ncomms14997",
         "width": 1536,
@@ -201,7 +204,9 @@ export const grapheneArticle = {
       "source": 14,
       "figure": {
         "src": "/images/graphene/application-flexible-illustration.webp",
-        "alt": "A bendable electronic film. A supported graphene film can carry current while bending with a device. The film is one layer in a larger electronic system.",
+        "srcSet": "/images/graphene/application-flexible-illustration-400.webp 400w, /images/graphene/application-flexible-illustration-800.webp 800w, /images/graphene/application-flexible-illustration.webp 1536w",
+        "sizes": "(max-width: 700px) calc(100vw - 44px), (max-width: 1100px) 320px, 420px",
+        "alt": "Bendable electronic film illustration with a supported graphene conductor carrying current.",
         "caption": "A supported graphene film can carry current while bending with a device. The film is one layer in a larger electronic system.",
         "url": "https://doi.org/10.1038/ncomms14997",
         "width": 1536,
@@ -219,7 +224,9 @@ export const grapheneArticle = {
       "source": 12,
       "figure": {
         "src": "/images/graphene/application-battery-illustration.webp",
-        "alt": "Inside a battery electrode. Graphene-containing networks can help connect the particles that store charge. They are part of the electrode, not the whole battery.",
+        "srcSet": "/images/graphene/application-battery-illustration-400.webp 400w, /images/graphene/application-battery-illustration-800.webp 800w, /images/graphene/application-battery-illustration.webp 1536w",
+        "sizes": "(max-width: 700px) calc(100vw - 44px), (max-width: 1100px) 320px, 420px",
+        "alt": "Battery electrode illustration showing graphene networks bridging charge-storing active particles.",
         "caption": "Graphene-containing networks can help connect the particles that store charge. They are part of the electrode, not the whole battery.",
         "url": "https://doi.org/10.1038/srep26146",
         "width": 1536,
@@ -237,7 +244,9 @@ export const grapheneArticle = {
       "source": 13,
       "figure": {
         "src": "/images/graphene/application-coating-illustration.webp",
-        "alt": "Graphene flakes inside a coating. Overlapping flakes can make water or gas take a longer path through a coating. Protection depends on the coating, its defects and how well the flakes are dispersed.",
+        "srcSet": "/images/graphene/application-coating-illustration-400.webp 400w, /images/graphene/application-coating-illustration-800.webp 800w, /images/graphene/application-coating-illustration.webp 1536w",
+        "sizes": "(max-width: 700px) calc(100vw - 44px), (max-width: 1100px) 320px, 420px",
+        "alt": "Barrier coating illustration showing overlapping graphene flakes lengthening water and gas diffusion paths.",
         "caption": "Overlapping flakes can make water or gas take a longer path through a coating. Protection depends on the coating, its defects and how well the flakes are dispersed.",
         "url": "https://doi.org/10.1039/C7RA08536B",
         "width": 1536,
@@ -255,7 +264,9 @@ export const grapheneArticle = {
       "source": 6,
       "figure": {
         "src": "/images/graphene/application-heat-illustration.webp",
-        "alt": "A heat-spreading layer above a chip. A graphene-based layer can spread heat away from a small hot spot. Other parts of the device must then carry that heat to the surroundings.",
+        "srcSet": "/images/graphene/application-heat-illustration-400.webp 400w, /images/graphene/application-heat-illustration-800.webp 800w, /images/graphene/application-heat-illustration.webp 1536w",
+        "sizes": "(max-width: 700px) calc(100vw - 44px), (max-width: 1100px) 320px, 420px",
+        "alt": "Thermal management illustration showing a graphene-based layer spreading heat away from a hot spot.",
         "caption": "A graphene-based layer can spread heat away from a small hot spot. Other parts of the device must then carry that heat to the surroundings. Layers are shown separated so you can see them; a working heat spreader needs thermal contact with the chip and surrounding assembly.",
         "url": "https://doi.org/10.1038/ncomms11281",
         "width": 1536,
@@ -273,7 +284,9 @@ export const grapheneArticle = {
       "source": 10,
       "figure": {
         "src": "/images/graphene/application-optics-illustration.webp",
-        "alt": "A patterned film shapes light. A patterned graphene-oxide composite changes how light passes through it. In research demonstrations, this can reconstruct an image.",
+        "srcSet": "/images/graphene/application-optics-illustration-400.webp 400w, /images/graphene/application-optics-illustration-800.webp 800w, /images/graphene/application-optics-illustration.webp 1536w",
+        "sizes": "(max-width: 700px) calc(100vw - 44px), (max-width: 1100px) 320px, 420px",
+        "alt": "Optical film illustration showing a patterned graphene-oxide composite shaping transmitted light.",
         "caption": "A patterned graphene-oxide composite changes how light passes through it. In research demonstrations, this can reconstruct an image.",
         "url": "https://doi.org/10.1038/ncomms7984",
         "width": 1536,
@@ -284,6 +297,8 @@ export const grapheneArticle = {
   "gallery": [
     {
       "src": "/images/commercialization/graphite.webp",
+      "srcSet": "/images/commercialization/graphite-400.webp 400w, /images/commercialization/graphite-800.webp 800w, /images/commercialization/graphite.webp 1100w",
+      "sizes": "(max-width: 700px) 280px, 280px",
       "width": 1100,
       "height": 619,
       "title": "The starting material",
@@ -293,7 +308,8 @@ export const grapheneArticle = {
     {
       "src": "/story/structure.webp",
       "inlineSrc": "/images/graphene/structure-560.webp",
-      "inlineSrcSet": "/images/graphene/structure-560.webp 560w, /images/graphene/structure-1024.webp 1024w",
+      "inlineSrcSet": "/images/graphene/structure-400.webp 400w, /images/graphene/structure-560.webp 560w, /images/graphene/structure-800.webp 800w, /images/graphene/structure-1024.webp 1024w",
+      "sizes": "(max-width: 700px) 280px, 280px",
       "width": 1024,
       "height": 1024,
       "title": "The atomic idea",
@@ -303,7 +319,8 @@ export const grapheneArticle = {
     {
       "src": "/story/electronics.webp",
       "inlineSrc": "/images/graphene/electronics-560.webp",
-      "inlineSrcSet": "/images/graphene/electronics-560.webp 560w, /images/graphene/electronics-1024.webp 1024w",
+      "inlineSrcSet": "/images/graphene/electronics-400.webp 400w, /images/graphene/electronics-560.webp 560w, /images/graphene/electronics-800.webp 800w, /images/graphene/electronics-1024.webp 1024w",
+      "sizes": "(max-width: 700px) 280px, 280px",
       "width": 1024,
       "height": 1024,
       "title": "The engineering ambition",
@@ -500,6 +517,8 @@ export const grapheneArticle = {
     {
       "chapter": "graphene-discovery",
       "src": "/images/graphene/learning-discovery-illustration.webp",
+      "srcSet": "/images/graphene/learning-discovery-illustration-400.webp 400w, /images/graphene/learning-discovery-illustration-800.webp 800w, /images/graphene/learning-discovery-illustration.webp 1536w",
+      "sizes": "(max-width: 700px) calc(100vw - 44px), 640px",
       "title": "How does graphite become graphene?",
       "alt": "Illustration of exfoliation: stacked graphite sheets on the left, an isolated graphene sheet on the right.",
       "caption": "Peeling separates neighbouring layers rather than changing carbon into a different element. This illustration illustrates the idea, not the experimental apparatus.",
@@ -523,6 +542,8 @@ export const grapheneArticle = {
     {
       "chapter": "why-it-matters",
       "src": "/images/graphene/learning-mechanics-illustration.webp",
+      "srcSet": "/images/graphene/learning-mechanics-illustration-400.webp 400w, /images/graphene/learning-mechanics-illustration-800.webp 800w, /images/graphene/learning-mechanics-illustration.webp 1536w",
+      "sizes": "(max-width: 700px) calc(100vw - 44px), 640px",
       "title": "How can a sheet be strong and flexible?",
       "alt": "Illustration comparing in-plane stretching with out-of-plane bending of a sheet.",
       "caption": "Pulling within the sheet and bending it out of plane test different mechanical responses. Deformations are exaggerated; arrows do not encode a measured force.",
@@ -546,6 +567,8 @@ export const grapheneArticle = {
     {
       "chapter": "electrical-and-thermal-properties",
       "src": "/images/graphene/learning-transport-illustration.webp",
+      "srcSet": "/images/graphene/learning-transport-illustration-400.webp 400w, /images/graphene/learning-transport-illustration-800.webp 800w, /images/graphene/learning-transport-illustration.webp 1536w",
+      "sizes": "(max-width: 700px) calc(100vw - 44px), 640px",
       "title": "What carries electricity, and what carries heat?",
       "alt": "Conceptual comparison of moving charge carriers and a wave representing lattice vibrations.",
       "caption": "The two panels distinguish electrical transport from phonon-mediated heat transport. They are teaching illustrations, not simulated paths or measured signals.",
@@ -569,6 +592,8 @@ export const grapheneArticle = {
     {
       "chapter": "graphene-family",
       "src": "/images/graphene/learning-family-illustration.webp",
+      "srcSet": "/images/graphene/learning-family-illustration-400.webp 400w, /images/graphene/learning-family-illustration-800.webp 800w, /images/graphene/learning-family-illustration.webp 1536w",
+      "sizes": "(max-width: 700px) calc(100vw - 44px), 640px",
       "inlineSrc": "/images/graphene/learning-family-illustration.webp",
       "title": "Why are these materials different?",
       "alt": "Comparison of monolayer graphene, a few-layer stack and graphene oxide with coloured markers for oxygen-containing groups.",
@@ -610,6 +635,8 @@ export const grapheneArticle = {
       "steps": [
         {
           "src": "/images/graphene/exfoliation-mechanical.webp",
+          "srcSet": "/images/graphene/exfoliation-mechanical-400.webp 400w, /images/graphene/exfoliation-mechanical-800.webp 800w, /images/graphene/exfoliation-mechanical.webp 1536w",
+          "sizes": "(max-width: 700px) calc(100vw - 44px), 460px",
           "title": "Mechanical exfoliation",
           "text": "Adhesive tape lifts sheets from graphite. This is the peeling idea behind the early graphene experiments.",
           "stages": [
@@ -626,6 +653,8 @@ export const grapheneArticle = {
         },
         {
           "src": "/images/graphene/exfoliation-liquid-tip-sonication.webp",
+          "srcSet": "/images/graphene/exfoliation-liquid-tip-sonication-400.webp 400w, /images/graphene/exfoliation-liquid-tip-sonication-800.webp 800w, /images/graphene/exfoliation-liquid-tip-sonication.webp 1536w",
+          "sizes": "(max-width: 700px) calc(100vw - 44px), 460px",
           "title": "Liquid-phase exfoliation (LPE)",
           "text": "In this liquid-phase exfoliation (LPE) route, an immersed ultrasonic probe creates cavitation in a graphite suspension, helping separate the layers. The flakes remain dispersed in the liquid.",
           "stages": [
@@ -642,6 +671,8 @@ export const grapheneArticle = {
         },
         {
           "src": "/images/graphene/exfoliation-chemical.webp",
+          "srcSet": "/images/graphene/exfoliation-chemical-400.webp 400w, /images/graphene/exfoliation-chemical-800.webp 800w, /images/graphene/exfoliation-chemical.webp 1536w",
+          "sizes": "(max-width: 700px) calc(100vw - 44px), 460px",
           "title": "Oxidation and reduction",
           "text": "Chemical treatment adds oxygen-containing groups and helps separate sheets as graphene oxide. Reduction can remove some oxygen to make reduced graphene oxide.",
           "stages": [
@@ -658,6 +689,8 @@ export const grapheneArticle = {
         },
         {
           "src": "/images/graphene/production-cvd.webp",
+          "srcSet": "/images/graphene/production-cvd-400.webp 400w, /images/graphene/production-cvd-800.webp 800w, /images/graphene/production-cvd.webp 1536w",
+          "sizes": "(max-width: 700px) calc(100vw - 44px), 460px",
           "title": "Chemical vapour deposition (CVD)",
           "text": "A carbon-containing gas supplies the ingredients for a film to grow on a suitable surface. The film may then be transferred to the surface needed by a device.",
           "stages": [
@@ -670,10 +703,12 @@ export const grapheneArticle = {
           "width": 1536,
           "height": 1024,
           "generated": true,
-          "alt": "Chemical vapour deposition: carbon-containing gas enters a furnace, graphene grows on copper, and the film is transferred to a support."
+          "alt": "Chemical vapour deposition: carbon gas grows graphene on a copper catalyst before transfer to a target support."
         },
         {
           "src": "/images/graphene/exfoliation-cfe-open-outlet.webp",
+          "srcSet": "/images/graphene/exfoliation-cfe-open-outlet-400.webp 400w, /images/graphene/exfoliation-cfe-open-outlet-800.webp 800w, /images/graphene/exfoliation-cfe-open-outlet.webp 1536w",
+          "sizes": "(max-width: 700px) calc(100vw - 44px), 460px",
           "title": "Compressible-flow exfoliation (CFE)",
           "featured": true,
           "benefits": [
@@ -692,7 +727,7 @@ export const grapheneArticle = {
           "width": 1536,
           "height": 1024,
           "generated": true,
-          "alt": "Compressible-flow exfoliation (CFE): gas carries layered particles through a nozzle; processed flakes leave the open nozzle outlet with the gas."
+          "alt": "Compressible-flow exfoliation: gas accelerates layered particles through a nozzle, exiting as thinner flakes."
         }
       ],
       "takeaway": "Read each route from left to right. CFE and liquid-phase exfoliation separate existing layers; CVD grows a film. These schematics show mechanisms, not operating recipes or guaranteed monolayer output. The illustrations simplify equipment and atomic structures; they are not experimental images. In CFE, the inset illustrates a possible separation mechanism, not a measured location inside the nozzle."
@@ -700,6 +735,8 @@ export const grapheneArticle = {
     {
       "chapter": "measuring-graphene",
       "src": "/images/graphene/learning-raman-illustration.webp",
+      "srcSet": "/images/graphene/learning-raman-illustration-400.webp 400w, /images/graphene/learning-raman-illustration-800.webp 800w, /images/graphene/learning-raman-illustration.webp 1536w",
+      "sizes": "(max-width: 700px) calc(100vw - 44px), 640px",
       "title": "How does Raman spectroscopy work?",
       "alt": "Raman measurement illustration with incident laser light, a graphene sample and scattered light.",
       "caption": "Raman spectroscopy examines energy shifts in scattered light. The spectrum provides clues about vibrations, defects, strain and layer structure. Beam directions are illustrative.",
@@ -728,7 +765,9 @@ export const grapheneArticle = {
   "literatureFigures": [
     {
       "chapter": "graphene-family",
-      "src": "/images/graphene/literature/xing-2016-tem.jpg",
+      "src": "/images/graphene/literature/xing-2016-tem.webp",
+      "srcSet": "/images/graphene/literature/xing-2016-tem-400.webp 400w, /images/graphene/literature/xing-2016-tem-800.webp 800w, /images/graphene/literature/xing-2016-tem.webp 1200w",
+      "sizes": "(max-width: 700px) calc(100vw - 44px), (max-width: 1080px) 90vw, 1080px",
       "title": "What processed graphene sheets look like under a microscope",
       "kind": "Electron microscopy · Experimental",
       "alt": "TEM images of crumpled nitrogen-doped graphene nanosheets and a high-resolution view of stacked layers.",
@@ -736,6 +775,7 @@ export const grapheneArticle = {
       "source": 9,
       "reading": "Panel (a) shows sheet shape; panel (b) shows layer spacing. The scale bars are in nanometres (nm), where one nanometre is one billionth of a metre. The paper describes approximately ten layers in the imaged stack.",
       "credit": "Xing, Z., Ju, Z., Zhao, Y. et al. (2016). One-pot hydrothermal synthesis of Nitrogen-doped graphene as high-performance anode materials for lithium ion batteries. Scientific Reports 6, 26146. Figure 3.",
+      "figureCreditShort": "Xing et al. (2016), Sci. Rep. Fig. 3",
       "url": "https://doi.org/10.1038/srep26146",
       "figureUrl": "https://www.nature.com/articles/srep26146/figures/3",
       "license": "CC BY 4.0",
@@ -749,13 +789,16 @@ export const grapheneArticle = {
     {
       "chapter": "measuring-graphene",
       "source": 10,
-      "src": "/images/graphene/literature/li-2015-characterization.jpg",
+      "src": "/images/graphene/literature/li-2015-characterization.webp",
+      "srcSet": "/images/graphene/literature/li-2015-characterization-400.webp 400w, /images/graphene/literature/li-2015-characterization-800.webp 800w, /images/graphene/literature/li-2015-characterization.webp 946w",
+      "sizes": "(max-width: 700px) calc(100vw - 44px), 780px",
       "title": "Different measurements tell different parts of the story",
       "kind": "Raman & XPS · Experimental",
-      "alt": "Published four-panel figure with fluorescence measurements, Raman spectra and X-ray photoelectron spectra before and after graphene-oxide photoreduction.",
+      "alt": "Four-panel figure of fluorescence, Raman spectra, and XPS tracking graphene oxide before and after laser reduction.",
       "caption": "Li and colleagues used light and chemical measurements to study how laser treatment changes graphene oxide. You do not need to interpret every peak to follow the main point: different methods test different parts of the same change.",
       "reading": "Panel (a) uses fluorescence, light emitted by a probe, to track temperature. Panel (b) shows Raman measurements of vibrations. Panels (c–d) use X-ray photoelectron spectroscopy (XPS), a method that helps identify chemical bonding by measuring electrons released by X-rays. Small inset images show the surface under an electron microscope.",
       "credit": "Li, X., Ren, H., Chen, X. et al. (2015). Athermally photoreduced graphene oxides for three-dimensional holographic images. Nature Communications 6, 6984. Figure 2.",
+      "figureCreditShort": "Li et al. (2015), Nat. Commun. Fig. 2",
       "url": "https://doi.org/10.1038/ncomms7984",
       "figureUrl": "https://www.nature.com/articles/ncomms7984/figures/2",
       "license": "CC BY 4.0",
@@ -774,7 +817,11 @@ export const grapheneArticle = {
       "name": "Hexagonal boron nitride",
       "text": "An insulating honeycomb of alternating boron and nitrogen atoms.",
       "source": 18,
-      "src": "/images/graphene/beyond-hbn-v4.png",
+      "src": "/images/graphene/beyond-hbn-v4.webp",
+      "srcSet": "/images/graphene/beyond-hbn-v4-400.webp 400w, /images/graphene/beyond-hbn-v4-800.webp 800w, /images/graphene/beyond-hbn-v4.webp 1200w",
+      "sizes": "(max-width: 700px) 220px, 240px",
+      "width": 1200,
+      "height": 1000,
       "alt": "Atomic-coordinate render of planar hBN: copper boron and cream nitrogen alternate around each hexagonal ring.",
       "legend": "A flat honeycomb, seen from above and from the side.",
       "elements": [{"symbol":"B","name":"Boron","color":"#bd734b","colorName":"Copper"},{"symbol":"N","name":"Nitrogen","color":"#e5d1b2","colorName":"Cream"}]
@@ -785,8 +832,12 @@ export const grapheneArticle = {
       "name": "Molybdenum disulfide",
       "text": "A semiconducting monolayer with molybdenum between two sulfur planes.",
       "source": 19,
-      "src": "/images/graphene/beyond-mos2-v4.png",
-      "alt": "Angled and side views of a trigonal-prismatic MoS₂ monolayer: blue molybdenum lies between two aligned gold sulfur planes, with only Mo–S bonds shown.",
+      "src": "/images/graphene/beyond-mos2-v4.webp",
+      "srcSet": "/images/graphene/beyond-mos2-v4-400.webp 400w, /images/graphene/beyond-mos2-v4-800.webp 800w, /images/graphene/beyond-mos2-v4.webp 1200w",
+      "sizes": "(max-width: 700px) 220px, 240px",
+      "width": 1200,
+      "height": 1000,
+      "alt": "Angled and side views of a MoS₂ monolayer showing blue molybdenum sandwiched between two gold sulfur planes.",
       "legend": "One S–Mo–S sheet: sulfur above and below molybdenum.",
       "elements": [{"symbol":"Mo","name":"Molybdenum","color":"#4cabc2","colorName":"Blue"},{"symbol":"S","name":"Sulfur","color":"#e1be4c","colorName":"Gold"}]
     },
@@ -797,9 +848,117 @@ export const grapheneArticle = {
       "text": "A family of 2D carbides and nitrides. Titanium carbide (Ti₃C₂Tₓ) is one example; surface groups influence its properties.",
       "source": 20,
       "src": "/images/graphene/beyond-mxene-v4.webp",
-      "alt": "Angled and side views of an illustrative Ti3C2 MXene core: blue titanium and copper carbon form five alternating atomic planes; surface terminations are omitted.",
+      "srcSet": "/images/graphene/beyond-mxene-v4-400.webp 400w, /images/graphene/beyond-mxene-v4-800.webp 800w, /images/graphene/beyond-mxene-v4.webp 1200w",
+      "sizes": "(max-width: 700px) 220px, 240px",
+      "width": 1200,
+      "height": 1000,
+      "alt": "Angled and side views of a Ti₃C₂ MXene core with five alternating blue titanium and copper carbon planes.",
       "legend": "Ti₃C₂ core: five atomic planes. Surface groups omitted.",
       "elements": [{"symbol":"Ti","name":"Titanium","color":"#4cabc2","colorName":"Blue"},{"symbol":"C","name":"Carbon","color":"#c07a51","colorName":"Copper"}]
     }
-  ]
+  ],
+  "familyComparison": {
+    "eyebrow": "Material comparison",
+    "title": "Graphene vs. graphite vs. graphene oxide",
+    "intro": "Layer count and surface chemistry separate these carbon forms before any device or composite is built.",
+    "caption": "Comparison of graphite, graphene, and graphene oxide structure and metrology signatures.",
+    "columns": ["Material", "Structure & chemistry", "Conductivity & handling", "Metrology signature"],
+    "rows": [
+      {
+        "id": "graphite",
+        "heading": "Graphite",
+        "cells": [
+          "Many stacked sp² carbon honeycomb layers held by van der Waals forces",
+          "Conductive along basal planes; settles rapidly in liquid unless exfoliated",
+          "Sharp Raman G band; broad asymmetric 2D band; dominant graphitic C 1s peak"
+        ]
+      },
+      {
+        "id": "graphene",
+        "heading": "Monolayer / few-layer graphene",
+        "cells": [
+          "Single carbon sheet (1L) or small stack (~2–10L) without intentional oxidation",
+          "High in-plane charge mobility and thermal conduction; zero band gap in ideal 1L",
+          "Symmetric 2D band (broadens to ~73–79 cm⁻¹ in few/multilayer CFE sheets); D band reflects edges and defects; dominant C–C in XPS"
+        ]
+      },
+      {
+        "id": "graphene-oxide",
+        "heading": "Graphene oxide (GO / rGO)",
+        "cells": [
+          "Oxidized carbon network bearing oxygen functional groups (partially removed in rGO)",
+          "GO is insulating and water-dispersible; reduction only partially restores conduction",
+          "Elevated Raman I_D / I_G ratio from lattice disorder; clear C–O and C=O components in XPS C 1s"
+        ]
+      }
+    ],
+    "links": [
+      { "to": "/metrology", "label": "Inspect Raman, XPS, and TEM signatures in the 2D metrology guide" }
+    ]
+  },
+  "productionComparison": {
+    "eyebrow": "Process selection",
+    "title": "Comparing graphene production methods",
+    "intro": "Each manufacturing route trades throughput, chemical footprint, flake geometry, and defect profile differently.",
+    "caption": "Comparison of CFE, LPE, GO/rGO, CVD, and mechanical exfoliation routes.",
+    "columns": ["Method", "Feedstock & mechanism", "Typical output form", "Quality & surface chemistry", "Scale-up & process considerations"],
+    "rows": [
+      {
+        "id": "cfe",
+        "heading": "Compressible-flow exfoliation (CFE)",
+        "cells": [
+          "Graphite powder accelerated through a high-speed gas nozzle",
+          "Dispersed few-layer flakes or dry powder",
+          "Retains dominant graphitic C–C bonding in XPS; Raman D band tracks fresh edges; 316 mg/g (31.6%) 3-pass recovery",
+          "Continuous gas-driven flow without strong acid oxidation; yield depends on pressure, gas species, and nozzle geometry"
+        ]
+      },
+      {
+        "id": "lpe",
+        "heading": "Liquid-phase exfoliation (LPE)",
+        "cells": [
+          "Graphite suspended in solvent or surfactant under sonication or shear",
+          "Liquid dispersion of few- to multilayer flakes",
+          "Preserves sp² basal structure; prolonged cavitation trims lateral flake size",
+          "Scales in tank reactors; requires solvent handling, surfactants, and centrifugation grading"
+        ]
+      },
+      {
+        "id": "go-rgo",
+        "heading": "Oxidation & reduction (GO / rGO)",
+        "cells": [
+          "Strong chemical oxidation followed by thermal or chemical reduction",
+          "Water-dispersible GO or partially reduced rGO flakes",
+          "Oxygen groups disrupt the honeycomb; reduction leaves residual structural defects",
+          "High yield and straightforward dispersion in polar hosts; acid waste and incomplete conductivity recovery"
+        ]
+      },
+      {
+        "id": "cvd",
+        "heading": "Chemical vapour deposition (CVD)",
+        "cells": [
+          "Hydrocarbon gas decomposed on heated metal catalyst (typically Cu)",
+          "Large-area continuous film on substrate",
+          "Low-defect monolayer or few-layer sheets with grain boundaries between domains",
+          "Built for transparent electrodes and wafer films; furnace energy cost and polymer transfer damage limit throughput"
+        ]
+      },
+      {
+        "id": "mechanical",
+        "heading": "Mechanical cleavage (tape)",
+        "cells": [
+          "Adhesive cleavage from crystalline graphite",
+          "Micron-scale isolated flakes on wafer",
+          "Benchmark low-defect crystalline structure",
+          "Ideal for fundamental physics studies; unsuitable for bulk industrial supply"
+        ]
+      }
+    ],
+    "note": "CFE recovery benchmark (316 mg from 1 g graphite across three compressed-air passes) reflects thesis optimization; material properties must still be verified per batch.",
+    "links": [
+      { "to": "/R&D-Portfolio", "label": "See CFE apparatus & recovery benchmarks in the R&D portfolio" },
+      { "to": "/venture", "label": "Explore customer discovery & batch-to-continuous scale-up" },
+      { "to": "/journal/compressible-flow-exfoliation-of-two-dimensional-nanomaterials-insights-into-layer-separation-in/", "label": "Read the 2026 gas-dynamics CFE paper story" }
+    ]
+  }
 };

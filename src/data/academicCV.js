@@ -7,7 +7,7 @@ export const publications = journalPapers.map((paper) => ({
   Title: paper.title,
   Authors: paper.authors.join(", "),
   AuthorsList: paper.authors,
-  Journal: paper.journal,
+  Journal: paper.journal === "The Journal of chemical physics" ? "The Journal of Chemical Physics" : paper.journal,
   Year: paper.year,
   Link: paper.url,
   pdf: paper.pdf,

@@ -1,15 +1,21 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { researchProfile } from "../../data/homeResume.mjs";
 import { useDispatch, useSelector } from "react-redux";
-import { useSpring, animated, useChain, easings, useTransition } from "react-spring";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useSpring, animated, easings } from "react-spring";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 
-import { updateMenu } from "../../actions/Actions";
+import { updateMenu, updateCurrentPage } from "../../actions/Actions";
 import Logo from "./Logo";
 import MenuButton from "./MenuButton";
 import useHoverMoveEffect from "../../Helper/useHoverMoveEffect";
-import { updateCurrentPage } from "../../actions/Actions";
 import "./Header.css";
+
+const headerGuides = [
+  { path: "/Graphene", label: "Graphene" },
+  { path: "/metrology", label: "Metrology" },
+  { path: "/nanofluids", label: "Nanofluids" },
+  { path: "/simulate-atoms", label: "Atomic Simulation" },
+];
 
 const useScrollOpacity = (isResumeClicked) => {
   const [scrollOpacity, setScrollOpacity] = useState(false);
@@ -17,18 +23,18 @@ const useScrollOpacity = (isResumeClicked) => {
   useEffect(() => {
     if (isResumeClicked && window.location.pathname.toLowerCase() === "/academiccv") {
       const scrollableDiv = document.getElementById("AcademicCV-M");
-      if (!scrollableDiv) return;
+      if (!scrollableDiv) return undefined;
 
       const handleScroll = () => {
         const scrollPosition = scrollableDiv.scrollTop;
-        const maxScroll =
-          scrollableDiv.scrollHeight - scrollableDiv.clientHeight;
+        const maxScroll = scrollableDiv.scrollHeight - scrollableDiv.clientHeight;
         setScrollOpacity(scrollPosition / maxScroll + 1 > 0.1);
       };
 
-      scrollableDiv.addEventListener("scroll", handleScroll);
+      scrollableDiv.addEventListener("scroll", handleScroll, { passive: true });
       return () => scrollableDiv.removeEventListener("scroll", handleScroll);
     }
+    return undefined;
   }, [isResumeClicked]);
 
   return scrollOpacity;
@@ -46,7 +52,6 @@ const Header = () => {
   })();
 
   const { isMenuOpen } = useSelector((state) => state.ui);
-  const { visibility } = useSelector((state) => state.ui);
   const { stages } = useSelector((state) => state.data);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -58,20 +63,11 @@ const Header = () => {
     return () => preference.removeEventListener("change", updateMotion);
   }, []);
 
-  const [isResumeClicked, setIsResumeClicked] = useState(
-    location.pathname !== "/"
-  );
+  const [isResumeClicked, setIsResumeClicked] = useState(normalizedPath !== "/");
 
   useEffect(() => {
-    setIsResumeClicked(location.pathname !== "/");
+    setIsResumeClicked(normalizedPath !== "/");
   }, [normalizedPath]);
-
-  useEffect(() => {
-    const handleUrlChange = () =>
-      setIsResumeClicked(window.location.pathname !== "/");
-    window.addEventListener("click", handleUrlChange);
-    return () => window.removeEventListener("click", handleUrlChange);
-  }, []);
 
   const handleButtonClick = useCallback(
     (value) => dispatch(updateMenu(value)),
@@ -98,8 +94,7 @@ const Header = () => {
     let scrollContainer = null;
 
     const updateActiveSection = () => {
-      const isRDPage = normalizedPath === "/r&d-portfolio";
-      if (!isRDPage) {
+      if (normalizedPath !== "/r&d-portfolio") {
         setActiveSection("");
         return;
       }
@@ -182,11 +177,9 @@ const Header = () => {
           setupTimer = setTimeout(setup, 100);
         }
         return;
-      } else if (!gapElement && normalizedPath !== "/r&d-portfolio") {
-        // If we are not on WorkStory, we can just use main or window
       }
 
-      scrollContainer = gapElement?.closest('main') || document.querySelector('main[class*="page"]') || document.querySelector("main") || document.documentElement;
+      scrollContainer = gapElement?.closest("main") || document.querySelector('main[class*="page"]') || document.querySelector("main") || document.documentElement;
 
       updateActiveSection();
       window.addEventListener("scroll", requestUpdate, { capture: true, passive: true });
@@ -214,7 +207,7 @@ const Header = () => {
     evidence: "Evidence",
     modeling: "Product",
     industry: "Industry demand",
-    approach: "My Approach"
+    approach: "My Approach",
   };
 
   const gapSubLabels = {
@@ -223,31 +216,28 @@ const Header = () => {
     "3": "Scale",
     "4": "Cost",
     "5": "Consistency",
-    "6": "My Focus"
+    "6": "My Focus",
   };
 
   const contactInfoAnimation1 = useSpring({
-    transform: `translate3d(0px,${isMenuOpen ? (stages[1] ? 0 : 10) : stages[1] ? -20 : 0
-      }px,0)`,
-    backgroundColor:
-      isResumeClicked && scrollOpacity
-        ? `rgba(0, 0, 0, 1)`
-        : `rgba(0, 0, 0, 0)`,
+    transform: `translate3d(0px,${isMenuOpen ? (stages[1] ? 0 : 10) : stages[1] ? -20 : 0}px,0)`,
+    backgroundColor: isResumeClicked && scrollOpacity ? "rgba(0, 0, 0, 1)" : "rgba(0, 0, 0, 0)",
     easing: easings.easeOutCubic,
     config: { duration: 500, delay: 5 },
+    immediate: reducedMotion,
   });
 
   const contactInfoAnimation3 = useSpring({
     opacity: "1",
-    transform: `translate3d(${isResumeClicked ? 55 : 0}px,${stages[1] ? (isMenuOpen ? -5 : -25) : isMenuOpen ? 15 : 0
-      }px,0)`,
+    transform: `translate3d(${isResumeClicked ? 55 : 0}px,${stages[1] ? (isMenuOpen ? -5 : -25) : isMenuOpen ? 15 : 0}px,0)`,
     config: { duration: 500 },
     delay: 5,
+    immediate: reducedMotion,
   });
 
   const navigate = useNavigate();
 
-  const handleHomeClcik = () => {
+  const handleHomeClick = () => {
     dispatch(updateCurrentPage("/"));
     handleButtonClick(false);
     navigate("/");
@@ -260,17 +250,18 @@ const Header = () => {
       if (activeSection === "gap") {
         return gapSubLabels[activeGapSlide] || "The Gap";
       }
-      return (activeSection && sectionLabels[activeSection]) ? sectionLabels[activeSection] : "R&D Journey";
+      return activeSection && sectionLabels[activeSection] ? sectionLabels[activeSection] : "R&D Journey";
     }
     if (path === "/academiccv") return researchProfile.label;
     if (path.replace(/\/$/, "") === "/venture") return "Venture";
     if (path === "/journal" || path.startsWith("/journal/")) return "Journal";
     if (path === "/simulate-atoms") return "Atomic simulation";
     if (path === "/graphene") return "Graphene";
-    
-    const formatted = normalizedPath.replace(/^\//, '').replace(/-/g, ' ');
+    if (path.replace(/\/$/, "") === "/privacy") return "Privacy";
+
+    const formatted = normalizedPath.replace(/^\//, "").replace(/-/g, " ");
     if (!formatted) return null;
-    return formatted.replace(/\b\w/g, l => l.toUpperCase());
+    return formatted.replace(/\b\w/g, (l) => l.toUpperCase());
   };
 
   const currentLabel = getPageTitle();
@@ -278,46 +269,58 @@ const Header = () => {
 
   const containerAnimation = useSpring({
     opacity: 1,
-    transform: 'translate3d(0,0px,0)',
-    from: { opacity: 0, transform: 'translate3d(0,-12px,0)' },
-    config: { mass: .85, tension: 220, friction: 29 },
-    delay: reducedMotion ? 0 : 180,
-    immediate: reducedMotion,
-  });
-
-  const labelTransitions = useTransition(currentLabel, {
-    key: currentLabel,
-    from: { opacity: 0, transform: 'translate3d(-4px,0px,0)' },
-    enter: { opacity: 1, transform: 'translate3d(0,0px,0)' },
-    leave: { opacity: 0, display: 'none' },
-    config: { duration: 150, easing: easings.easeInOutQuad },
+    transform: "translate3d(0,0px,0)",
+    from: { opacity: 1, transform: "translate3d(0,0px,0)" },
+    config: { mass: 0.85, tension: 220, friction: 29 },
+    immediate: true,
   });
 
   return (
-    visibility && (
-      <animated.div
-        style={containerAnimation}
-        className={`HomePage-M-T-H HomeLandingHeader${isMenuOpen ? " NavigationOpen" : ""}`}
-      >
-        <animated.div style={contactInfoAnimation1} className="MainHeader" />
+    <animated.header
+      style={containerAnimation}
+      className={`HomePage-M-T-H HomeLandingHeader${isMenuOpen ? " NavigationOpen" : ""}`}
+    >
+      <animated.div style={contactInfoAnimation1} className="MainHeader" />
 
-        <animated.div className="HomePage-M-T-L" inert={isMenuOpen ? true : undefined}>
-          <animated.div style={contactInfoAnimation3}>
-            <animated.div ref={MainRef} style={MainStyle} className="header-identity">
-              <button onClick={handleHomeClcik}>
-                <Logo className="Logo" size="26" />
-                <p>Saeed</p>
-                <b>Arabha</b>
-              </button>
-              {!isHomePage && currentLabel && (
-                <span className="header-section-label" aria-label={`Current section: ${currentLabel}`}>
-                  <span className="header-section-divider" aria-hidden="true">·</span>
-                  <span>{currentLabel}</span>
-                </span>
-              )}
-            </animated.div>
+      <animated.div className="HomePage-M-T-L" inert={isMenuOpen ? true : undefined}>
+        <animated.div style={contactInfoAnimation3}>
+          <animated.div ref={MainRef} style={MainStyle} className="header-identity">
+            <button type="button" onClick={handleHomeClick}>
+              <Logo className="Logo" size="26" />
+              <p>Saeed</p>
+              <b>Arabha</b>
+            </button>
+            {!isHomePage && currentLabel && (
+              <span className="header-section-label" aria-label={`Current section: ${currentLabel}`}>
+                <span className="header-section-divider" aria-hidden="true">·</span>
+                <span>{currentLabel}</span>
+              </span>
+            )}
           </animated.div>
         </animated.div>
+      </animated.div>
+
+      <div className="header-right-cluster">
+        <nav
+          className="header-guides-nav"
+          aria-label="Research guides"
+          inert={isMenuOpen ? true : undefined}
+        >
+          {headerGuides.map((guide) => (
+            <NavLink
+              key={guide.path}
+              to={guide.path}
+              className="header-guide-link"
+              onClick={() => {
+                dispatch(updateCurrentPage(guide.path));
+                handleButtonClick(false);
+              }}
+            >
+              {guide.label}
+            </NavLink>
+          ))}
+        </nav>
+
         <MenuButton
           reducedMotion={reducedMotion}
           MenuRef={MenuRef}
@@ -325,8 +328,8 @@ const Header = () => {
           isMenuOpen={isMenuOpen}
           handleButtonClick={handleButtonClick}
         />
-      </animated.div>
-    )
+      </div>
+    </animated.header>
   );
 };
 

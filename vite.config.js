@@ -13,8 +13,25 @@ export default defineConfig({
         sourcemap: false,
         rollupOptions: {
             output: {
-                manualChunks: {
-                    'framer': ['motion/react'],
+                manualChunks(id) {
+                    if (id.includes('/node_modules/motion/')) return 'framer';
+                    if (
+                        id.includes('/node_modules/react/') ||
+                        id.includes('/node_modules/react-dom/') ||
+                        id.includes('/node_modules/scheduler/') ||
+                        id.includes('/node_modules/react-router') ||
+                        id.includes('/node_modules/@remix-run/router/') ||
+                        id.includes('/node_modules/@reduxjs/toolkit/') ||
+                        id.includes('/node_modules/react-redux/') ||
+                        id.includes('/node_modules/redux/') ||
+                        id.includes('/node_modules/immer/') ||
+                        id.includes('/node_modules/react-helmet-async/')
+                    ) {
+                        return 'react-vendor';
+                    }
+                    if (id.includes('/src/data/journalPapers.json')) return 'journal-data';
+                    if (id.includes('/src/data/cvData.json') || id.includes('/src/data/academicCV.js')) return 'cv-data';
+                    return undefined;
                 },
             },
         },

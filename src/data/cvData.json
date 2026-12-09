@@ -211,7 +211,7 @@
             {
                 "id": 2,
                 "title": "Master of Science in Mechanical Engineering, Energy Conversion",
-                "Date": "",
+                "Date": "2017 – 2019",
                 "Location": "IK International University, Qazvin, Iran",
                 "Thesis": "Defect engineering on Thermo-Mechanical Properties of single-layer Borophene: Comparison of Molecular Dynamics and Finite Element Method",
                 "Supervisor": "A. Rajabpour, AH. Akbarzadeh"
@@ -386,7 +386,7 @@
                     "S Merabia",
                     "A Hassanali"
                 ],
-                "Journal": "The Journal of chemical physics",
+                "Journal": "The Journal of Chemical Physics",
                 "Citations": 91,
                 "Year": 2019,
                 "Link": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=mroBfIwAAAAJ&pagesize=100&citation_for_view=mroBfIwAAAAJ:_FxGoFyzp5QC"
@@ -461,8 +461,8 @@
             {
                 "id": 1,
                 "Type": "Oral Presentation",
-                "Title": "\"1st conference on computation of nanostructures\" and \"Quantum calculation using Quantum Espresso”",
-                "Location": "Sharif university of Technology, Tehran, Iran",
+                "Title": "\"1st conference on computation of nanostructures\" and \"Quantum calculation using Quantum Espresso\"",
+                "Location": "Sharif University of Technology, Tehran, Iran",
                 "Year": "July 2018"
             },
             {
@@ -482,7 +482,7 @@
             {
                 "id": 4,
                 "Type": "Oral Presentation",
-                "Title": "7th National Conference on Nano technology from theory to application ",
+                "Title": "7th National Conference on Nanotechnology from theory to application",
                 "Location": "Jami Institute of Technology, Tehran, Iran",
                 "Year": "June 2019"
             },
@@ -519,7 +519,7 @@
             },
             {
                 "id": 3,
-                "Teaching": "Teaching Assistant in Fluid Mechanics І, Mechanical Engineering Department, IK International University, Autumn 2017, Qazvin, Iran."
+                "Teaching": "Teaching Assistant in Fluid Mechanics I, Mechanical Engineering Department, IK International University, Autumn 2017, Qazvin, Iran."
             },
             {
                 "id": 4,
@@ -555,7 +555,7 @@
             },
             {
                 "id": 1,
-                "Award": "Ranked 1st Among the BS Mechanical Engineering Alumni”, IK International University."
+                "Award": "Ranked 1st Among the BS Mechanical Engineering Alumni, IK International University."
             },
             {
                 "id": 2,

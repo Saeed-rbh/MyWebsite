@@ -17,6 +17,7 @@ import {
 import StoryNavigation from './AtomsStoryNavigation';
 import { ScrollFade } from '../Commercialization/StoryMotion';
 import SEO from '../../components/SEO/SEO';
+import { buildNanofluidsSchema } from '../../data/siteSeo.mjs';
 import { nanofluidsArticle as article } from '../../data/nanofluidsArticle.mjs';
 import useGrapheneReveals from './useGrapheneReveals';
 import useSoftScroll from './useSoftScroll';
@@ -113,7 +114,7 @@ export default function Nanofluids() {
 
   return (
     <div className={`${styles.page} ${layout.page}`} ref={page} data-site-motion-ignore="true">
-      <SEO title={`${article.title} | Saeed Arabha`} description={article.intro} type="article" />
+      <SEO title={article.seoTitle || `${article.title} | Saeed Arabha`} description={article.description || article.intro} type="article" schema={buildNanofluidsSchema(article)} />
       <a
         href="#suspension"
         className={layout.skip}
@@ -386,6 +387,9 @@ export default function Nanofluids() {
               <Link to="/simulate-atoms">Explore atomistic simulation ↗</Link>
               <Link to="/metrology">Explore 2D metrology ↗</Link>
               <Link to="/Graphene">Meet graphene ↗</Link>
+              <Link to="/R&D-Portfolio">Explore my R&amp;D portfolio ↗</Link>
+              <Link to="/venture">Explore CFE commercialization case ↗</Link>
+              <Link to="/journal/nonreciprocal-forces-enable-cold-to-hot-heat-transfer-between-nanoparticles/">Nonreciprocal Cu nanoparticle heat transfer (2023) ↗</Link>
               <Link to="/journal/">Read my research ↗</Link>
             </div>
           </section>
@@ -398,6 +402,12 @@ export default function Nanofluids() {
                   <a href={src.url} target="_blank" rel="noopener noreferrer">
                     {src.title} ↗
                   </a>
+                  {src.journalHref && (
+                    <>
+                      {' · '}
+                      <Link to={src.journalHref}>Plain-language study summary ↗</Link>
+                    </>
+                  )}
                 </li>
               ))}
             </ol>

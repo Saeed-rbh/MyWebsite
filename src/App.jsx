@@ -22,6 +22,7 @@ const Commercialization = lazy(() => import("./pages/Commercialization/Commercia
 const WorkStory = lazy(() => import("./pages/WorkStory/WorkStory"));
 const Journal = lazy(() => import("./pages/Journal/Journal"));
 const JournalPaper = lazy(() => import("./pages/Journal/JournalPaper"));
+const Privacy = lazy(() => import("./pages/Privacy/Privacy"));
 import Loader from "./Loader/Loader";
 const Mafia = lazy(() => import("./pages/Mafia/Mafia"));
 const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
@@ -37,7 +38,7 @@ function RouteReady({ onReady }) {
 
 function AppContent({ onRouteReady, introComplete }) {
   useViewportStages();
-  const { visibility, isMenuOpen } = useSelector((state) => state.ui);
+  const { isMenuOpen } = useSelector((state) => state.ui);
   const location = useLocation();
   const normalizedPath = (() => {
     try {
@@ -57,12 +58,12 @@ function AppContent({ onRouteReady, introComplete }) {
         <div className="BackgroundColor1"></div>
       </div>
       {/* Floating carbon lattice — root-level so z-index works correctly */}
-      {visibility && !isWorkStoryPage && !isMafia && <BackgroundLattice theme={isCommercialization ? "light" : "dark"} />}
+      {!isWorkStoryPage && !isMafia && <BackgroundLattice theme={isCommercialization ? "light" : "dark"} />}
       {/* Show Mouse on desktop dark portfolio routes */}
-      {visibility && !isCommercialization && !isMafia && <Mouse />}
+      {!isCommercialization && !isMafia && <Mouse />}
 
       {/* Use one shared header and menu across the public portfolio pages. */}
-      {visibility && introComplete && !isMafia && (
+      {!isMafia && (
         <div
           role={isMenuOpen ? "dialog" : undefined}
           aria-modal={isMenuOpen ? true : undefined}
@@ -72,7 +73,7 @@ function AppContent({ onRouteReady, introComplete }) {
           <Menu />
         </div>
       )}
-      {visibility && introComplete && !isMafia && <Footer accent={isCommercialization ? "#0645ee" : "#d49d81"} />}
+      {!isMafia && <Footer accent={isCommercialization ? "#0645ee" : "#d49d81"} />}
 
       <ErrorBoundary key={location.pathname} onError={onRouteReady}>
           <Suspense fallback={null}>
@@ -94,6 +95,7 @@ function AppContent({ onRouteReady, introComplete }) {
                   <Route path="/metrology" element={<Metrology />} />
                   <Route path="/Graphene" element={<Graphene />} />
                   <Route path="/graphene" element={<Navigate to="/Graphene" replace />} />
+                  <Route path="/privacy" element={<Privacy />} />
                   <Route caseSensitive path="/Mafia" element={<Mafia />} />
                   <Route path="/mafia" element={<Navigate to="/Mafia" replace />} />
                   <Route path="*" element={<NotFound />} />
@@ -109,7 +111,7 @@ function AppContent({ onRouteReady, introComplete }) {
 
 function App() {
   const [routeReady, setRouteReady] = useState(false);
-  const [introComplete, setIntroComplete] = useState(false);
+  const [introComplete, setIntroComplete] = useState(true);
   const completeIntro = useCallback(() => setIntroComplete(true), []);
 
   return (

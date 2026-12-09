@@ -6,7 +6,37 @@
             "permanent": true
         },
         {
+            "source": "/journal/:slug",
+            "destination": "/journal/:slug/",
+            "permanent": true
+        },
+        {
             "source": "/work-story",
+            "destination": "/R&D-Portfolio",
+            "permanent": true
+        },
+        {
+            "source": "/r&d-portfolio",
+            "destination": "/R&D-Portfolio",
+            "permanent": true
+        },
+        {
+            "source": "/r&d-portfolio/",
+            "destination": "/R&D-Portfolio",
+            "permanent": true
+        },
+        {
+            "source": "/R%26D-Portfolio",
+            "destination": "/R&D-Portfolio",
+            "permanent": true
+        },
+        {
+            "source": "/R%26D-Portfolio/",
+            "destination": "/R&D-Portfolio",
+            "permanent": true
+        },
+        {
+            "source": "/R&D-Portfolio/",
             "destination": "/R&D-Portfolio",
             "permanent": true
         },
@@ -16,8 +46,43 @@
             "permanent": true
         },
         {
+            "source": "/academiccv/",
+            "destination": "/AcademicCV",
+            "permanent": true
+        },
+        {
+            "source": "/AcademicCV/",
+            "destination": "/AcademicCV",
+            "permanent": true
+        },
+        {
             "source": "/graphene",
             "destination": "/Graphene",
+            "permanent": true
+        },
+        {
+            "source": "/graphene/",
+            "destination": "/Graphene",
+            "permanent": true
+        },
+        {
+            "source": "/Graphene/",
+            "destination": "/Graphene",
+            "permanent": true
+        },
+        {
+            "source": "/metrology/",
+            "destination": "/metrology",
+            "permanent": true
+        },
+        {
+            "source": "/nanofluids/",
+            "destination": "/nanofluids",
+            "permanent": true
+        },
+        {
+            "source": "/simulate-atoms/",
+            "destination": "/simulate-atoms",
             "permanent": true
         },
         {
@@ -38,6 +103,21 @@
         {
             "source": "/mafia",
             "destination": "/Mafia",
+            "permanent": true
+        },
+        {
+            "source": "/mafia/",
+            "destination": "/Mafia",
+            "permanent": true
+        },
+        {
+            "source": "/Mafia/",
+            "destination": "/Mafia",
+            "permanent": true
+        },
+        {
+            "source": "/privacy/",
+            "destination": "/privacy",
             "permanent": true
         }
     ],
@@ -77,6 +157,33 @@
             ]
         },
         {
+            "source": "/images/(.*)",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=604800, stale-while-revalidate=2592000"
+                }
+            ]
+        },
+        {
+            "source": "/journal-figures/(.*)",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=604800, stale-while-revalidate=2592000"
+                }
+            ]
+        },
+        {
+            "source": "/rnd-materials/(.*)",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=604800, stale-while-revalidate=2592000"
+                }
+            ]
+        },
+        {
             "source": "/grapheneNew1.gltf",
             "headers": [
                 {
@@ -87,6 +194,15 @@
         },
         {
             "source": "/Mafia",
+            "headers": [
+                {
+                    "key": "X-Robots-Tag",
+                    "value": "noindex"
+                }
+            ]
+        },
+        {
+            "source": "/Mafia/",
             "headers": [
                 {
                     "key": "X-Robots-Tag",
@@ -134,6 +250,10 @@
         {
             "source": "/Graphene",
             "destination": "/Graphene/index.html"
+        },
+        {
+            "source": "/privacy",
+            "destination": "/privacy/index.html"
         },
         {
             "source": "/journal/",

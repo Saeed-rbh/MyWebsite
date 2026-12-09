@@ -1,5 +1,10 @@
 import { canonicalPath } from './siteSeo.mjs';
-import { coreMarkdownRoutes, journalPaperRoutes, siteOrigin } from './agentRoutes.mjs';
+import {
+  coreMarkdownRoutes,
+  journalPaperRoutes,
+  renderJournalPaperMarkdown,
+  siteOrigin,
+} from './agentRoutes.mjs';
 
 export function prefersMarkdown(acceptHeader) {
   if (!acceptHeader) return false;
@@ -32,7 +37,9 @@ export function resolveMarkdownForPath(rawPathname) {
   } catch {
     // Keep raw pathname when percent-decoding fails
   }
+  decoded = decoded.replace(/\/{2,}/g, '/');
   if (!decoded.startsWith('/')) decoded = `/${decoded}`;
+
   const canonical = canonicalPath(decoded);
   const core = coreMarkdownRoutes[canonical];
   if (core) {
@@ -53,18 +60,8 @@ export function resolveMarkdownForPath(rawPathname) {
   const journalMatch = canonical.match(/^\/journal\/([^/]+)\/$/);
   if (journalMatch) {
     const slug = journalMatch[1];
-    const paper = journalPaperRoutes[slug];
-    if (paper) {
-      const url = `${siteOrigin}/journal/${slug}/`;
-      const body = [
-        `# ${paper.title} (${paper.year})`,
-        '',
-        `Author: Saeed Arabha et al.`,
-        `Canonical URL: ${url}`,
-        '',
-        `Read the full research story, methods, and figures at ${url} or browse all publications in [The Journal](${siteOrigin}/journal/) and [llms.txt](${siteOrigin}/llms.txt).`,
-        '',
-      ].join('\n');
+    if (journalPaperRoutes[slug]) {
+      const body = renderJournalPaperMarkdown(slug);
       return { status: 200, body };
     }
   }

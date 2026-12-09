@@ -12,6 +12,7 @@ import {
 } from "react-icons/tb";
 import usePageReveals from "../../components/SiteMotion/usePageReveals";
 import SEO from "../../components/SEO/SEO";
+import { routeSeo } from "../../data/siteSeo.mjs";
 import styles from "./WorkStory.module.css";
 
 // Unique custom SVG icon components for each controlled variable
@@ -231,7 +232,7 @@ const productQualityMetrics = [
   {
     id: "lateral-size",
     value: "400-600 nm",
-    label: "Laterial size",
+    label: "Lateral size",
     detail: "A consistent size range for 2D material usability.",
   },
   {
@@ -248,21 +249,93 @@ const exfoliatedMaterialSamples = [
     name: "h-BN",
     concentration: "0.21",
     image: `${import.meta.env.BASE_URL}rnd-materials/hbn-vial.webp`,
+    width: 512,
+    height: 1024,
     alt: "Pale h-BN dispersion vial with pink laser scattering",
   },
   {
     id: "graphene",
     name: "Graphene",
     concentration: "0.15",
-    image: `${import.meta.env.BASE_URL}rnd-materials/graphene-vial.png`,
+    image: `${import.meta.env.BASE_URL}rnd-materials/graphene-vial.webp`,
+    width: 329,
+    height: 837,
     alt: "Dark graphene dispersion vial with red laser scattering",
   },
   {
     id: "mos2",
     name: "MoS2",
     concentration: "0.18",
-    image: `${import.meta.env.BASE_URL}rnd-materials/mos2-vial.png`,
+    image: `${import.meta.env.BASE_URL}rnd-materials/mos2-vial.webp`,
+    width: 329,
+    height: 837,
     alt: "Dark MoS2 dispersion vial with red laser scattering",
+  },
+];
+
+const researchHighlightPillars = [
+  {
+    id: "cfe-process",
+    eyebrow: "01 / Process Control",
+    title: "Compressible Flow Exfoliation & Yield",
+    points: [
+      "Three-pass graphene recovery: Reprocessing settled graphite sediment across three compressed-air passes recovered 316 mg of exfoliated graphene from 1 g of starting graphite (31.6% cumulative yield).",
+      "Centrifugation size and concentration tuning (MoS₂): Stepping speed from 1,500 to 4,500 rpm shifted dispersion concentration from 1.65 g/L down to 0.49 g/L while narrowing mean lateral flake size from 286 nm to 132 nm.",
+      "Gas dynamics and preheating (h-BN): Nitrogen preheating raised h-BN dispersion concentration from 0.003 g/L to 0.155 g/L, and 1.4 MPa shock-tube runs showed nearly 4× higher UV–vis absorbance (350 nm) in open-end operation while helium at 1.4 MPa outperformed nitrogen at 5.6 MPa as nozzle-throat thrust (~30 μN) governs peeling.",
+    ],
+    links: [
+      { to: "/journal/compressible-flow-exfoliation-of-two-dimensional-nanomaterials-insights-into-layer-separation-in/", label: "Gas dynamics & nozzle throat thrust study (Adv. Eng. Mater., 2026)" },
+      { to: "/journal/free-energy-mapping-of-gas-assisted-exfoliation-pathways-for-graphene-under-compressible-flow-im/", label: "Free-energy mapping of graphene exfoliation (ACS Appl. Nano Mater., 2026)" },
+      { to: "/journal/interactions-of-gas-particles-with-graphene-during-high-throughput-compressible-flow-exfoliation/", label: "Gas–graphene collision MD trajectories (J. Phys. Chem. C, 2022)" },
+      { to: "/Graphene", label: "Meet Graphene: production route comparisons" },
+    ],
+  },
+  {
+    id: "metrology-proof",
+    eyebrow: "02 / Experimental Metrology",
+    title: "Quantitative 2D Materials Characterization",
+    points: [
+      "UV–vis spectroscopy: Beer–Lambert concentration curves calibrated by drying and weighing aliquots at 300 nm (h-BN), 600 nm (graphene), and 672 nm (MoS₂).",
+      "TEM / HRTEM imaging: Projected single-flake areas measured at 0.404 μm² for graphene and 0.234 μm² for MoS₂, alongside h-BN aspect-ratio distributions (mean 2.84).",
+      "Raman & XPS analysis: Graphene D/G defect-ratio tracking, MoS₂ thickness peak separation (26.21 to 23.51 cm⁻¹), and custom Python Shirley-background XPS peak fitting tracking C 1s and Mo–S chemistry.",
+    ],
+    links: [
+      { to: "/metrology", label: "2D Materials Metrology guide and thesis calibration data" },
+      { to: "/metrology#check-the-chemistry", label: "Python Shirley-background XPS fitting workflow" },
+      { to: "/Graphene", label: "Graphene structural signatures and Raman benchmarks" },
+    ],
+  },
+  {
+    id: "atomistic-modeling",
+    eyebrow: "03 / Multiscale Simulation",
+    title: "Atomistic Modeling & ML Interatomic Potentials",
+    points: [
+      "Exfoliation mechanics & thermal transport: Steered and equilibrium molecular dynamics across graphene, nitrogenated holey graphene (C₂N), XN₄ (Be, Mg, Pt), porous borophene, and silicon nanowires.",
+      "Solid–liquid interfaces & nanofluids: Molecular dynamics and continuum modeling of ordered interfacial water nanolayers and Kapitza thermal conductance around Ag and TiO₂ nanoparticles.",
+    ],
+    links: [
+      { to: "/simulate-atoms", label: "Interactive Atomic Simulation & MD guide" },
+      { to: "/nanofluids", label: "Nanofluids & Interfacial Heat Transfer guide" },
+      { to: "/journal/recent-advances-in-lattice-thermal-conductivity-calculation-using-machine-learning-interatomic-p/", label: "ML potentials for lattice thermal conductivity (J. Appl. Phys., 2021)" },
+      { to: "/journal/thermo-mechanical-properties-of-nitrogenated-holey-graphene-c2n-a-comparison-of-machine-learning/", label: "C₂N ML vs. classical potentials (Int. J. Heat Mass Transf., 2021)" },
+      { to: "/journal/engineered-porous-borophene-with-tunable-anisotropic-properties/", label: "Engineered porous borophene anisotropy (Compos. Part B Eng., 2020)" },
+      { to: "/journal/interfacial-thermal-conductance-between-tio2-nanoparticle-and-water-a-molecular-dynamics-study/", label: "TiO₂–water interfacial thermal conductance (J. Mol. Liq., 2022)" },
+    ],
+  },
+  {
+    id: "commercialization-archive",
+    eyebrow: "04 / Market Validation & Record",
+    title: "Commercialization & Research Archive",
+    points: [
+      "Lab2Market Validate and Inventor to Founder case study grounded in 40+ customer discovery interviews across graphite mining and concrete/composite additives.",
+      "Full doctoral dissertation, 13 peer-reviewed publication stories, and open-access research summaries connecting process decisions to material performance.",
+    ],
+    links: [
+      { to: "/venture", label: "Graphene & CFE commercialization case study (40+ interviews)" },
+      { to: "/AcademicCV", label: "Academic CV & full research profile" },
+      { to: "/journal/", label: "All 13 peer-reviewed journal publication stories" },
+      { href: "https://hdl.handle.net/10315/44338", label: "YorkSpace doctoral dissertation (Compressible Flow Exfoliation)" },
+    ],
   },
 ];
 const ProductMetricIcon = ({ type }) => {
@@ -508,6 +581,17 @@ const ExfoliatedMaterialsShowcase = ({ samples, scrollRef }) => {
   const stageRef = useRef(null);
   const [isActive, setIsActive] = useState(false);
   const [isMotionReady, setIsMotionReady] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(max-width: 840px)").matches : false
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 840px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener?.("change", update);
+    return () => media.removeEventListener?.("change", update);
+  }, []);
 
   useEffect(() => {
     const root = scrollRef?.current ?? null;
@@ -541,9 +625,11 @@ const ExfoliatedMaterialsShowcase = ({ samples, scrollRef }) => {
       <img
         className={styles.materialsReferenceTexture}
         src={`${import.meta.env.BASE_URL}rnd-materials/exfoliated-materials-reference.webp`}
+        width="1672"
+        height="941"
         alt=""
         aria-hidden="true"
-        loading="lazy"
+        decoding="async"
       />
 
       <div className={styles.materialsLayout}>
@@ -556,8 +642,25 @@ const ExfoliatedMaterialsShowcase = ({ samples, scrollRef }) => {
                   {sample.id === "mos2" ? <span>MoS<sub>2</sub></span> : <span>{sample.name}</span>}
                 </div>
                 <div className={styles.materialVialFrame}>
-                  <img className={styles.materialVialReflection} src={sample.image} alt="" aria-hidden="true" loading="lazy" />
-                  <img className={styles.materialVialImage} src={sample.image} alt={sample.alt} loading="lazy" />
+                  {!isMobile && (
+                    <img
+                      className={styles.materialVialReflection}
+                      src={sample.image}
+                      width={sample.width}
+                      height={sample.height}
+                      alt=""
+                      aria-hidden="true"
+                      decoding="async"
+                    />
+                  )}
+                  <img
+                    className={styles.materialVialImage}
+                    src={sample.image}
+                    width={sample.width}
+                    height={sample.height}
+                    alt={sample.alt}
+                    decoding="async"
+                  />
                 </div>
                 <div className={styles.materialConcentration}>
                   <span>Concentration</span>
@@ -854,7 +957,7 @@ const SystemSpotlightTitle = () => (
   </h2>
 );
 
-const SectionShell = ({ id, kicker, title, children, scrollRef, className = "", eager = false }) => {
+const SectionShell = ({ id, kicker, title, children, scrollRef, className = "", eager = true }) => {
   const sectionRef = useRef(null);
   const [shouldRenderContent, setShouldRenderContent] = useState(eager);
   const reducedMotion = useReducedMotion();
@@ -1930,12 +2033,7 @@ const WorkStory = () => {
 
   return (
     <>
-      <SEO
-        title="Saeed Arabha | R&D Journey"
-        description="A recruiter-focused R&D narrative of Saeed Arabha's materials approach across process development, characterization, product quality, and industrial value."
-        name="Saeed Arabha"
-        type="website"
-      />
+      <SEO {...routeSeo["/R&D-Portfolio"]} />
       <motion.main
         className={styles.page}
         ref={scrollRef}
@@ -2091,6 +2189,47 @@ const WorkStory = () => {
                   </span>
                 ))}
               </div>
+            </div>
+          </SectionShell>
+
+          <SectionShell
+            scrollRef={scrollRef}
+            id="research-highlights"
+            kicker="EVIDENCE & CROSS-LINKS"
+            title="Verified R&D Benchmarks & Technical Guides"
+            className={styles.researchHighlightsSection}
+            eager
+          >
+            <p className={styles.lead}>
+              Saeed Arabha connects compressible flow exfoliation (CFE) process engineering, multi-instrument 2D materials metrology, and atomistic modeling into one iterative workflow.
+            </p>
+            <div className={styles.researchHighlightsGrid}>
+              {researchHighlightPillars.map((pillar) => (
+                <article key={pillar.id} className={styles.researchHighlightCard} id={pillar.id}>
+                  <span className={styles.researchHighlightEyebrow}>{pillar.eyebrow}</span>
+                  <h3>{pillar.title}</h3>
+                  <ul className={styles.researchHighlightList}>
+                    {pillar.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <nav className={styles.researchHighlightLinks} aria-label={`${pillar.title} related links`}>
+                    {pillar.links.map((item) =>
+                      item.href ? (
+                        <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">
+                          <span>{item.label}</span>
+                          <TbArrowUpRight aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <Link key={item.to} to={item.to}>
+                          <span>{item.label}</span>
+                          <TbArrowUpRight aria-hidden="true" />
+                        </Link>
+                      )
+                    )}
+                  </nav>
+                </article>
+              ))}
             </div>
           </SectionShell>
 

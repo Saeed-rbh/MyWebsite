@@ -1,6 +1,7 @@
 // Characterization methods, principles and available dissertation evidence.
 export const metrologyArticle = {
   "title": "How do we characterize 2D materials?",
+  "seoTitle": "How do we characterize 2D materials? | Saeed Arabha",
   "description": "How do we study atomically thin materials? A plain-language guide to six instruments, what they measure, and what my thesis results show.",
   "intro": "Making thin sheets is only the beginning. How much material did we collect? How thin is it? Did its structure survive? Follow six measurement methods from the first question to the evidence.",
   "sections": [
@@ -310,7 +311,7 @@ export const metrologyArticle = {
         "src": "/images/metrology/device-afm-principle-v1.webp",
         "width": 1536,
         "height": 1024,
-        "alt": "An AFM instrument and scanning tip on a cantilever; a laser reflects off the cantilever to a photodiode while the probe follows a flake surface.",
+        "alt": "AFM schematic showing a laser reflecting off a scanning cantilever onto a photodiode as its tip probes a flake.",
         "caption": "Conceptual teaching illustration, not the apparatus used in my thesis. Dimensions, colours and component layouts are simplified. The laser detects cantilever motion; it does not measure the flake directly. The feedback controller and vertical scanner are omitted. The small height-profile sketch is illustrative, not experimental data."
       },
       "principleSources": [
@@ -360,7 +361,7 @@ export const metrologyArticle = {
         "src": "/images/metrology/device-xps-principle-v1.webp",
         "width": 1536,
         "height": 1024,
-        "alt": "An XPS vacuum instrument and working principle: incident X-rays release photoelectrons from a layered sample into an energy analyzer.",
+        "alt": "XPS schematic showing incident X-rays ejecting photoelectrons from a layered sample into an energy analyzer.",
         "caption": "Conceptual teaching illustration, not the apparatus used in my thesis. Dimensions, colours and component layouts are simplified. The arrows show photoelectrons entering the analyzer. Electron optics, the curved energy-selecting trajectory and the detector inside the analyzer are omitted. The layered sample is generic."
       },
       "principleSources": [
@@ -385,7 +386,7 @@ export const metrologyArticle = {
         "src": "/images/metrology/device-raman-principle-v1.webp",
         "width": 1536,
         "height": 1024,
-        "alt": "A Raman microscope and optical path: laser light reaches a 2D flake through an objective, and collected light returns toward a filter, spectrometer and detector.",
+        "alt": "Raman microscope schematic showing laser excitation on a 2D flake and scattered light passing through a filter.",
         "caption": "Conceptual teaching illustration, not the apparatus used in my thesis. Dimensions, colours and component layouts are simplified. The coloured paths distinguish excitation and collected light; they do not specify actual wavelengths or a complete optical ray trace. The filter rejects the strong Rayleigh signal. Atomic arrows are symbolic, not a material-specific vibrational mode."
       },
       "principleSources": [
@@ -506,5 +507,111 @@ export const metrologyArticle = {
   "conclusionHighlights": [
     "evidence of successful exfoliation",
     "measuring more flakes and combining more evidence"
-  ]
+  ],
+  "figureDimensions": {
+    "uv-vis-calibration": [750, 726],
+    "graphene-tem": [1436, 528],
+    "hbn-tem": [1422, 523],
+    "mos2-tem": [1430, 529],
+    "mos2-xps": [1440, 542],
+    "graphene-raman": [1438, 789],
+    "hbn-raman": [1452, 797],
+    "mos2-raman": [1457, 788]
+  },
+  "figureAlts": {
+    "uv-vis-calibration": "UV–Vis Beer–Lambert calibration curves for h-BN (300 nm), graphene (600 nm), and MoS₂ (672 nm).",
+    "graphene-tem": "Dissertation STEM, TEM, and HRTEM micrographs of broad wrinkled graphene sheets with local lattice order.",
+    "hbn-tem": "Dissertation STEM, TEM, and HRTEM micrographs of elongated h-BN nanosheets with preserved lattice fringes.",
+    "mos2-tem": "Dissertation STEM, TEM, and HRTEM micrographs of compact plate-like MoS₂ flakes with crystal lattice planes.",
+    "mos2-xps": "Fitted Mo 3d XPS spectra comparing reference, helium-CFE, and air-CFE MoS₂ showing dominant 2H Mo–S bonding.",
+    "graphene-raman": "Dissertation Raman spectra of CFE graphene showing retained G and 2D bands alongside edge-related D peaks.",
+    "hbn-raman": "Dissertation Raman spectra of CFE h-BN across carrier gases showing the E₂g peak near 1366–1368 cm⁻¹.",
+    "mos2-raman": "Dissertation Raman spectra of MoS₂ showing A₁g–E₂g¹ peak separation narrowing at higher centrifuge speeds."
+  },
+  "instrumentSelectionMatrix": {
+    "eyebrow": "Method selection matrix",
+    "title": "Which instrument answers your question?",
+    "intro": "Choose the measurement tool by the material question you need to answer, keeping each instrument's blind spot in view.",
+    "caption": "Instrument selection matrix across Raman, AFM, TEM, XPS, UV–Vis, and SEM for 2D materials.",
+    "columns": ["Instrument", "Question answered", "Measured signal & scale", "Key blind spot alone", "Role in this guide"],
+    "rows": [
+      {
+        "id": "raman",
+        "heading": "Raman spectroscopy",
+        "jumpId": "read-the-vibrations",
+        "cells": [
+          "Lattice vibrations, thinning enrichment, and edges/disorder",
+          "Inelastic laser shift Δν (MoS₂ Δ 26.21 → 23.51 cm⁻¹; h-BN E₂g ~1367 cm⁻¹)",
+          "Strain, doping, laser heating, and flake edges alter peaks alongside layer count",
+          "Original graphene, h-BN & MoS₂ spectra + thinning table (Ch. 08)"
+        ]
+      },
+      {
+        "id": "afm",
+        "heading": "Atomic force microscopy (AFM)",
+        "jumpId": "afm-thickness",
+        "cells": [
+          "Physical step height of a single flake on a flat support",
+          "Cantilever deflection topography (~1 nm vertical sensitivity)",
+          "Trapped solvent or residue inflates apparent thickness; tip width widens edges",
+          "Complementary geometric check; no thesis dataset shown (Ch. 05)"
+        ]
+      },
+      {
+        "id": "tem",
+        "heading": "TEM / STEM / HRTEM",
+        "jumpId": "see-the-sheets",
+        "cells": [
+          "Flake morphology, folds, and local crystal lattice order",
+          "Transmitted electron imaging & FFT (0.404 µm² C, 0.234 µm² MoS₂)",
+          "Samples a tiny fraction of a batch; image brightness does not count layers",
+          "Original STEM, TEM, and HRTEM micrographs (Ch. 04)"
+        ]
+      },
+      {
+        "id": "xps",
+        "heading": "X-ray photoelectron spectroscopy (XPS)",
+        "jumpId": "check-the-chemistry",
+        "cells": [
+          "Surface elemental identity and chemical bonding state",
+          "Photoelectron binding energy (top ~5 nm: C 1s, B–N, 2H Mo–S)",
+          "Overlapping peaks depend on fit assumptions; storage air can oxidize edges",
+          "Original fitted MoS₂ spectra & C/h-BN comparisons (Ch. 07)"
+        ]
+      },
+      {
+        "id": "uv-vis",
+        "heading": "UV–Vis spectrophotometry",
+        "jumpId": "concentration",
+        "cells": [
+          "Dispersed solid concentration and recovered batch yield",
+          "Blank-corrected Beer–Lambert attenuation (300 nm h-BN, 600 nm C, 672 nm MoS₂)",
+          "Light scattering and flake size shift readings; dark liquid never proves monolayer",
+          "Gravimetric calibration & 316 mg/g yield payoff (Ch. 03)"
+        ]
+      },
+      {
+        "id": "sem",
+        "heading": "Scanning electron microscopy (SEM)",
+        "jumpId": "sem-morphology",
+        "cells": [
+          "Wide-area dispersion vs. restacked agglomerates",
+          "Secondary-electron surface topography (µm field of view)",
+          "Cannot directly resolve atomic layer counts or bonding; insulators charge",
+          "Literature scope context; morphology uses TEM (Ch. 06)"
+        ]
+      }
+    ],
+    "links": [
+      { "to": "/Graphene", "label": "Compare graphene, graphite & GO signatures" },
+      { "to": "/AcademicCV", "label": "See Python Shirley-background XPS fitting & operator credentials" },
+      { "to": "/R&D-Portfolio", "label": "Review CFE process control & recovery metrics" },
+      { "to": "/venture", "label": "How metrology specifications guide industrial scale-up" }
+    ]
+  },
+  "scopeBoundaries": {
+    "eyebrow": "Scope boundaries",
+    "title": "Where optical screening, PL, TERS, and 4D-STEM sit",
+    "text": "Rapid optical-contrast microscopy on oxidized silicon wafers often screens deposited flakes before Raman or AFM, while photoluminescence (PL) complements Raman specifically for direct-bandgap semiconducting monolayers such as single-layer MoS₂ (not zero-bandgap graphene or wide-gap h-BN under visible excitation). When sub-diffraction chemical mapping or nanoscale strain-tensor diffraction is needed beyond micro-Raman (~0.5–1 µm spot) and conventional HRTEM, specialized extensions such as tip-enhanced Raman spectroscopy (TERS), colocalized AFM–Raman, and 4D-STEM add that resolution—outside the six-instrument workflow documented in this thesis."
+  }
 };

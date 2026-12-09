@@ -10,6 +10,9 @@ export const popupsData = [
     work: "I use experiments and simulations together to investigate material quality and identify useful directions for the next experiment.",
     evidence: "2D nanomaterials · Experimental process development · Multiscale modeling",
     value: "An R&D approach that connects making, measuring, and explaining materials in one experimental loop.",
+    thumbnail: "/images/popovers/graphene-concept-520.webp",
+    thumbnailWidth: 520,
+    thumbnailHeight: 260,
   },
   {
     id: "2d-nanomaterials",
@@ -22,6 +25,9 @@ export const popupsData = [
     work: "As a Mitacs Globalink Research Award Fellow at the University of Kassel, I studied graphene produced through Compressible Flow Exfoliation, examining its morphology, structure, and quality.",
     evidence: "Graphene · h-BN · MoS₂ · University of Kassel research placement",
     value: "Understanding the material itself helps establish what a production process needs to control and what characterization needs to verify.",
+    thumbnail: "/images/popovers/graphene-concept-520.webp",
+    thumbnailWidth: 520,
+    thumbnailHeight: 260,
   },
   {
     id: "materials-processing",
@@ -34,6 +40,9 @@ export const popupsData = [
     work: "I connect changes in processing conditions with characterization results and computational models to understand the mechanisms behind material quality and production behavior.",
     evidence: "Gas flow · Pressure · Temperature · Carrier gas selection",
     value: "This work supports informed scale-up decisions: which variables matter, what to measure, and which experiment to run next.",
+    thumbnail: "/images/popovers/cfe-process-concept-520.webp",
+    thumbnailWidth: 520,
+    thumbnailHeight: 293,
   },
   {
     id: "compressible-flow-exfoliation",
@@ -46,6 +55,9 @@ export const popupsData = [
     work: "I developed a high-pressure gas-driven exfoliation setup and investigated operating conditions through experiments, material characterization, and modeling. I also explored the process’s potential commercialization pathways.",
     evidence: "Experimental setup development · Process variables · Material quality · Scale-up",
     value: "Hands-on process development with experiments and measurements that help a team assess the potential of a manufacturing approach.",
+    thumbnail: "/images/popovers/cfe-process-concept-520.webp",
+    thumbnailWidth: 520,
+    thumbnailHeight: 293,
   },
   {
     id: "experimental-characterization",
@@ -58,6 +70,9 @@ export const popupsData = [
     work: "My experience includes XPS, TEM/STEM, SEM, AFM, and UV–Vis spectroscopy. At York University, I am a certified Main Operator for the mIRage-Raman system, supporting sub-micron infrared and Raman measurements.",
     evidence: "XPS · TEM/STEM · SEM · AFM · UV–Vis · mIRage-Raman",
     value: "Characterization closes the loop between a process change and its material outcome, helping a team distinguish promising results from assumptions.",
+    thumbnail: "/images/popovers/sem-520.webp",
+    thumbnailWidth: 480,
+    thumbnailHeight: 480,
   },
   {
     id: "computational-modeling",
@@ -70,6 +85,9 @@ export const popupsData = [
     work: "My work includes multiscale modeling of graphene–polymer composites, gas–graphene interactions during CFE, COMSOL simulations, and Python-based analysis. I connect model predictions with experimental questions and material measurements.",
     evidence: "Molecular dynamics · CFD · COMSOL · Python · Multiscale analysis",
     value: "Models provide a way to test mechanisms and narrow the next experiment, while keeping predictions connected to physical evidence.",
+    thumbnail: "/images/popovers/graphene-sliding-520.webp",
+    thumbnailWidth: 520,
+    thumbnailHeight: 344,
   },
   {
     id: "commercialization",
@@ -82,6 +100,9 @@ export const popupsData = [
     work: "As a Lab2Market Validate and Launch Fellow, I conducted customer discovery interviews and investigated commercialization pathways for scalable 2D nanomaterial production.",
     evidence: "Lab2Market Validate & Launch · Customer discovery · Industry needs",
     value: "This experience helps me frame research in terms a technical team and potential users can evaluate: the problem, the required performance, and the barriers to adoption.",
+    thumbnail: "/images/popovers/pilot-concept-520.webp",
+    thumbnailWidth: 520,
+    thumbnailHeight: 293,
   },
   {
     id: "heat-transfer",
@@ -94,5 +115,8 @@ export const popupsData = [
     work: "I use molecular-scale modeling to investigate thermal transport and interface behavior, with published research on nanoscale heat transfer.",
     evidence: "Thermal conductivity · Interfacial conductance · Nanofluids · Molecular dynamics",
     value: "A foundation for investigating thermal behavior where material structure and interfaces influence system performance.",
+    thumbnail: "/images/popovers/thermal-transparent-520.webp",
+    thumbnailWidth: 480,
+    thumbnailHeight: 480,
   },
 ];

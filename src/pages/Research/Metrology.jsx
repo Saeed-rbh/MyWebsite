@@ -2,6 +2,7 @@ import ReferenceLink, { BackToText } from './ReferenceLink';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import ComparisonTable from './ComparisonTable';
 import SEO from '../../components/SEO/SEO';
 import { buildMetrologySchema } from '../../data/siteSeo.mjs';
 import { metrologyArticle as article } from '../../data/metrologyArticle.mjs';
@@ -209,7 +210,7 @@ function MethodOverview({ onNavigate }) {
   );
 }
 
-function MethodExplanation({ item, onInspect }) {
+function MethodExplanation({ item, onInspect, eager = false }) {
   const [mode, setMode] = useState('schematic');
   const reduceMotion = useReducedMotion();
   const image = item.illustration;
@@ -298,7 +299,8 @@ function MethodExplanation({ item, onInspect }) {
                     width={image.width}
                     height={image.height}
                     alt={image.alt}
-                    loading="lazy"
+                    loading={eager ? undefined : 'lazy'}
+                    fetchPriority={eager ? 'high' : undefined}
                     decoding="async"
                   />
                 </button>
@@ -483,7 +485,7 @@ export default function Metrology() {
 
   return (
     <div ref={pageRef} className={`${shared.page} ${styles.page}`} data-site-motion-ignore="true">
-      <SEO title={`${article.title} | Saeed Arabha`} description={article.description} type="article" schema={buildMetrologySchema(article)} />
+      <SEO title={article.seoTitle || `${article.title} | Saeed Arabha`} description={article.description} type="article" schema={buildMetrologySchema(article)} />
       <a
         href="#why-measure"
         className={styles.skip}
@@ -663,12 +665,27 @@ export default function Metrology() {
               </div>
 
               {section.id === 'instrument-guide' && (
-                <MethodOverview onNavigate={id => navigate(id, true)} />
+                <>
+                  <ComparisonTable
+                    id="instrument-selection-matrix"
+                    {...article.instrumentSelectionMatrix}
+                    onJump={id => navigate(id, true)}
+                  />
+                  {article.scopeBoundaries && (
+                    <aside className={styles.scopeBoundaryNote} aria-labelledby="metrology-scope-title">
+                      <span className={shared.eyebrow}>{article.scopeBoundaries.eyebrow}</span>
+                      <h4 id="metrology-scope-title">{article.scopeBoundaries.title}</h4>
+                      <p>{article.scopeBoundaries.text}</p>
+                    </aside>
+                  )}
+                  <MethodOverview onNavigate={id => navigate(id, true)} />
+                </>
               )}
 
               {section.method && (
                 <MethodExplanation
                   item={article.instruments.find(i => i.id === section.method)}
+                  eager={section.method === 'uv-vis'}
                   onInspect={setLightboxItem}
                 />
               )}
@@ -716,7 +733,13 @@ export default function Metrology() {
               )}
 
               {section.id === 'concentration' && (
-                <CalibrationExplorer article={article} onInspect={setLightboxItem} />
+                <>
+                  <CalibrationExplorer article={article} onInspect={setLightboxItem} />
+                  <div className={shared.chapterLink}>
+                    <Link to="/R&D-Portfolio">See how three-pass CFE produced 316 mg/g recovery in the R&amp;D portfolio ↗</Link>
+                    <Link to="/journal/compressible-flow-exfoliation-of-two-dimensional-nanomaterials-insights-into-layer-separation-in/">Read the 2026 h-BN nozzle gas-dynamics study (300 nm UV–Vis) ↗</Link>
+                  </div>
+                </>
               )}
 
               {section.id === 'see-the-sheets' && (
@@ -737,6 +760,9 @@ export default function Metrology() {
                     reading="Compare the main pair of peaks before and after processing. They still indicate bonding between molybdenum and sulfur, alongside smaller signals from other chemical environments."
                     onInspect={setLightboxItem}
                   />
+                  <div className={shared.chapterLink}>
+                    <Link to="/AcademicCV">See automated Python Shirley-background XPS fitting details on the Academic CV ↗</Link>
+                  </div>
                 </div>
               )}
 
@@ -805,7 +831,10 @@ export default function Metrology() {
 
           <div className={styles.related}>
             <Link to="/Graphene">Meet graphene ↗</Link>
+            <Link to="/R&D-Portfolio">Explore my R&amp;D portfolio ↗</Link>
+            <Link to="/venture">Explore CFE commercialization case ↗</Link>
             <Link to="/simulate-atoms">Explore atomistic simulation ↗</Link>
+            <Link to="/nanofluids">Explore nanofluids &amp; heat transfer ↗</Link>
             <Link to="/journal/">Read my research ↗</Link>
           </div>
         </section>

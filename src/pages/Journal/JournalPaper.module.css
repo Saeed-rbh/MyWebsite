@@ -42,10 +42,11 @@
 .highlight > strong { display: block; color: var(--journal-accent); font: 400 clamp(30px, 3.5vw, 46px)/1.12 'DM Serif Display', Georgia, serif; letter-spacing: -.02em; }
 .highlightUnit { display: block; margin-top: 6px; color: var(--journal-accent); font-size: 15px; }
 .highlight p { max-width: 230px; margin: 15px 0 0; color: #bdb3aa; font-size: 12px; line-height: 1.7; }
-.publicationLine { display: flex; justify-content: space-between; gap: 30px; align-items: center; padding: 21px 0 24px; border-top: 1px solid var(--journal-line); border-bottom: 1px solid var(--journal-line); }
-.publicationLine > div:first-child { display: grid; gap: 7px; }
+.publicationLine { display: flex; justify-content: space-between; gap: 30px; align-items: flex-start; padding: 21px 0 24px; border-top: 1px solid var(--journal-line); border-bottom: 1px solid var(--journal-line); }
+.publicationMeta { display: grid; gap: 7px; max-width: 740px; }
+.paperCitationTitle { margin: 0 0 2px; color: #ede5da; font: 400 15px/1.55 Georgia, 'Times New Roman', serif; }
 .publicationLine strong { font-size: 12px; font-weight: 600; line-height: 1.6; }
-.publicationLine > div:first-child > span { max-width: 700px; color: var(--journal-muted); font-size: 11px; line-height: 1.8; }
+.publicationLine .publicationMeta > span { max-width: 700px; color: var(--journal-muted); font-size: 11px; line-height: 1.8; }
 .heroActions { display: flex; gap: 28px; flex-shrink: 0; }
 .heroActions a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--journal-accent); font-size: 11px; text-decoration: none; }
 .heroActions a:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -156,7 +157,7 @@
   .readingRail { margin-bottom: 43px; }
   .contents { position: static; flex-direction: row; flex-wrap: wrap; gap: 4px 19px; padding: 0 0 21px; border-bottom: 1px solid var(--journal-line); }
   .contents > span { flex-basis: 100%; margin: 0 0 9px; }
-  .contents a { padding: 6px 0; border-left: 0; font-size: 10px; }
+  .contents a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 0; border-left: 0; font-size: 11px; }
   .contents .contentsSource { margin-top: 0; }
   .chapter { margin-bottom: 52px; }
   .narrative h2 { margin: 12px 0 20px; font-size: 32px; }
@@ -218,6 +219,22 @@
 .figureIndex a:hover { color: var(--journal-accent); }
 .publisherPreview { max-width: 800px; margin-top: 40px; scroll-margin-top: 100px; }
 .publisherPreview > p { color: #c8c0b7; font: 400 16px/1.95 'Poppins', sans-serif; }
+.previewResults { margin: 34px 0; }
+.previewResultItem { margin-bottom: 24px; }
+.previewResultItem p { max-width: 700px; margin: 0; color: #c8c0b7; font: 400 15px/1.9 'Poppins', sans-serif; }
+.citationDoi { color: var(--journal-accent) !important; text-underline-offset: 4px; }
+.relatedCluster { margin-top: 48px; padding: 36px 0 40px; border-bottom: 1px solid var(--journal-line); }
+.relatedCluster h2 { margin: 12px 0 24px; font: 400 clamp(26px, 2.8vw, 36px)/1.2 'DM Serif Display', Georgia, serif; letter-spacing: -.02em; }
+.relatedGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.relatedGroup { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.relatedGroupLabel { color: var(--journal-muted); font: 400 10px/1.5 'Rubik', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.relatedCard { display: flex; flex-direction: column; gap: 6px; min-height: 44px; padding: 14px 16px; border: 1px solid var(--journal-line); text-decoration: none; transition: border-color 220ms ease, background-color 220ms ease; }
+.relatedCard strong { color: #ede5da; font: 400 15px/1.45 'DM Serif Display', Georgia, serif; }
+.relatedCard > span { color: var(--journal-accent); font: 400 11px/1.5 'Rubik', sans-serif; }
+.relatedCard:hover { border-color: var(--journal-accent); background: #d49d810a; }
+@media (max-width: 700px) {
+  .relatedGrid { grid-template-columns: 1fr; gap: 24px; }
+}
 .commercializationLink { font-size: 12px; line-height: 1.8; margin: 18px 0 28px; }.commercializationLink a { color: #d49d81; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Match the journal’s reversible scroll motion while keeping focused links readable. */

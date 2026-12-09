@@ -1,6 +1,7 @@
 // Editorial narratives supplement the source-checked results in generate-journal.mjs.
 // Figure positions refer to the result they explain, preserving the paper's figure numbers.
 export const journalFigureDimensions = {
+  'free-energy-mapping-summary.jpg': [1200, 552],
   'cfe-exfoliation-yield.jpg': [1320, 610],
   'cold-to-hot-cop.jpg': [760, 530],
   'xn4-anisotropy.jpg': [770, 370],
@@ -33,7 +34,8 @@ export const journalStories = [
     ],
     endingTitle: 'An energetic foundation for scaling up',
     endingNote: 'The story here introduces the framework and the variables it connects. For a specific pathway or operating condition, the original publication is the place to examine the quantitative maps.',
-    figureResults: [],
+    figureResults: [0],
+    figureReadings: ['Compare the larger barrier reductions for edge peeling with the modest changes for sliding in panel (a), then compare mixture retention against pure helium in panel (b).'],
   },
   {
     headline: 'What actually starts a layer separating?',

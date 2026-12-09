@@ -5,11 +5,11 @@
 .controls button:disabled { opacity: .3; cursor: default; }
 .controls>span { font: 10px/1.4 Rubik,sans-serif; color: #52627b; letter-spacing: .13em; }
 .controls .pause { font-size: 15px; }
-.viewport { --card-width: min(460px, 65vw); --card-gap: 22px; position: relative; overflow: hidden; padding: 16px 0 24px; }
-.track { display: flex; width: max-content; animation: interviewLoop 96s linear infinite; will-change: transform; }
+.viewport { --card-width: min(460px, 65vw); --card-gap: 22px; container-type: inline-size; position: relative; overflow: hidden; padding: 16px 0 24px; }
+.track { display: flex; width: max-content; animation: interviewLoop 48s ease-in-out infinite alternate; will-change: transform; }
 .track[data-paused="true"], .viewport:hover .track, .viewport:focus-within .track { animation-play-state: paused; }
-.group { display: flex; flex-shrink: 0; gap: var(--card-gap); padding-right: var(--card-gap); }
-@keyframes interviewLoop { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.group { display: flex; flex-shrink: 0; gap: var(--card-gap); }
+@keyframes interviewLoop { 0%, 8% { transform: translateX(0); } 92%, 100% { transform: translateX(min(0px, calc(100cqi - 100%))); } }
 .card { flex: 0 0 var(--card-width); width: var(--card-width); min-width: var(--card-width); display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 12px; background: #fff; border-radius: calc(24px * var(--apple-radius-scale, 1)); corner-shape: var(--apple-corner, round); align-items: center; box-shadow: 0 10px 32px #163d7b06; }
 .portrait { position: relative; align-self: stretch; min-height: 150px; border-radius: calc(18px * var(--apple-radius-scale, 1)); corner-shape: var(--apple-corner, round); overflow: hidden; background: linear-gradient(155deg,#c1d6fc,#e8efff 64%,#fff); color: #153774; }
 .portrait .person { display: block; width: 100%; height: 100%; min-height: 160px; max-height: 175px; object-fit: contain; object-position: bottom; padding: 10px 6px; }

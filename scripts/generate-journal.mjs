@@ -62,7 +62,7 @@ const notes = [
       ],
       takeaway: 'The work lays out conditions for a controlled nanoscale heat pump and quantifies the work and fluctuation costs that accompany reversed heat flow.',
     },
-    figures: [{ src: '/journal-figures/cold-to-hot-cop.jpg', alt: 'Coefficient of performance versus the ratio of hot-side to cold-side coupling, approaching the Carnot bound near the matching condition.', caption: 'The refrigeration efficiency peaks near the temperature-matching coupling ratio and tends toward the Carnot bound predicted by the theory.', source: 'Figure 4' }],
+    figures: [{ src: '/journal-figures/cold-to-hot-cop.jpg', alt: 'Coefficient of performance versus hot-to-cold coupling ratio approaching the Carnot limit near matching.', caption: 'The refrigeration efficiency peaks near the temperature-matching coupling ratio and tends toward the Carnot bound predicted by the theory.', source: 'Figure 4' }],
   },
   {
     topic: 'Computational materials',
@@ -94,7 +94,7 @@ const notes = [
       ],
       takeaway: 'The interface itself is an important design variable: warmer particles and stronger particle–water coupling improve heat exchange in these simulations.',
     },
-    figures: [{ src: '/journal-figures/tio2-interface.jpg', alt: 'Thermal conductance between a five-nanometre TiO2 particle and water increases with particle temperature for several interaction strengths.', caption: 'Higher particle temperature and stronger solid–liquid interaction raise the simulated TiO₂–water thermal conductance.', source: 'Figure 8' }],
+    figures: [{ src: '/journal-figures/tio2-interface.jpg', alt: 'TiO2-water interfacial thermal conductance rising with particle temperature across interaction strengths.', caption: 'Higher particle temperature and stronger solid–liquid interaction raise the simulated TiO₂–water thermal conductance.', source: 'Figure 8' }],
   },
   {
     topic: 'Graphene production',
@@ -110,7 +110,7 @@ const notes = [
       ],
       takeaway: 'The atomistic results explain why both gas choice and operating pressure affect exfoliation, while identifying sliding and supersonic flow as central parts of the separation pathway.',
     },
-    figures: [{ src: '/journal-figures/graphene-helium-argon.jpg', alt: 'Molecular-dynamics comparison of graphene exfoliation in helium and argon, showing larger root-mean-square displacement in helium and distinct interlayer-energy distributions.', caption: 'The graphene layer shows much larger root-mean-square displacement in helium than in argon, illustrating how carrier-gas mass changes the exfoliation response.', source: 'Figure 8' }],
+    figures: [{ src: '/journal-figures/graphene-helium-argon.jpg', alt: 'MD comparison of graphene exfoliation showing larger RMS displacement in helium than in argon.', caption: 'The graphene layer shows much larger root-mean-square displacement in helium than in argon, illustrating how carrier-gas mass changes the exfoliation response.', source: 'Figure 8' }],
   },
   {
     topic: 'Computational materials',
@@ -126,7 +126,7 @@ const notes = [
       ],
       takeaway: 'Machine-learning potentials expand the size and time scale of atomistic thermal-transport studies, provided their training data and predictions are tested for the material and conditions of interest.',
     },
-    figures: [{ src: '/journal-figures/mlip-review-comparison.jpg', alt: 'Room-temperature thermal conductivity values for several two-dimensional materials compared across machine-learning potentials, DFT-BTE and classical molecular dynamics.', caption: 'The review assembles reported conductivity values across three modelling approaches, showing both broad agreement and material-specific differences.', source: 'Figure 4' }],
+    figures: [{ src: '/journal-figures/mlip-review-comparison.jpg', alt: 'Room-temperature 2D thermal conductivity across MLIP, DFT-BTE, and classical MD studies.', caption: 'The review assembles reported conductivity values across three modelling approaches, showing both broad agreement and material-specific differences.', source: 'Figure 4' }],
   },
   {
     topic: 'Computational materials',
@@ -143,8 +143,8 @@ const notes = [
       takeaway: 'The paper makes a case for validating an atomistic model against both heat-transport and mechanical data: a potential that performs well for one property may not capture the other or the effects of defects.',
     },
     figures: [
-      { src: '/journal-figures/c2n-thermal-conductivity.jpg', alt: 'C2N lattice thermal conductivity versus sample length at 300 K, comparing machine-learning potential, Tersoff potential and DFT-BTE reference.', caption: 'Conductivity rises with sample length before approaching the long-sheet limit; the machine-learning prediction sits above the Tersoff result and closer to the DFT-BTE reference.', source: 'Figure 5' },
-      { src: '/journal-figures/c2n-tensile-strength.jpg', alt: 'C2N stress–strain curve for machine-learning and Tersoff potentials, alongside atomic deformation snapshots at increasing strain.', caption: 'The stress–strain response and atomic snapshots show how the two potentials differ through loading and fracture.', source: 'Figure 8' },
+      { src: '/journal-figures/c2n-thermal-conductivity.jpg', alt: 'C2N lattice thermal conductivity versus length at 300 K comparing MLIP, Tersoff, and DFT-BTE.', caption: 'Conductivity rises with sample length before approaching the long-sheet limit; the machine-learning prediction sits above the Tersoff result and closer to the DFT-BTE reference.', source: 'Figure 5' },
+      { src: '/journal-figures/c2n-tensile-strength.jpg', alt: 'C2N stress-strain curves for MLIP and Tersoff potentials with atomic fracture snapshots.', caption: 'The stress–strain response and atomic snapshots show how the two potentials differ through loading and fracture.', source: 'Figure 8' },
     ],
   },
   {
@@ -212,7 +212,7 @@ const notes = [
       ],
       takeaway: 'The cooling event is localized and fast, so representing the first water shells separately can improve continuum descriptions of nanoparticle heat transfer.',
     },
-    figures: [{ src: '/journal-figures/nanoparticle-water-shells.jpg', alt: 'Water-shell temperatures around a heated nanoparticle relax over time; the peak temperature rise becomes smaller and slower farther from the surface.', caption: 'The first water shell warms most strongly, while shells farther away show a smaller and later transient response.', source: 'Figure 5' }],
+    figures: [{ src: '/journal-figures/nanoparticle-water-shells.jpg', alt: 'Concentric water-shell temperature transients decaying within about 2 nm around a heated silver particle.', caption: 'The first water shell warms most strongly, while shells farther away show a smaller and later transient response.', source: 'Figure 5' }],
   },
   {
     topic: 'Thermal interfaces',
@@ -228,7 +228,7 @@ const notes = [
       ],
       takeaway: 'The interfacial water layer is a distinct part of the mixture; including it gives a more faithful route from molecular structure to density and viscosity.',
     },
-    figures: [{ src: '/journal-figures/nanofluid-nanolayer-density.jpg', alt: 'Silver–water nanofluid density versus nanoparticle diameter: the proposed three-component mixture predictions track molecular-dynamics results more closely than the traditional binary mixture.', caption: 'The three-component model includes the water nanolayer and follows the molecular-dynamics density values more closely than the traditional binary relation.', source: 'Figure 9' }],
+    figures: [{ src: '/journal-figures/nanofluid-nanolayer-density.jpg', alt: 'Ag-water nanofluid density versus diameter comparing ternary nanolayer and binary models against MD.', caption: 'The three-component model includes the water nanolayer and follows the molecular-dynamics density values more closely than the traditional binary relation.', source: 'Figure 9' }],
   },
 ];
 
@@ -251,7 +251,13 @@ const papers = [
         { label: 'Use of the map', value: 'A basis for choosing conditions', detail: 'The framework is intended to help screen gas-assisted exfoliation conditions relevant to higher-volume graphene production and nanocomposite applications.' },
       ],
       takeaway: 'This paper contributes a comparison framework for exfoliation pathways. The detailed parameter maps and numerical outcomes are in the publisher version linked below.',
-    }
+    },
+    figures: [{
+      src: '/journal-figures/free-energy-mapping-summary.jpg',
+      alt: 'Barrier reductions for edge peeling versus sliding and helium mixture energy-transfer retention.',
+      caption: 'Summary of verified values reported in the publisher abstract (ACS Applied Nano Materials, 2026): (a) edge-peeling versus sliding barrier reductions across velocity, density, and temperature sweeps; (b) energy-transfer retention for 75% He mixtures alongside the 800 m/s helium free-energy drop (208.3 to 172.3 kJ/mol/nm²).',
+      source: 'Reported values summary',
+    }],
   },
   {
     title: 'Compressible Flow Exfoliation of Two-Dimensional Nanomaterials: Insights Into Layer Separation Informed by Gas Dynamics',
@@ -272,17 +278,176 @@ const papers = [
       ],
       takeaway: 'The combined flow analysis and experiments identify gas-driven thrust, not the shock by itself, as the practical trigger to tune when designing this exfoliation process.',
     },
-    figures: [{ src: '/journal-figures/cfe-exfoliation-yield.jpg', alt: 'UV–visible absorbance spectra and 300-nanometre absorbance comparison for h-BN exfoliation with helium and nitrogen at two supply pressures.', caption: 'The absorbance comparison shows the strongest exfoliation signal for helium at 5.6 MPa and a higher signal for helium at 1.4 MPa than nitrogen at 5.6 MPa.', source: 'Figure 5' }],
+    figures: [{ src: '/journal-figures/cfe-exfoliation-yield.jpg', alt: 'UV-Vis spectra and 300 nm absorbance comparing h-BN exfoliation in He and N2 at 1.4 and 5.6 MPa.', caption: 'The absorbance comparison shows the strongest exfoliation signal for helium at 5.6 MPa and a higher signal for helium at 1.4 MPa than nitrogen at 5.6 MPa.', source: 'Figure 5' }],
   },
   ...existing.map((paper, index) => ({
     title: paper.Title,
     year: paper.Year,
-    journal: paper.Journal.replace(/ (178|200|348|264|22)$/, ''),
+    journal: paper.Journal.replace(/ (178|200|348|264|22)$/, '').replace(/^The Journal of chemical physics$/i, 'The Journal of Chemical Physics'),
     url: paper.Link,
     authors: paper.AuthorsList || paper.Authors.split(', '),
     ...notes[index]
   }))
 ];
+
+// Validated SEO metadata (04-titles-and-descriptions.csv), verified PDF/DOI publication dates,
+// and bidirectional pillar/sibling links for every journal spoke.
+const paperClusterMetadata = {
+  'free-energy-mapping-of-gas-assisted-exfoliation-pathways-for-graphene-under-compressible-flow-im': {
+    seoTitle: 'Free-Energy Mapping of Graphene Exfoliation | Journal',
+    seoDescription: 'Free-energy and steered MD comparison showing gas flow lowers graphene edge-peeling barriers more than sliding across compressible-flow conditions.',
+    publishedDate: '2026-05-03',
+    publishedDateLabel: 'May 3, 2026',
+    parentPillar: { to: '/Graphene', label: 'Meet Graphene: production routes and exfoliation' },
+    secondaryPillar: { to: '/R&D-Portfolio', label: 'Materials, Process & Metrology R&D Portfolio' },
+    relatedSlugs: [
+      'compressible-flow-exfoliation-of-two-dimensional-nanomaterials-insights-into-layer-separation-in',
+      'interactions-of-gas-particles-with-graphene-during-high-throughput-compressible-flow-exfoliation',
+    ],
+  },
+  'compressible-flow-exfoliation-of-two-dimensional-nanomaterials-insights-into-layer-separation-in': {
+    seoTitle: 'Gas Dynamics in Compressible Flow Exfoliation | Journal',
+    seoDescription: 'Shock-tube and nozzle h-BN experiments with 1D flow modeling show gas acceleration and particle thrust drive layer separation more than shock waves.',
+    publishedDate: '2026-02-17',
+    publishedDateLabel: 'February 17, 2026',
+    parentPillar: { to: '/R&D-Portfolio', label: 'Materials, Process & Metrology R&D Portfolio' },
+    secondaryPillar: { to: '/metrology', label: '2D Materials Metrology: UV–Vis and flake analysis' },
+    relatedSlugs: [
+      'free-energy-mapping-of-gas-assisted-exfoliation-pathways-for-graphene-under-compressible-flow-im',
+      'interactions-of-gas-particles-with-graphene-during-high-throughput-compressible-flow-exfoliation',
+    ],
+  },
+  'nonreciprocal-forces-enable-cold-to-hot-heat-transfer-between-nanoparticles': {
+    seoTitle: 'Nonreciprocal Nanoparticle Heat Transfer | Journal',
+    seoDescription: 'Controlled unequal forces turn two copper nanoparticles into a nanoscale refrigerator, mapping trade-offs among cooling power, work, and precision.',
+    publishedDate: '2023-03-18',
+    publishedDateLabel: 'March 18, 2023',
+    parentPillar: { to: '/simulate-atoms', label: 'Atomistic Simulation & Molecular Dynamics Guide' },
+    relatedSlugs: [
+      'thermal-transport-at-a-nanoparticle-water-interface-a-molecular-dynamics-and-continuum-modeling',
+      'interfacial-thermal-conductance-between-tio2-nanoparticle-and-water-a-molecular-dynamics-study',
+    ],
+  },
+  'lattice-thermal-conductivity-and-young-s-modulus-of-xn-4-x-be-mg-and-pt-2d-materials-using-machi': {
+    seoTitle: 'XN4 2D Thermal Conductivity & Stiffness via MLIP | Journal',
+    seoDescription: 'Machine-learning interatomic potentials compare BeN4, MgN4, and PtN4 monolayers, showing heat transport and stiffness rank differently by direction.',
+    publishedDate: '2023-04-21',
+    publishedDateLabel: 'April 21, 2023',
+    parentPillar: { to: '/simulate-atoms', label: 'Atomistic Simulation & Molecular Dynamics Guide' },
+    secondaryPillar: { to: '/Graphene', label: 'Meet Graphene & Related 2D Materials' },
+    relatedSlugs: [
+      'recent-advances-in-lattice-thermal-conductivity-calculation-using-machine-learning-interatomic-p',
+      'thermo-mechanical-properties-of-nitrogenated-holey-graphene-c2n-a-comparison-of-machine-learning',
+    ],
+  },
+  'interfacial-thermal-conductance-between-tio2-nanoparticle-and-water-a-molecular-dynamics-study': {
+    seoTitle: 'TiO2–Water Interfacial Thermal Conductance | Journal',
+    seoDescription: 'Molecular dynamics shows electrostatic interactions dominate cooling at a TiO2 nanoparticle–water interface far more than particle size or wettability.',
+    publishedDate: '2021-11-12',
+    publishedDateLabel: 'November 12, 2021',
+    volumeYearNote: '2022 volume',
+    parentPillar: { to: '/nanofluids', label: 'Nanofluids & Interfacial Heat Transfer Guide' },
+    secondaryPillar: { to: '/simulate-atoms', label: 'Atomistic Simulation & Molecular Dynamics Guide' },
+    relatedSlugs: [
+      'thermal-transport-at-a-nanoparticle-water-interface-a-molecular-dynamics-and-continuum-modeling',
+      'importance-of-nanolayer-formation-in-nanofluid-properties-equilibrium-molecular-dynamic-simulati',
+    ],
+  },
+  'interactions-of-gas-particles-with-graphene-during-high-throughput-compressible-flow-exfoliation': {
+    seoTitle: 'Gas–Graphene Collisions in Flow Exfoliation | Journal',
+    seoDescription: 'Atomistic trajectories reveal gas streams slide graphene layers laterally before vertical separation, shaped by flow speed, pressure, and gas species.',
+    publishedDate: '2022-05-24',
+    publishedDateLabel: 'May 24, 2022',
+    parentPillar: { to: '/Graphene', label: 'Meet Graphene: exfoliation mechanisms and research' },
+    secondaryPillar: { to: '/simulate-atoms', label: 'Atomistic Simulation & Molecular Dynamics Guide' },
+    relatedSlugs: [
+      'free-energy-mapping-of-gas-assisted-exfoliation-pathways-for-graphene-under-compressible-flow-im',
+      'compressible-flow-exfoliation-of-two-dimensional-nanomaterials-insights-into-layer-separation-in',
+    ],
+  },
+  'recent-advances-in-lattice-thermal-conductivity-calculation-using-machine-learning-interatomic-p': {
+    seoTitle: 'ML Potentials for Lattice Thermal Conductivity | Journal',
+    seoDescription: 'Perspective on machine-learning interatomic potentials for thermal conductivity: where DFT-trained models match well and where validation still fails.',
+    publishedDate: '2021-12-06',
+    publishedDateLabel: 'December 6, 2021',
+    parentPillar: { to: '/simulate-atoms', label: 'Atomistic Simulation & Molecular Dynamics Guide' },
+    relatedSlugs: [
+      'thermo-mechanical-properties-of-nitrogenated-holey-graphene-c2n-a-comparison-of-machine-learning',
+      'lattice-thermal-conductivity-and-young-s-modulus-of-xn-4-x-be-mg-and-pt-2d-materials-using-machi',
+    ],
+  },
+  'thermo-mechanical-properties-of-nitrogenated-holey-graphene-c2n-a-comparison-of-machine-learning': {
+    seoTitle: 'C2N Thermo-Mechanical Models: ML vs Classical | Journal',
+    seoDescription: 'Comparing ML and classical potentials for holey graphene C2N: learned forces match DFT heat transport better and reveal 2% vacancy failure.',
+    publishedDate: '2021-06-28',
+    publishedDateLabel: 'June 28, 2021',
+    parentPillar: { to: '/Graphene', label: 'Meet Graphene: 2D sheets and porous carbon–nitrogen structures' },
+    secondaryPillar: { to: '/simulate-atoms', label: 'Atomistic Simulation & MLIP Modeling Guide' },
+    relatedSlugs: [
+      'recent-advances-in-lattice-thermal-conductivity-calculation-using-machine-learning-interatomic-p',
+      'elucidation-of-thermo-mechanical-properties-of-silicon-nanowires-from-a-molecular-dynamics-persp',
+    ],
+  },
+  'elucidation-of-thermo-mechanical-properties-of-silicon-nanowires-from-a-molecular-dynamics-persp': {
+    seoTitle: 'Silicon Nanowire Thermo-Mechanical MD Study | Journal',
+    seoDescription: 'Molecular dynamics review of how nanowire width, length, temperature, and simulation method reshape heat conduction and failure in silicon wires.',
+    publishedDate: '2021-08-31',
+    publishedDateLabel: 'August 31, 2021',
+    parentPillar: { to: '/simulate-atoms', label: 'Atomistic Simulation & Molecular Dynamics Guide' },
+    relatedSlugs: [
+      'thermo-mechanical-properties-of-nitrogenated-holey-graphene-c2n-a-comparison-of-machine-learning',
+      'engineered-porous-borophene-with-tunable-anisotropic-properties',
+    ],
+  },
+  'engineered-porous-borophene-with-tunable-anisotropic-properties': {
+    seoTitle: 'Porous Borophene Anisotropic Properties | Journal',
+    seoDescription: 'Elliptical pores tune directional heat flow or stiffness in borophene, though one pore geometry rarely balances both properties at once.',
+    publishedDate: '2020-07-30',
+    publishedDateLabel: 'July 30, 2020',
+    parentPillar: { to: '/R&D-Portfolio', label: 'Materials, Process & Metrology R&D Portfolio' },
+    secondaryPillar: { to: '/Graphene', label: 'Meet Graphene & Related 2D Materials' },
+    relatedSlugs: [
+      'effect-of-planar-torsional-deformation-on-the-thermal-conductivity-of-2d-nanomaterials-a-molecul',
+      'lattice-thermal-conductivity-and-young-s-modulus-of-xn-4-x-be-mg-and-pt-2d-materials-using-machi',
+    ],
+  },
+  'effect-of-planar-torsional-deformation-on-the-thermal-conductivity-of-2d-nanomaterials-a-molecul': {
+    seoTitle: 'Torsion & Wrinkles in 2D Thermal Conductivity | Journal',
+    seoDescription: 'Molecular dynamics across twisted graphene, h-BN, and MoS2 shows thermal conductivity drops with the square of wrinkle height.',
+    publishedDate: '2019-10-24',
+    publishedDateLabel: 'October 24, 2019',
+    volumeYearNote: '2020 volume',
+    parentPillar: { to: '/Graphene', label: 'Meet Graphene: thermal transport in deformed 2D sheets' },
+    secondaryPillar: { to: '/simulate-atoms', label: 'Atomistic Simulation & Molecular Dynamics Guide' },
+    relatedSlugs: [
+      'engineered-porous-borophene-with-tunable-anisotropic-properties',
+      'interactions-of-gas-particles-with-graphene-during-high-throughput-compressible-flow-exfoliation',
+    ],
+  },
+  'thermal-transport-at-a-nanoparticle-water-interface-a-molecular-dynamics-and-continuum-modeling': {
+    seoTitle: 'Ag Nanoparticle–Water Interface Heat Transfer | Journal',
+    seoDescription: 'Resolving 0.2 nm water shells over 2,000 MD runs reveals picosecond cooling near silver and how continuum models must treat the boundary.',
+    publishedDate: '2019-03-19',
+    publishedDateLabel: 'March 19, 2019',
+    parentPillar: { to: '/nanofluids', label: 'Nanofluids & Interfacial Heat Transfer Guide' },
+    secondaryPillar: { to: '/simulate-atoms', label: 'Atomistic Simulation & Molecular Dynamics Guide' },
+    relatedSlugs: [
+      'importance-of-nanolayer-formation-in-nanofluid-properties-equilibrium-molecular-dynamic-simulati',
+      'nonreciprocal-forces-enable-cold-to-hot-heat-transfer-between-nanoparticles',
+    ],
+  },
+  'importance-of-nanolayer-formation-in-nanofluid-properties-equilibrium-molecular-dynamic-simulati': {
+    seoTitle: 'Ag–Water Nanofluid Nanolayer Density & Viscosity | Journal',
+    seoDescription: 'Equilibrium MD models Ag–water nanofluids as particle, ordered water nanolayer, and bulk liquid to fix errors in two-component mixture rules.',
+    publishedDate: '2018-05-29',
+    publishedDateLabel: 'May 29, 2018',
+    parentPillar: { to: '/nanofluids', label: 'Nanofluids & Interfacial Heat Transfer Guide' },
+    relatedSlugs: [
+      'thermal-transport-at-a-nanoparticle-water-interface-a-molecular-dynamics-and-continuum-modeling',
+      'interfacial-thermal-conductance-between-tio2-nanoparticle-and-water-a-molecular-dynamics-study',
+    ],
+  },
+};
 
 if (journalStories.length !== papers.length) {
   throw new Error('Every journal paper must have an editorial story');
@@ -297,14 +462,22 @@ const papersWithRoutes = papers.map((paper, index) => {
   const editorial = { ...originalEditorial, ...evidenceEditorial };
   const claims = journalResultClaims[index];
   const story = { ...paper.story, results: claims ? claims.map(([label, value, detail]) => ({ label, value, detail })) : paper.story.results };
+  const clusterMeta = paperClusterMetadata[slug];
+  if (!clusterMeta) {
+    throw new Error(`Missing cluster metadata for slug: ${slug}`);
+  }
+  const resolvedUrl = sourceDois.has(sourcePdf) ? `https://doi.org/${sourceDois.get(sourcePdf)}` : paper.url;
+  const doi = resolvedUrl.replace(/^https?:\/\/doi\.org\//i, '');
   if (editorial.scenes.length !== paper.story.results.length || originalEditorial.figureResults.length !== (paper.figures?.length || 0)) {
     throw new Error(`Story sections or selected figures do not match: ${paper.title}`);
   }
   return {
     ...paper,
+    ...clusterMeta,
+    doi,
     summary: evidence.standfirst || paper.summary,
     story,
-    url: sourceDois.has(sourcePdf) ? `https://doi.org/${sourceDois.get(sourcePdf)}` : paper.url,
+    url: resolvedUrl,
     editorial,
     tables: evidence.tables || [],
     sourceReview: sourcePdf ? "Reviewed against the supplied PDF" : "Full text needed for an evidence-based story",
@@ -325,8 +498,34 @@ const papersWithRoutes = papers.map((paper, index) => {
   };
 });
 
-if (new Set(papersWithRoutes.map((paper) => paper.slug)).size !== papersWithRoutes.length) {
+const slugSet = new Set(papersWithRoutes.map((paper) => paper.slug));
+if (slugSet.size !== papersWithRoutes.length) {
   throw new Error('Journal paper titles produced duplicate page slugs');
+}
+for (const paper of papersWithRoutes) {
+  if (!paper.seoTitle || paper.seoTitle.length < 45 || paper.seoTitle.length > 58) {
+    throw new Error(`Invalid seoTitle length (${paper.seoTitle?.length}) for ${paper.slug}`);
+  }
+  if (!paper.seoDescription || paper.seoDescription.length < 126 || paper.seoDescription.length > 155) {
+    throw new Error(`Invalid seoDescription length (${paper.seoDescription?.length}) for ${paper.slug}`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(paper.publishedDate)) {
+    throw new Error(`Invalid publishedDate for ${paper.slug}: ${paper.publishedDate}`);
+  }
+  if (!paper.figures?.length) {
+    throw new Error(`Missing visual figure for ${paper.slug}`);
+  }
+  for (const fig of paper.figures) {
+    if (!fig.src.startsWith('/journal-figures/') || !fig.width || !fig.height) {
+      throw new Error(`Invalid figure metadata in ${paper.slug}: ${fig.src}`);
+    }
+    if (!fig.alt || fig.alt.length > 125) {
+      throw new Error(`Figure alt text exceeds 125 chars (${fig.alt?.length}) in ${paper.slug}: ${fig.src}`);
+    }
+  }
+  if (!Array.isArray(paper.relatedSlugs) || paper.relatedSlugs.length !== 2 || paper.relatedSlugs.some((s) => s === paper.slug || !slugSet.has(s))) {
+    throw new Error(`Invalid relatedSlugs in ${paper.slug}`);
+  }
 }
 
 const target = path.join(root, 'src/data/journalPapers.json');

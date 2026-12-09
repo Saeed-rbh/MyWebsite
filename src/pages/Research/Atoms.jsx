@@ -13,6 +13,7 @@ import WaterShellExplorer from './WaterShellExplorer';
 import AtomicForceExplorer from './AtomicForceExplorer';
 import AtomsStoryNavigation from './AtomsStoryNavigation';
 import useSoftScroll from './useSoftScroll';
+import ComparisonTable from './ComparisonTable';
 import { AtomisticIllustration, SimulationWorkflow } from './AtomisticFigures';
 import {
   ArticleText,
@@ -82,7 +83,7 @@ function Source({ index }) {
 }
 
 function WaterResearch({ onInspect, navigate }) {
-  const { title, intro, result, check, slug, url, figure, metrics, highlights } = article.waterStudy;
+  const { title, intro, result, check, slug, paperLabel, url, figure, metrics, highlights } = article.waterStudy;
 
   const handleHandoff = event => {
     event.preventDefault();
@@ -124,9 +125,9 @@ function WaterResearch({ onInspect, navigate }) {
             <p>{check}</p>
           </SmoothDetails>
           <div className={styles.researchLinks}>
-            <Link to={`/journal/${slug}/`}>Explore the study ↗</Link>
+            <Link to={`/journal/${slug}/`}>Read {title.toLowerCase()} study summary ↗</Link>
             <a href={url} target="_blank" rel="noopener noreferrer">
-              Original paper ↗
+              {paperLabel || 'Rajabpour et al. (2019), J. Chem. Phys. (DOI)'} ↗
             </a>
           </div>
         </div>
@@ -251,9 +252,9 @@ function ResearchCarousel({ active, setActive, onInspect }) {
             </SmoothDetails>
             <p className={styles.researchPaperTitle}>{item.paperTitle}</p>
             <div className={styles.researchLinks}>
-              <Link to={`/journal/${item.slug}/`}>Explore the study and its limitations ↗</Link>
+              <Link to={`/journal/${item.slug}/`}>Read {item.tabLabel.toLowerCase()} study summary ↗</Link>
               <a href={item.url} target="_blank" rel="noopener noreferrer">
-                Original paper ↗
+                {item.paperLabel || item.paperTitle} ↗
               </a>
               {item.relatedRoute && <Link to={item.relatedRoute.to}>{item.relatedRoute.label}</Link>}
             </div>
@@ -298,7 +299,7 @@ function SoftwareGuide() {
             <div className={s.toolBrand}>
               <div className={s.toolBrandCard}>
                 {tool.logo ? (
-                  <img src={tool.logo} alt={`${tool.name} logo`} width="160" height="80" loading="lazy" decoding="async" />
+                  <img src={tool.logo} alt={`${tool.name} logo`} width={tool.width || 160} height={tool.height || 80} loading="lazy" decoding="async" />
                 ) : (
                   <span className={s.wavefunction} role="img" aria-label="Wavefunction symbol for electronic structure">
                     Ψ
@@ -410,7 +411,7 @@ export default function Atoms() {
 
   return (
     <div ref={pageRef} className={`${styles.page} ${s.page}`} data-site-motion-ignore="true">
-      <SEO title={`${article.title} | Saeed Arabha`} description={article.description} type="article" schema={buildAtomsSchema(article)} />
+      <SEO title={article.seoTitle || `${article.title} | Saeed Arabha`} description={article.description} type="article" schema={buildAtomsSchema(article)} />
       <a
         href="#atoms-explorer"
         className={s.skip}
@@ -577,6 +578,33 @@ export default function Atoms() {
         <WaterResearch onInspect={setLightboxItem} navigate={navigate} />
         <ResearchCarousel active={researchIndex} setActive={setResearchIndex} onInspect={setLightboxItem} />
 
+        <ComparisonTable id="potential-comparison" {...article.potentialComparison} />
+
+        {article.thermalMethods && (
+          <section id="thermal-methods" className={styles.comparisonSection} aria-labelledby="thermal-methods-title">
+            <header className={styles.comparisonHeader}>
+              <span className={styles.eyebrow}>{article.thermalMethods.eyebrow}</span>
+              <h3 id="thermal-methods-title">{article.thermalMethods.title}</h3>
+            </header>
+            <div className={styles.methodCardsGrid}>
+              {article.thermalMethods.cards.map(card => (
+                <article key={card.id} className={styles.methodCardItem}>
+                  <span className={styles.eyebrow}>{card.kicker}</span>
+                  <h4>{card.title}</h4>
+                  <p>{card.text}</p>
+                </article>
+              ))}
+            </div>
+            <div className={styles.comparisonLinks}>
+              {article.thermalMethods.links.map(linkItem => (
+                <Link key={linkItem.to} to={linkItem.to}>
+                  {linkItem.label} ↗
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+
         <SoftwareGuide />
 
         <section id="simulation-details" className={s.deeper} aria-labelledby="atoms-details-title">
@@ -704,6 +732,8 @@ export default function Atoms() {
             <Link to="/Graphene">Explore graphene ↗</Link>
             <Link to="/nanofluids">Explore nanofluids ↗</Link>
             <Link to="/metrology">Explore metrology ↗</Link>
+            <Link to="/R&D-Portfolio">Explore my R&amp;D portfolio ↗</Link>
+            <Link to="/venture">Explore CFE commercialization case ↗</Link>
             <Link to="/journal/">Read the journal ↗</Link>
           </div>
         </section>

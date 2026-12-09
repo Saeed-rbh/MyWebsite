@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'motion/react';
 import useGrapheneReveals from './useGrapheneReveals';
 import useSoftScroll from './useSoftScroll';
+import ComparisonTable from './ComparisonTable';
 import SEO from '../../components/SEO/SEO';
 import { buildGrapheneSchema } from '../../data/siteSeo.mjs';
 import { grapheneArticle as article } from '../../data/grapheneArticle.mjs';
@@ -19,6 +20,11 @@ function ScrollFade({ root, ...props }) {
   const pageRoot = useContext(ScrollRoot);
   return <VentureScrollFade root={root || pageRoot} {...props} />;
 }
+const CONCISE_STUDY_ALTS = {
+  '/journal-figures/graphene-sliding.jpg': 'MD sliding and vertical-distance distributions for graphene bilayer under parallel gas flow.',
+  '/journal-figures/c2n-thermal-conductivity.jpg': 'C₂N thermal conductivity versus length at 300 K comparing MLIP, Tersoff, and DFT-BTE.',
+  '/journal-figures/torsion-morphology.jpg': 'Atomic height maps of graphene, h-BN, and MoS₂ before and after planar torsional twisting.',
+};
 const grapheneStudies = [
   ['free-energy-mapping-', null],
   ['interactions-of-gas-particles-', '/journal-figures/graphene-sliding.jpg'],
@@ -26,7 +32,10 @@ const grapheneStudies = [
   ['effect-of-planar-torsional-', '/journal-figures/torsion-morphology.jpg'],
 ].flatMap(([prefix, src]) => {
   const paper = papers.find(item => item.slug.startsWith(prefix));
-  return paper ? [{ paper, figure: paper.figures.find(item => item.src === src) }] : [];
+  if (!paper) return [];
+  const rawFigure = paper.figures.find(item => item.src === src);
+  const figure = rawFigure ? { ...rawFigure, alt: CONCISE_STUDY_ALTS[rawFigure.src] || rawFigure.alt } : undefined;
+  return [{ paper, figure }];
 });
 const researchQuestions = [
   ['Which separation pathway does gas flow help most?', 'Compare peeling and sliding with molecular dynamics and free-energy calculations.', 'These modeled pathways explain mechanisms; they do not measure production yield.'],
@@ -155,10 +164,10 @@ function BeyondGraphene() {
     <ScrollFade as="header" stagger="0"><span className={styles.eyebrow}>Other 2D materials</span><h2 id="beyond-title">Beyond <span className={styles.headingAccent}>graphene.</span></h2><p>Graphene cannot do every job. Changing the atoms gives us other sheets with different properties. The same question remains: which material fits the task?</p></ScrollFade>
     <div className={styles.materialStories}>{article.beyondGraphene.map(material => <section key={material.id} className={styles.materialStory} aria-labelledby={`material-${material.id}`}>
       <ScrollFade as="header" className={styles.materialHeading} stagger="0"><span className={styles.materialFormula}>{material.formula}</span><h3 id={`material-${material.id}`}>{material.name}</h3></ScrollFade>
-      <ScrollFade as="figure" stagger="1"><a href={material.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge ${material.name} structure`}><img src={material.src} width="1200" height="1000" alt={material.alt} loading="lazy" decoding="async" /></a><figcaption>{material.legend}</figcaption></ScrollFade>
+      <ScrollFade as="figure" stagger="1"><a href={material.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge ${material.name} structure`}><img src={material.src} srcSet={material.srcSet} sizes={material.sizes} width={material.width || 1200} height={material.height || 1000} alt={material.alt} loading="lazy" decoding="async" /></a><figcaption>{material.legend}</figcaption></ScrollFade>
       <ScrollFade as="div" className={styles.materialDescription} stagger="2"><ul className={styles.materialKey} aria-label={`${material.name} atom colors`}>{material.elements.map(element => <li key={element.symbol}><span className={styles.atomSwatch} style={{ backgroundColor:element.color }} aria-hidden="true" /><span>{element.colorName} · {element.name} <strong>({element.symbol})</strong></span></li>)}</ul><p>{material.text} <Source index={material.source} /></p></ScrollFade>
     </section>)}</div>
-    <div className={styles.beyondClosing}><span>Ideal lattices; colours distinguish elements.</span><Link to="/simulate-atoms">Explore atomistic simulations ↗</Link></div>
+    <div className={styles.beyondClosing}><span>Ideal lattices; colours distinguish elements.</span><Link to="/journal/engineered-porous-borophene-with-tunable-anisotropic-properties/">Read porous borophene anisotropy study ↗</Link><Link to="/simulate-atoms">Explore atomistic simulations ↗</Link></div>
     <StoryHandoff to="graphene-takeaways">What stays with us from this journey?</StoryHandoff>
   </section>;
 }
@@ -191,7 +200,10 @@ function ResearchCarousel() {
   const { paper, figure } = grapheneStudies[active];
   const [question, approach, limitation] = researchQuestions[active];
   const supportingFigure = figure || {
-    src:'/images/graphene/exfoliation-cfe-open-outlet.webp', width:1536, height:1024,
+    src:'/images/graphene/exfoliation-cfe-open-outlet.webp',
+    srcSet:'/images/graphene/exfoliation-cfe-open-outlet-400.webp 400w, /images/graphene/exfoliation-cfe-open-outlet-800.webp 800w, /images/graphene/exfoliation-cfe-open-outlet.webp 1536w',
+    sizes:'(max-width: 700px) calc(100vw - 44px), 420px',
+    width:1536, height:1024,
     alt:'Concept illustration of gas carrying layered particles through an open nozzle.',
     caption:'The process behind the question: gas interacts with layered particles. Concept illustration, not a simulation result.',
     reading:'Compare separation pathways in the linked study; this image only introduces the process.'
@@ -233,7 +245,7 @@ function ResearchCarousel() {
       </ScrollFade>
       <ScrollFade as="aside" className={styles.researchFinding}>
         <figure className={styles.researchSupportingFigure} data-kind={figure ? 'published' : 'concept'}>
-          <a href={supportingFigure.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge supporting image: ${paper.editorial.headline}`}><img src={supportingFigure.src} width={supportingFigure.width} height={supportingFigure.height} alt={supportingFigure.alt} loading="lazy" decoding="async" /><span className={styles.imageHint} aria-hidden="true">View image ↗</span></a>
+          <a href={supportingFigure.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge supporting image: ${paper.editorial.headline}`}><img src={supportingFigure.src} srcSet={supportingFigure.srcSet} sizes={supportingFigure.sizes} width={supportingFigure.width} height={supportingFigure.height} alt={supportingFigure.alt} loading="lazy" decoding="async" /><span className={styles.imageHint} aria-hidden="true">View image ↗</span></a>
           <figcaption><span className={styles.researchVisualLabel}>{figure ? `From the study · ${figure.source}` : 'Process illustration'}</span>{supportingFigure.caption} <Source url={paper.url} /></figcaption>
         </figure>
         <span className={styles.eyebrow}>The key idea</span>
@@ -262,7 +274,7 @@ function ApplicationCard({ item, index, root }) {
     <div className={styles.applicationBody}>
       <ScrollFade as="figure" className={styles.applicationFigure} stagger="1">
         <a className={styles.imageLink} href={item.figure.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge application illustration for ${item.title}`}>
-          <img src={item.figure.src} width={item.figure.width} height={item.figure.height} alt={item.figure.alt} loading="lazy" decoding="async" />
+          <img src={item.figure.src} srcSet={item.figure.srcSet} sizes={item.figure.sizes} width={item.figure.width} height={item.figure.height} alt={item.figure.alt} loading="lazy" decoding="async" />
           <span className={styles.imageHint} aria-hidden="true">View image ↗</span>
         </a>
         <figcaption>{item.form} <Source url={item.figure.url} />{item.id === 'graphene-thermal-management' && <> Layers are separated for clarity; a working device needs thermal contact.</>}</figcaption>
@@ -279,7 +291,7 @@ function ProductionMethod({ step, index, root }) {
     <div className={styles.productionVisual}>
       <ScrollFade root={root} as="header"><span className={styles.eyebrow}>{step.featured ? 'Our route · 05' : `Route 0${index + 1}`}</span><h4>{step.featured ? <span className={styles.headingAccent}>{step.title}</span> : step.title}</h4></ScrollFade>
       <ScrollFade as="figure" stagger="0">
-        <a className={styles.imageLink} href={step.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge ${step.title} illustration`}><img src={step.src} width={step.width || 640} height={step.height || 240} alt={step.alt || step.title} loading="lazy" /><span className={styles.imageHint} aria-hidden="true">View image ↗</span></a>
+        <a className={styles.imageLink} href={step.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge ${step.title} illustration`}><img src={step.src} srcSet={step.srcSet} sizes={step.sizes} width={step.width || 1536} height={step.height || 1024} alt={step.alt || step.title} loading="lazy" decoding="async" /><span className={styles.imageHint} aria-hidden="true">View image ↗</span></a>
       </ScrollFade>
       {step.featured && <ScrollFade root={root} as="p" className={styles.routeMechanism}>{step.text} <Source index={step.source} /></ScrollFade>}
     </div>
@@ -301,7 +313,7 @@ function LearningIllustration({ item }) {
   </ol>;
   return <div className={styles.learningIllustration} data-step-count={item.steps.length}>
     <ScrollFade as="div" className={styles.learningVisual} stagger="0">
-      <a className={styles.imageLink} href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge illustration: ${item.title}`}><img src={item.src} width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" /><span className={styles.imageHint} aria-hidden="true">View image ↗</span></a>
+      <a className={styles.imageLink} href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge illustration: ${item.title}`}><img src={item.src} srcSet={item.srcSet} sizes={item.sizes} width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" /><span className={styles.imageHint} aria-hidden="true">View image ↗</span></a>
     </ScrollFade>
     {item.chapter === 'why-it-matters' && <p className={styles.learningCaption}>{item.takeaway} <Source index={item.source} /></p>}
     <ol className={styles.imageExplanations}>{item.steps.map((step,index) => <ScrollFade as="li" key={step.title} stagger={index}><span className={styles.eyebrow}>{item.layout === 'sequence' ? 'Step' : 'Compare'} 0{index+1}</span><h4>{step.title}</h4><p>{step.text}</p></ScrollFade>)}</ol>
@@ -355,7 +367,7 @@ export default function Graphene() {
   const outgoingStart = stackRight - 20;
   const transmittedBeamHeight = 64 * transmission / 100;
   return <ScrollRoot.Provider value={pageRef}><div ref={pageRef} className={styles.page} data-site-motion-ignore="true">
-    <SEO title={`${article.title} | Saeed Arabha`} description={article.description} type="article" schema={buildGrapheneSchema(article)} />
+    <SEO title={article.seoTitle || `${article.title} | Saeed Arabha`} description={article.description} type="article" schema={buildGrapheneSchema(article)} />
     <main className={styles.main}>
       <header className={styles.hero}>
         <div className={styles.heroIdentity}><span className={styles.ghostWord} data-graphene-entrance="atmosphere" aria-hidden="true">Carbon.</span><span className={styles.eyebrow} data-graphene-entrance="eyebrow">A closer look at materials</span><h1><span className={styles.heroPrefix} data-graphene-entrance="prefix">Meet</span> <em data-graphene-entrance="title">Graphene.</em></h1><p className={styles.heroKicker} data-graphene-entrance="kicker">An extraordinary sheet inside an ordinary pencil.</p></div>
@@ -367,13 +379,15 @@ export default function Graphene() {
         {article.sections.map(section => <React.Fragment key={section.id}>{section.id === 'graphene-family' && <StoryChallenge />}<section id={section.id} className={styles.chapter} data-chapter-id={section.id}>
           <ScrollFade root={pageRef} className={styles.chapterHeading}><span className={styles.chapterNumber} aria-hidden="true">{section.number}</span><span className={styles.eyebrow}>Chapter {section.number} / {section.nav}</span><h2>{section.id === 'graphene-discovery' ? <>The discovery:<br />making the invisible <span className={styles.headingAccent}>measurable.</span></> : section.id === 'what-is-graphene' ? <>What is graphene?<br />A <span className={styles.headingAccent}>single page</span> from graphite.</> : section.id === 'why-it-matters' ? <>Why is graphene <span className={styles.headingAccent}>strong</span>, yet <span className={styles.headingAccent}>flexible?</span></> : section.id === 'electrical-and-thermal-properties' ? <>How does graphene carry <span className={styles.headingAccent}>electricity</span> and <span className={styles.headingAccent}>heat?</span></> : section.id === 'graphene-transparency' ? <>Why is graphene <span className={styles.headingAccent}>almost transparent?</span></> : section.id === 'graphene-family' ? <><span className={styles.headingAccent}>Graphene</span>, <span className={styles.headingAccent}>graphite</span> and <span className={styles.headingAccent}>graphene oxide</span> are different.</> : section.id === 'making-it-useful' ? <>How is graphene made? Choose the <span className={styles.headingAccent}>route for the job.</span></> : section.id === 'measuring-graphene' ? <>How do researchers know <span className={styles.headingAccent}>what they have made?</span></> : section.id === 'graphene-applications' ? <>What is graphene <span className={styles.headingAccent}>used for</span>, and <span className={styles.headingAccent}>what still gets in the way?</span></> : section.title}</h2></ScrollFade>
           <div className={styles.prose}>{section.paragraphs.map((p, i) => <ScrollFade root={pageRef} as="p" stagger={i} key={p}>{['what-is-graphene', 'graphene-discovery', 'why-it-matters', 'electrical-and-thermal-properties', 'graphene-transparency', 'graphene-family', 'making-it-useful', 'measuring-graphene', 'graphene-applications'].includes(section.id) ? <ChapterText text={p} /> : p}{(section.paragraphSources || i === section.paragraphs.length - 1) && <> <Source index={section.paragraphSources?.[i] ?? section.source} /></>}</ScrollFade>)}</div>
-          {article.diagrams.filter(item => item.chapter === section.id).map(item => <figure id={`${item.chapter}-illustration`} key={item.src} className={styles.learningDiagram} data-diagram={item.chapter}><ScrollFade as="header" stagger="0"><span className={styles.eyebrow}>Picture the idea</span><h3>{item.title}</h3></ScrollFade>{item.chapter === 'making-it-useful' && <ScrollFade as="figure" className={styles.exfoliationArt} stagger="0"><a href="/images/graphene/exfoliation-illustration.webp" target="_blank" rel="noopener noreferrer"><img src="/images/graphene/exfoliation-illustration.webp" width="1536" height="1024" alt="Illustrated exfoliation sequence: a graphite stack, layers sliding and lifting apart, and separated honeycomb flakes" loading="lazy" /></a><figcaption>Exfoliation separates existing carbon layers. It shows the general idea, not a specific process or guaranteed monolayer output.</figcaption></ScrollFade>}{item.layout === 'production' ? <div className={styles.productionMethods}>{item.steps.map((step,index) => <ProductionMethod key={step.title} step={step} index={index} root={pageRef} />)}</div> : <LearningIllustration item={item} />}{item.chapter !== 'why-it-matters' && item.layout !== 'production' && <figcaption>{item.takeaway} <Source index={item.source} /></figcaption>}</figure>)}
-          {section.id === 'measuring-graphene' && <div className={styles.prose} style={{gridColumn:'1/-1'}}><Link to="/metrology">Explore the instruments and my thesis measurements ↗</Link></div>}
+          {article.diagrams.filter(item => item.chapter === section.id).map(item => <figure id={`${item.chapter}-illustration`} key={item.src} className={styles.learningDiagram} data-diagram={item.chapter}><ScrollFade as="header" stagger="0"><span className={styles.eyebrow}>Picture the idea</span><h3>{item.title}</h3></ScrollFade>{item.chapter === 'making-it-useful' && <ScrollFade as="figure" className={styles.exfoliationArt} stagger="0"><a href="/images/graphene/exfoliation-illustration.webp" target="_blank" rel="noopener noreferrer"><img src="/images/graphene/exfoliation-illustration.webp" srcSet="/images/graphene/exfoliation-illustration-400.webp 400w, /images/graphene/exfoliation-illustration-800.webp 800w, /images/graphene/exfoliation-illustration.webp 1536w" sizes="(max-width: 700px) calc(100vw - 44px), 400px" width="1536" height="1024" alt="Illustrated exfoliation sequence: a graphite stack, layers sliding and lifting apart, and separated honeycomb flakes" loading="lazy" decoding="async" /></a><figcaption>Exfoliation separates existing carbon layers. It shows the general idea, not a specific process or guaranteed monolayer output.</figcaption></ScrollFade>}{item.layout === 'production' ? <div className={styles.productionMethods}>{item.steps.map((step,index) => <ProductionMethod key={step.title} step={step} index={index} root={pageRef} />)}</div> : <LearningIllustration item={item} />}{item.chapter !== 'why-it-matters' && item.layout !== 'production' && <figcaption>{item.takeaway} <Source index={item.source} /></figcaption>}</figure>)}
+          {section.id === 'graphene-family' && <ComparisonTable id="graphene-family-comparison" {...article.familyComparison} />}
+          {section.id === 'making-it-useful' && <ComparisonTable id="graphene-production-comparison" {...article.productionComparison} />}
+          {section.id === 'measuring-graphene' && <div className={styles.chapterLink}><Link to="/metrology">Explore the instruments and my thesis measurements ↗</Link></div>}
           {section.id === 'graphene-applications' && <div className={styles.applicationGuide}><nav className={styles.applicationNav} aria-label="Graphene applications">{article.applications.map((item,i) => <a href={`#${item.id}`} key={item.id}><span aria-hidden="true">0{i+1}</span>{item.tag}<span aria-hidden="true">↗</span></a>)}</nav><div className={styles.applicationSections}>{article.applications.map((item,i) => <ApplicationCard key={item.id} item={item} index={i} root={pageRef} />)}</div></div>}
 
-          {article.literatureFigures.filter(item => item.chapter === section.id).map(item => <figure id={`${item.chapter}-literature`} key={item.src} className={styles.literatureFigure} data-layout={item.height > item.width ? "portrait" : "landscape"}><header><span className={styles.eyebrow}>From the literature / {item.kind}</span><h3>{item.title}</h3><p className={styles.figureTakeaway}><strong>The main idea</strong>{item.takeaway}</p><p className={styles.figureStart}>{item.startHere}</p></header><ScrollFade as="a" href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge published figure: ${item.title}`} stagger="0"><img src={item.src} width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" /></ScrollFade><ScrollFade as="figcaption" className={styles.compactFigureCaption}>
+          {article.literatureFigures.filter(item => item.chapter === section.id).map(item => <figure id={`${item.chapter}-literature`} key={item.src} className={styles.literatureFigure} data-layout={item.height > item.width ? "portrait" : "landscape"}><header><span className={styles.eyebrow}>From the literature / {item.kind}</span><h3>{item.title}</h3><p className={styles.figureTakeaway}><strong>The main idea</strong>{item.takeaway}</p><p className={styles.figureStart}>{item.startHere}</p></header><ScrollFade as="a" href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge published figure: ${item.title}`} stagger="0"><img src={item.src} srcSet={item.srcSet} sizes={item.sizes} width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" /></ScrollFade><ScrollFade as="figcaption" className={styles.compactFigureCaption}>
             <p>{item.caption} <Source index={item.source} /> · <a href={item.licenseUrl}>{item.license}</a> · <span>Unaltered.</span></p>
-            <details className={styles.figureDetails}><summary>Image details</summary><p>{item.reading}</p><p><cite>{item.credit}</cite> <a href={item.figureUrl}>Publisher’s figure ↗</a></p></details>
+            <details className={styles.figureDetails}><summary>Image details</summary><p>{item.reading}</p><p><cite>{item.credit}</cite> <a href={item.figureUrl} target="_blank" rel="noopener noreferrer">{item.figureCreditShort || "Publisher figure"} ↗</a></p></details>
           </ScrollFade></figure>)}
 
           {section.id === 'what-is-graphene' && <section className={styles.visualStory} aria-labelledby="visual-title">
@@ -381,7 +395,7 @@ export default function Graphene() {
         <div className={styles.gallery}>{article.gallery.map((item, index) => (
           <ScrollFade as="figure" key={item.src} stagger={index}>
             <a href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`Enlarge illustration: ${item.title}`}>
-              <img src={item.inlineSrc ?? item.src} srcSet={item.inlineSrcSet} sizes={item.inlineSrcSet ? '280px' : undefined} width={item.width} height={item.height} alt={item.alt} loading="lazy" decoding="async" />
+              <img src={item.inlineSrc ?? item.src} srcSet={item.inlineSrcSet ?? item.srcSet} sizes={item.sizes ?? (item.inlineSrcSet ? '280px' : undefined)} width={item.width} height={item.height} alt={item.alt} loading={index === 0 ? undefined : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" />
             </a>
             <figcaption><h3>{item.title}</h3><p>{item.caption}</p></figcaption>
           </ScrollFade>
@@ -454,7 +468,7 @@ export default function Graphene() {
         </React.Fragment>)}
       </article>
       <BeyondGraphene />
-      <section id="graphene-takeaways" className={styles.recap} aria-labelledby="recap-title"><span className={styles.eyebrow}>What to take with you</span><h2 id="recap-title">Back to the pencil.<br />Now we <span className={styles.headingAccent}>see it differently.</span></h2><p>What looked like an ordinary solid held a structure worth following. The journey from graphite to a useful material connects three decisions.</p><ol>{article.takeaways.map((text, index) => <ScrollFade as="li" key={text} stagger={index}>{text}</ScrollFade>)}</ol><a href="#graphene-explorer">Revisit the 3D model ↑</a></section>
+      <section id="graphene-takeaways" className={styles.recap} aria-labelledby="recap-title"><span className={styles.eyebrow}>What to take with you</span><h2 id="recap-title">Back to the pencil.<br />Now we <span className={styles.headingAccent}>see it differently.</span></h2><p>What looked like an ordinary solid held a structure worth following. The journey from graphite to a useful material connects three decisions.</p><ol>{article.takeaways.map((text, index) => <ScrollFade as="li" key={text} stagger={index}>{text}</ScrollFade>)}</ol><a href="#graphene-explorer">Revisit the 3D model ↑</a><div className={styles.relatedLinks} aria-label="Related guides and case studies"><Link to="/R&D-Portfolio">Explore my R&amp;D portfolio ↗</Link><Link to="/metrology">Explore 2D materials metrology ↗</Link><Link to="/venture">Explore CFE commercialization case ↗</Link><Link to="/simulate-atoms">Explore atomistic simulation ↗</Link><Link to="/nanofluids">Explore nanofluids &amp; heat transfer ↗</Link><Link to="/journal/">Read all journal stories ↗</Link></div></section>
       <section className={styles.faq} aria-labelledby="faq-title"><span className={styles.eyebrow}>Questions worth asking</span><h2 id="faq-title">Common questions about graphene</h2>{article.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer} <Source index={item.source} /></p></details>)}</section>
       <section className={styles.sources} aria-labelledby="sources-title"><h2 id="sources-title">Sources & further reading</h2><ol>{article.sources.map((source, index) => <li id={`reference-${index + 1}`} tabIndex={-1} key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a> <BackToText number={index + 1} /></li>)}</ol></section>
     </main>

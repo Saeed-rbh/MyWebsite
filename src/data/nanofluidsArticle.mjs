@@ -1,5 +1,7 @@
 export const nanofluidsArticle = {
   "title": "Meet Nanofluids.",
+  "seoTitle": "Nanofluids & Interfacial Heat Transfer | Saeed Arabha",
+  "description": "How suspended nanoparticles and structured water nanolayers alter liquid density, viscosity, and cooling across Ag-water and TiO2 MD studies.",
   "intro": "Sunlight passes through a shallow layer of clear water, carrying energy out the other side. How could we capture more of that energy as heat? One approach is to suspend tiny, light-absorbing particles in the water. The resulting mixture is a nanofluid.",
   "interfaceImage": {
     "src": "/images/nanofluids/silver-interface.svg",
@@ -19,7 +21,7 @@ export const nanofluidsArticle = {
         "Water molecules continually move past that surface. The boundary where water and silver meet is called the interface. To understand why a small amount of silver can put so much water near an interface, first change the size of the particles."
       ],
       "link": [
-        "Read the solar collector experiment by Otanicar and colleagues",
+        "Otanicar et al. (2010), J. Renew. Sustain. Energy (LBL)",
         "https://eta-publications.lbl.gov/publications/nanofluid-based-direct-absorption"
       ],
       "highlights": [
@@ -116,7 +118,7 @@ export const nanofluidsArticle = {
         "text": "Does a 0.3 nm hydration shell change bulk density and viscosity?"
       },
       "link": [
-        "Read our silver–water paper",
+        "Heyhat et al. (2018), J. Mol. Liq. (DOI)",
         "https://doi.org/10.1016/j.molliq.2018.05.122"
       ]
     },
@@ -141,7 +143,7 @@ export const nanofluidsArticle = {
         "text": "Now warm the particle and watch energy cross into those shells."
       },
       "link": [
-        "Read our silver–water paper",
+        "Heyhat et al. (2018), J. Mol. Liq. (DOI)",
         "https://doi.org/10.1016/j.molliq.2018.05.122"
       ],
       "figure": {
@@ -175,7 +177,7 @@ export const nanofluidsArticle = {
         "text": "We saw energy enter water. What governs how fast it crosses the boundary?"
       },
       "link": [
-        "Read our silver–water heat-transfer study",
+        "Rajabpour et al. (2019), J. Chem. Phys. (DOI)",
         "https://doi.org/10.1063/1.5084234"
       ],
       "figure": {
@@ -209,7 +211,7 @@ export const nanofluidsArticle = {
         "height": 573,
         "title": "One particle, two cooling curves",
         "source": "Roodbari, Abbasi, Arabha, Gharedaghi & Rajabpour · Figure 10 · 2022",
-        "alt": "After heating ends at 20 picoseconds, the black titanium dioxide curve falls to the water temperature much sooner than the red curve.",
+        "alt": "TiO₂ cooling curves: electrostatic interactions (black) relax to 300 K far faster than LJ-only forces (red).",
         "reading": "At 40 picoseconds, the water is near 300 K. The particle with electrical interactions included (black) has nearly reached that temperature. With those interactions switched off (red), it is still around 350 K. The green curve is a separate silver comparison."
       },
       "highlights": [
@@ -225,8 +227,8 @@ export const nanofluidsArticle = {
         "text": "Put all three studies together."
       },
       "link": [
-        "Read our titanium dioxide–water study",
-        "https://arxiv.org/abs/2111.04143"
+        "Roodbari et al. (2022), J. Mol. Liq. (DOI)",
+        "https://doi.org/10.1016/j.molliq.2021.118053"
       ]
     }
   ],
@@ -315,6 +317,7 @@ export const nanofluidsArticle = {
       "summary": "Water forms a dense ~0.3 nm hydration shell around silver, returning to 1,000 kg/m³ by ~1 nm. Treating solid + nanolayer + bulk as three regions closes the gap with MD mixture viscosity.",
       "openLimit": "Equilibrium packing shows where water concentrates; predicting heat transfer requires heating the solid out of equilibrium.",
       "journalHref": "/journal/importance-of-nanolayer-formation-in-nanofluid-properties-equilibrium-molecular-dynamic-simulati/",
+      "paperLabel": "Heyhat et al. (2018), J. Mol. Liq.",
       "paperUrl": "https://doi.org/10.1016/j.molliq.2018.05.122"
     },
     {
@@ -327,6 +330,7 @@ export const nanofluidsArticle = {
       "summary": "Following radial shells 0.2 nm apart captures a brief, localized temperature wave moving outward as heat leaves silver, bridging atomistic transients with a continuum shell model (~1.4 W m⁻¹ K⁻¹ first-shell fit).",
       "openLimit": "Transient continuum fits remain sensitive to whether constant or temperature-jump conductance definitions are used.",
       "journalHref": "/journal/thermal-transport-at-a-nanoparticle-water-interface-a-molecular-dynamics-and-continuum-modeling/",
+      "paperLabel": "Rajabpour et al. (2019), J. Chem. Phys.",
       "paperUrl": "https://doi.org/10.1063/1.5084234"
     },
     {
@@ -339,7 +343,8 @@ export const nanofluidsArticle = {
       "summary": "Switching off partial Coulomb charges on a 6 nm TiO₂ particle slashes interfacial thermal conductance nearly two orders of magnitude because electrostatic attraction locks polar water tightly to crystal vibrations.",
       "openLimit": "Single-particle MD captures clean crystals; real colloids also depend on dispersion stability, aggregation, and surface ligands.",
       "journalHref": "/journal/interfacial-thermal-conductance-between-tio2-nanoparticle-and-water-a-molecular-dynamics-study/",
-      "paperUrl": "https://arxiv.org/abs/2111.04143"
+      "paperLabel": "Roodbari et al. (2022), J. Mol. Liq.",
+      "paperUrl": "https://doi.org/10.1016/j.molliq.2021.118053"
     }
   ],
   "takeaways": [
@@ -354,25 +359,30 @@ export const nanofluidsArticle = {
     },
     {
       "title": "Heyhat, Rajabpour, Abbasi & Arabha (2018), Importance of nanolayer formation in nanofluid properties: Equilibrium MD for Ag–water nanofluid",
-      "url": "https://doi.org/10.1016/j.molliq.2018.05.122"
+      "url": "https://doi.org/10.1016/j.molliq.2018.05.122",
+      "journalHref": "/journal/importance-of-nanolayer-formation-in-nanofluid-properties-equilibrium-molecular-dynamic-simulati/"
     },
     {
-      "title": "Rajabpour et al., including Saeed Arabha (2019), Thermal transport at a nanoparticle–water interface: Molecular dynamics and continuum modeling",
-      "url": "https://doi.org/10.1063/1.5084234"
+      "title": "Rajabpour et al., including Saeed Arabha (2019), The Journal of Chemical Physics: Thermal transport at a nanoparticle–water interface",
+      "url": "https://doi.org/10.1063/1.5084234",
+      "journalHref": "/journal/thermal-transport-at-a-nanoparticle-water-interface-a-molecular-dynamics-and-continuum-modeling/"
     },
     {
-      "title": "Roodbari, Abbasi, Arabha, Gharedaghi & Rajabpour (2022), Interfacial thermal conductance between TiO₂ nanoparticle and water",
-      "url": "https://arxiv.org/abs/2111.04143"
+      "title": "Roodbari, Abbasi, Arabha, Gharedaghi & Rajabpour (2022), Journal of Molecular Liquids: Interfacial thermal conductance between TiO₂ nanoparticle and water",
+      "url": "https://doi.org/10.1016/j.molliq.2021.118053",
+      "journalHref": "/journal/interfacial-thermal-conductance-between-tio2-nanoparticle-and-water-a-molecular-dynamics-study/"
     }
   ],
   "conclusion": "Return to the sunlit collector. Absorbing light is one step. Passing that energy from a particle into the liquid is another. Our simulations let us watch the second step unfold. We could locate water near a surface by measuring its density, then follow a pulse of heat by measuring how the temperature changed at different distances.",
   "densityMap": {
-    "src": "/images/nanofluids/silver-density-contour.png",
+    "src": "/images/nanofluids/silver-density-contour.webp",
+    "srcSet": "/images/nanofluids/silver-density-contour-400.webp 400w, /images/nanofluids/silver-density-contour-800.webp 800w, /images/nanofluids/silver-density-contour.webp 951w",
+    "sizes": "(max-width: 700px) calc(100vw - 44px), 640px",
     "width": 951,
     "height": 803,
-    "alt": "Published density map of water around a 4 nm silver particle. A narrow red band follows its surface and gives way to blue farther out.",
+    "alt": "Water density contour around a 4 nm silver particle showing a dense red hydration shell fading toward bulk.",
     "caption": "The white circle is silver. The colours show the density of the surrounding water. Red means more water mass in the same volume. The red band is a density feature, not a temperature reading.",
-    "source": "Our silver–water study · Figure 5, 2018",
+    "source": "Heyhat et al. (2018), J. Mol. Liq. · Figure 5",
     "url": "https://doi.org/10.1016/j.molliq.2018.05.122"
   },
   "solarImage": {

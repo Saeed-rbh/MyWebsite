@@ -1,25 +1,66 @@
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
-import { resolve, join } from 'node:path';
-import { canonicalPath, commercializationSeo, defaultSocialImage, person, schemaFor, siteUrl } from '../src/data/siteSeo.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { resolveMarkdownForPath } from '../src/data/markdownNegotiation.mjs';
 import { journalPaperRoutes } from '../src/data/agentRoutes.mjs';
+import {
+  canonicalPath,
+  commercializationSeo,
+  defaultSocialImage,
+  person,
+  routeSeo,
+  schemaFor,
+  siteUrl,
+} from '../src/data/siteSeo.mjs';
 
 const dist = resolve(process.env.SEO_DIST_DIR || 'dist');
 const sitemap = readFileSync(join(dist, 'sitemap.xml'), 'utf8');
-const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1].replaceAll('&amp;', '&'));
+const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].replaceAll('&amp;', '&'));
+const lastmods = [...sitemap.matchAll(/<lastmod>(.*?)<\/lastmod>/g)].map((m) => m[1]);
+
 assert.equal(new Set(urls).size, urls.length, 'Sitemap URLs must be unique');
+assert.equal(lastmods.length, urls.length, 'Every sitemap URL must include <lastmod>');
+for (const date of lastmods) {
+  assert.match(date, /^\d{4}-\d{2}-\d{2}$/, `Invalid <lastmod> date format: ${date}`);
+}
+
 assert.ok(person.description && person.description.length > 30, 'Person JSON-LD entity must include a description');
+assert.ok(Array.isArray(person.sameAs) && person.sameAs.length >= 5, 'Person JSON-LD must include all 5 verified sameAs links');
+assert.equal(person.email, undefined, 'Person JSON-LD must omit email');
+assert.equal(person.telephone, undefined, 'Person JSON-LD must omit telephone');
+
 assert.ok(existsSync(join(dist, defaultSocialImage)), 'Default social card image must ship with build');
+assert.ok(existsSync(join(dist, 'robots.txt')), 'robots.txt must ship with build');
+const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+for (const bot of ['Googlebot', 'Bingbot', 'Applebot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot']) {
+  assert.ok(robots.includes(`User-agent: ${bot}`), `robots.txt missing rule for ${bot}`);
+}
+
 assert.ok(existsSync(join(dist, 'llms.txt')), 'llms.txt must ship with build');
 assert.ok(readFileSync(join(dist, 'llms.txt'), 'utf8').includes('## When to use this site'), 'llms.txt must include when-to-use guidance');
 assert.ok(existsSync(join(dist, '404.html')), '404.html must ship with build');
 assert.ok(readFileSync(join(dist, '404.html'), 'utf8').includes('content="noindex"'), '404.html must carry noindex');
 assert.ok(existsSync(join(dist, 'Mafia/index.html')), 'Unlisted /Mafia shell must ship with build');
+assert.ok(existsSync(join(dist, 'privacy/index.html')), '/privacy page must ship with build');
 
 const papers = JSON.parse(readFileSync('src/data/journalPapers.json', 'utf8'));
 for (const paper of papers) {
   assert.ok(journalPaperRoutes[paper.slug], `agentRoutes.mjs missing journal slug: ${paper.slug}`);
+  assert.ok(urls.includes(`${siteUrl}/journal/${paper.slug}/`), `sitemap missing journal URL: ${paper.slug}`);
 }
+
+for (const expectedRoute of ['/', '/R&D-Portfolio', '/AcademicCV', '/venture', '/Graphene', '/metrology', '/nanofluids', '/simulate-atoms', '/journal/', '/privacy']) {
+  assert.ok(urls.includes(`${siteUrl}${expectedRoute}`), `sitemap missing core route: ${expectedRoute}`);
+}
+
+// Check nav de-orphaning on homepage snapshot
+const homeHtml = readFileSync(join(dist, 'index.html'), 'utf8');
+const navMatch = homeHtml.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/);
+assert.ok(navMatch, 'Homepage snapshot must render Main navigation');
+for (const navTarget of ['/Graphene', '/nanofluids', '/simulate-atoms', '/R&amp;D-Portfolio', '/AcademicCV', '/venture', '/metrology', '/journal/']) {
+  assert.ok(navMatch[1].includes(`href="${navTarget}"`), `Homepage nav missing ${navTarget}`);
+}
+assert.ok(homeHtml.includes('href="/privacy"') && homeHtml.includes('Arabha@Yorku.ca'), 'Homepage footer must link /privacy and Arabha@Yorku.ca');
 
 for (const url of urls) {
   assert.ok(url.startsWith(`${siteUrl}/`), 'Use the canonical domain');
@@ -32,32 +73,78 @@ for (const url of urls) {
   assert.equal((html.match(/name="description"/g) || []).length, 1, `${path}: one description`);
   assert.equal((html.match(/property="og:image"/g) || []).length, 1, `${path}: one og:image`);
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), `${path}: summary_large_image card`);
-  for (const schema of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)) JSON.parse(schema[1]);
+  const schemas = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)];
+  assert.ok(schemas.length >= 1, `${path}: must emit JSON-LD`);
+  for (const schema of schemas) {
+    const parsed = JSON.parse(schema[1]);
+    assert.ok(!JSON.stringify(parsed).includes('"@type":"FAQPage"'), `${path}: must not emit FAQPage`);
+    assert.ok(!JSON.stringify(parsed).includes('"@type":"HowTo"'), `${path}: must not emit HowTo`);
+  }
+
+  // Verify Markdown delivery parity
+  const md = resolveMarkdownForPath(path);
+  assert.equal(md.status, 200, `${path}: markdown must return 200`);
+  assert.ok(!md.body.includes('Read the full research story, methods, and figures at'), `${path}: markdown must not return stub copy`);
+  assert.ok(md.body.split(/\s+/).length >= 150, `${path}: markdown body must be substantive (got ${md.body.split(/\s+/).length} words)`);
 }
 
-const html = readFileSync(join(dist, 'venture/index.html'), 'utf8');
-assert.ok(html.includes(commercializationSeo.title.replaceAll('&', '&amp;')));
-for (const id of ['my-role', 'discovery', 'solution', 'market', 'pilot-plan', 'project-team', 'capabilities', 'connect']) assert.ok(html.includes(`id="${id}"`), `Missing current section: ${id}`);
-assert.ok(!/style="[^"]*opacity:\s*0/.test(html), 'Snapshot content must not depend on animation to be visible');
-assert.ok(html.includes('summary_large_image'));
+const ventureHtml = readFileSync(join(dist, 'venture/index.html'), 'utf8');
+assert.ok(ventureHtml.includes(commercializationSeo.title.replaceAll('&', '&amp;')));
+for (const id of ['my-role', 'discovery', 'solution', 'market', 'pilot-plan', 'project-team', 'capabilities', 'connect']) {
+  assert.ok(ventureHtml.includes(`id="${id}"`), `Missing current section: ${id}`);
+}
+assert.ok(!/style="[^"]*opacity:\s*0/.test(ventureHtml), 'Snapshot content must not depend on animation to be visible');
+assert.ok(ventureHtml.includes('summary_large_image'));
 assert.ok(existsSync(join(dist, commercializationSeo.image)), 'Sharing image must ship with build');
-for (const match of html.matchAll(/(?:src|srcSet)="([^"]+)"/g)) {
+for (const match of ventureHtml.matchAll(/(?:src|srcset)="([^"]+)"/gi)) {
   for (const candidate of match[1].split(',')) {
     const path = candidate.trim().split(' ')[0];
     if (path.startsWith('/images/')) assert.ok(existsSync(join(dist, path)), `Missing image: ${path}`);
   }
 }
-assert.deepEqual(schemaFor('/venture')['@graph'].find(item => item['@type'] === 'Article').author, { '@id': `${siteUrl}/#person` });
+assert.deepEqual(schemaFor('/venture')['@graph'].find((item) => item['@type'] === 'Article').author, { '@id': `${siteUrl}/#person` });
 
 const hosting = JSON.parse(readFileSync('vercel.json', 'utf8'));
-for (const path of ['/commercialization', '/commercialization/', '/venture/']) {
-  assert.equal(canonicalPath(path), '/venture');
-  assert.ok(hosting.redirects.some(rule => rule.source === path && rule.destination === '/venture' && rule.permanent), `Missing permanent redirect: ${path}`);
+const requiredRedirects = [
+  ['/r&d-portfolio', '/R&D-Portfolio'],
+  ['/R%26D-Portfolio', '/R&D-Portfolio'],
+  ['/R&D-Portfolio/', '/R&D-Portfolio'],
+  ['/AcademicCV/', '/AcademicCV'],
+  ['/Graphene/', '/Graphene'],
+  ['/metrology/', '/metrology'],
+  ['/nanofluids/', '/nanofluids'],
+  ['/simulate-atoms/', '/simulate-atoms'],
+  ['/journal/:slug', '/journal/:slug/'],
+  ['/Mafia/', '/Mafia'],
+  ['/commercialization', '/venture'],
+  ['/commercialization/', '/venture'],
+  ['/venture/', '/venture'],
+];
+for (const [source, destination] of requiredRedirects) {
+  assert.ok(
+    hosting.redirects.some((rule) => rule.source === source && rule.destination === destination && rule.permanent),
+    `Missing permanent 308 redirect: ${source} -> ${destination}`
+  );
 }
+assert.equal(canonicalPath('/commercialization'), '/venture');
+assert.equal(canonicalPath('/R%26D-Portfolio'), '/R&D-Portfolio');
 assert.ok(urls.includes(`${siteUrl}/venture`));
-assert.ok(!urls.some(url => new URL(url).pathname.startsWith('/commercialization')));
-assert.equal(commercializationSeo.title, 'Venture | Saeed Arabha');
-assert.ok(!hosting.rewrites.some(x => x.source === '/(.*)' && x.destination === '/index.html'), 'Wildcard SPA rewrite must not cause soft-404s');
-assert.ok(hosting.rewrites.some(x => x.source === '/Mafia' && x.destination === '/Mafia/index.html'), '/Mafia rewrite must be present');
+assert.ok(!urls.some((url) => new URL(url).pathname.startsWith('/commercialization')));
+assert.equal(commercializationSeo.title, routeSeo['/venture'].title);
+assert.equal(commercializationSeo.title, 'Graphene & CFE Commercialization Case | Saeed Arabha');
+assert.ok(!hosting.rewrites.some((x) => x.source === '/(.*)' && x.destination === '/index.html'), 'Wildcard SPA rewrite must not cause soft-404s');
+assert.ok(hosting.rewrites.some((x) => x.source === '/Mafia' && x.destination === '/Mafia/index.html'), '/Mafia rewrite must be present');
+assert.ok(hosting.rewrites.some((x) => x.source === '/privacy' && x.destination === '/privacy/index.html'), '/privacy rewrite must be present');
 
-console.log(`SEO checks passed: ${urls.length} pages, 404.html, llms.txt, social cards, Person description, and real-404 hosting rules.`);
+for (const mediaPattern of ['/images/(.*)', '/journal-figures/(.*)', '/rnd-materials/(.*)']) {
+  assert.ok(
+    hosting.headers.some(
+      (h) =>
+        h.source === mediaPattern &&
+        h.headers.some((hdr) => hdr.key === 'Cache-Control' && hdr.value.includes('max-age=604800'))
+    ),
+    `Missing long-lived Cache-Control header for ${mediaPattern}`
+  );
+}
+
+console.log(`SEO checks passed: ${urls.length} pages with <lastmod>, 404.html, /privacy, robots.txt, llms.txt, full Markdown, JSON-LD, and 308 hosting rules.`);

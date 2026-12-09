@@ -248,8 +248,9 @@
   .content .groupTitle { margin-bottom: 12px; padding-bottom: 8px; }
   .content .contacts h3 { font-size: 25px; margin-bottom: 16px; }
   .content .contactGroup:first-child { grid-column: auto; }
-  .content .contactGroup:first-child a { font-size: .8125rem; }
-  .content .contactGroup a { font-size: .75rem; line-height: 1.4; }
+  .content .contactGroup:first-child a { font-size: .875rem; }
+  .content .contactGroup a { font-size: .8125rem; line-height: 1.45; min-block-size: 40px; }
+  .note { font-size: .75rem; }
 }
 @media (max-height: 620px) {
   .overlay { padding-block-start: max(70px, env(safe-area-inset-top)); }

@@ -1,19 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
+import { metrologyArticle } from '../../data/metrologyArticle.mjs';
 import shared from './GrapheneArticle.module.css';
 import styles from './Metrology.module.css';
 
-const FIGURE_DIMENSIONS = {
-  'mos2-tem': [1430, 529],
-  'mos2-xps': [1440, 542],
-  'mos2-raman': [1457, 788],
-  'hbn-raman': [1452, 797],
-  'graphene-raman': [1438, 789],
-  'hbn-tem': [1422, 523],
-  'uv-vis-calibration': [750, 726],
-  'graphene-tem': [1436, 528],
-};
+const FIGURE_DIMENSIONS = metrologyArticle.figureDimensions;
+const FIGURE_ALTS = metrologyArticle.figureAlts;
 
 const FIGURE_PANELS = {
   'graphene-tem': [
@@ -310,7 +303,7 @@ export function FigureLightbox({ item, onClose }) {
   );
 }
 
-export function ThesisFigure({ name, title, reading, number, legendItems, onInspect }) {
+export function ThesisFigure({ name, title, reading, number, legendItems, eager = false, onInspect }) {
   const panels = FIGURE_PANELS[name] || null;
   const [activePanelId, setActivePanelId] = useState(() => {
     if (
@@ -325,6 +318,7 @@ export function ThesisFigure({ name, title, reading, number, legendItems, onInsp
   });
 
   const dims = FIGURE_DIMENSIONS[name] || [1400, 780];
+  const baseAlt = FIGURE_ALTS[name] || `${title.replace(/\.+$/, '')}, thesis Figure ${number}`;
   const activePanel = panels?.find(panel => panel.id === activePanelId) || null;
   const isCropped = Boolean(activePanel && activePanel.id !== 'full');
   const src = `/images/metrology/${name}.webp`;
@@ -335,7 +329,7 @@ export function ThesisFigure({ name, title, reading, number, legendItems, onInsp
       dimensions: dims,
       eyebrow: `My dissertation · Figure ${number}`,
       title,
-      alt: `${title}. Original thesis Figure ${number}. ${reading}`,
+      alt: baseAlt,
       caption: reading,
       panels,
       initialPanel: activePanelId,
@@ -414,8 +408,9 @@ export function ThesisFigure({ name, title, reading, number, legendItems, onInsp
                 src={src}
                 width={dims[0]}
                 height={dims[1]}
-                alt={`${title} (${activePanel.label}). Original thesis Figure ${number}. ${reading}`}
-                loading="lazy"
+                alt={`${activePanel.label}: ${baseAlt}`.slice(0, 125)}
+                loading={eager ? undefined : 'lazy'}
+                fetchPriority={eager ? 'high' : undefined}
                 decoding="async"
                 style={{
                   width: `${100 / activePanel.span}%`,
@@ -431,8 +426,9 @@ export function ThesisFigure({ name, title, reading, number, legendItems, onInsp
               src={src}
               width={dims[0]}
               height={dims[1]}
-              alt={`${title}. Original thesis Figure ${number}. ${reading}`}
-              loading="lazy"
+              alt={baseAlt}
+              loading={eager ? undefined : 'lazy'}
+              fetchPriority={eager ? 'high' : undefined}
               decoding="async"
             />
           )}
@@ -583,6 +579,7 @@ export function CalibrationExplorer({ article, onInspect }) {
         number="6.7"
         reading="Known gravimetric concentrations connect blank-corrected optical attenuation (A/l in m⁻¹) to suspended mass. Each material has its own wavelength and slope."
         legendItems={curves}
+        eager
         onInspect={onInspect}
       />
 

@@ -1,6 +1,7 @@
 export const atomsArticle = {
   "title": "Matter, atom by atom: a guide to atomistic simulation",
-  "description": "Start with a drop of water, learn how molecular dynamics works, and follow Saeed Arabha’s published research on heat transfer and graphene exfoliation.",
+  "seoTitle": "Atomistic Simulation & MD Guide | Saeed Arabha",
+  "description": "Interactive water and Lennard-Jones molecular dynamics guide linking trajectories and MSD to published thermal transport and graphene exfoliation studies.",
   "intro": "A drop of water may look still, but its molecules are moving. How could we follow them, and what would they tell us about the way heat moves? Start with one water molecule, then see how I use atomic simulations to study heat transfer, 2D sheets, and solid–liquid interfaces.",
   "heroScaleBridge": {
     "image": {
@@ -171,6 +172,7 @@ export const atomsArticle = {
     "result": "The closest shell warmed by about 5 degrees. Farther away, the temperature peaks were smaller and arrived later. Grouping the molecules by distance revealed where the heat arrived and how the warming spread.",
     "check": "We compared the shell temperatures with a heat conduction model that treats water as a continuous liquid. It reproduced the temperature evolution using an effective description of the water near the surface. The paper also compares four ways of estimating heat transfer across the silver–water boundary.",
     "slug": "thermal-transport-at-a-nanoparticle-water-interface-a-molecular-dynamics-and-continuum-modeling",
+    "paperLabel": "Rajabpour et al. (2019), J. Chem. Phys. (DOI)",
     "url": "https://doi.org/10.1063/1.5084234",
     "figure": {
       "src": "/journal-figures/nanoparticle-water-shells.jpg",
@@ -263,6 +265,8 @@ export const atomsArticle = {
     {
       "chapter": "what-is-atomistic",
       "src": "/images/atoms/atomistic-systems.svg",
+      "width": 960,
+      "height": 540,
       "title": "The same atomic perspective, many kinds of matter.",
       "caption": "Crystals, molecular systems, and interfaces ask different questions of the same basic ingredients: atomic positions, interactions, and boundary conditions. Schematic arrangements, not computed trajectories.",
       "alt": "Three schematics showing a crystal with a vacancy, disordered molecular matter, and an interface between different atom types",
@@ -271,6 +275,8 @@ export const atomsArticle = {
     {
       "chapter": "how-it-works",
       "src": "/images/atoms/simulation-workflow.svg",
+      "width": 960,
+      "height": 540,
       "title": "The trajectory is one part of the workflow.",
       "caption": "Prepare the system, define its interactions, relax it, and collect trajectories. Measurement and validation turn those trajectories into an answer.",
       "alt": "Workflow from coordinates and topology through model definition, relaxation, time integration and analysis",
@@ -281,47 +287,62 @@ export const atomsArticle = {
     {
       "name": "PACKMOL",
       "logo": "/images/atoms/software/packmol.png",
+      "width": 200,
+      "height": 205,
       "stageTag": "01 · Packing",
       "role": "Prepare the system",
       "text": "Packs molecules into a specified region to create initial coordinates without severe overlaps.",
       "detail": "Output: a starting configuration. You still need a compatible force field and topology.",
-      "url": "https://m3g.github.io/packmol/"
+      "url": "https://m3g.github.io/packmol/",
+      "docLabel": "PACKMOL User Guide & Documentation"
     },
     {
       "name": "LAMMPS",
       "logo": "/images/atoms/software/lammps.jpg",
+      "width": 708,
+      "height": 177,
       "stageTag": "02 · Classical MD",
       "role": "Run molecular dynamics",
       "text": "An atomistic simulation engine used for materials, interfaces, liquids, and many other particle systems. Input scripts define the interactions, boundaries, integration, and outputs.",
       "detail": "Output: trajectories, energies, temperatures, stresses, and user-defined measurements.",
-      "url": "https://docs.lammps.org/Intro.html"
+      "url": "https://docs.lammps.org/Intro.html",
+      "docLabel": "LAMMPS Official Documentation"
     },
     {
       "name": "GROMACS",
       "logo": "/images/atoms/software/gromacs.png",
+      "width": 2048,
+      "height": 516,
       "stageTag": "03 · Liquid & bio MD",
       "role": "Run molecular dynamics",
       "text": "A molecular-dynamics suite widely used for molecular systems, including solvated biomolecules. It provides simulation and trajectory-analysis tools.",
       "detail": "Coordinates and topology must agree with the selected force field and water model.",
-      "url": "https://www.gromacs.org/about.html"
+      "url": "https://www.gromacs.org/about.html",
+      "docLabel": "GROMACS Documentation & Overview"
     },
     {
       "name": "OpenMM",
       "logo": "/images/atoms/software/openmm.svg",
+      "width": 210,
+      "height": 224,
       "stageTag": "04 · Programmable MD",
       "role": "Build a simulation in Python",
       "text": "A molecular-simulation toolkit with a Python interface and GPU acceleration. Useful when a workflow needs programmable forces and integration.",
       "detail": "A toolkit for calculating motion; the scientific model still needs validation.",
-      "url": "https://openmm.org/"
+      "url": "https://openmm.org/",
+      "docLabel": "OpenMM Python MD Toolkit"
     },
     {
       "name": "OVITO",
       "logo": "/images/atoms/software/ovito.png",
+      "width": 256,
+      "height": 256,
       "stageTag": "05 · Analysis & visuals",
       "role": "Inspect and analyse",
       "text": "Visualises particle trajectories and extracts structural information from simulation output. Colour atoms by a property, inspect local structure, and build analysis pipelines.",
       "detail": "A visualisation and analysis tool; it does not replace the force-field calculation.",
-      "url": "https://www.ovito.org/"
+      "url": "https://www.ovito.org/",
+      "docLabel": "OVITO Visualization & Analysis Docs"
     },
     {
       "name": "Quantum ESPRESSO",
@@ -329,7 +350,8 @@ export const atomsArticle = {
       "role": "Calculate electronic structure",
       "text": "A density-functional-theory suite for electronic structure and materials modelling. It can provide energies and forces from a quantum description.",
       "detail": "A different level of theory from classical force-field MD, with a different computational cost.",
-      "url": "https://www.quantum-espresso.org/"
+      "url": "https://www.quantum-espresso.org/",
+      "docLabel": "Quantum ESPRESSO DFT Documentation"
     }
   ],
   "research": [
@@ -345,6 +367,7 @@ export const atomsArticle = {
       "text": "In a study with Ali Rajabpour, I compared graphene and two other atomically thin materials before and after twisting. The simulations showed that as wrinkles grew, the sheets carried heat less readily.",
       "category": "Solids / Structure and properties",
       "paperTitle": "Effect of planar torsional deformation on the thermal conductivity of 2D nanomaterials: A molecular dynamics study",
+      "paperLabel": "Arabha & Rajabpour (2020), Mater. Today Commun. (DOI)",
       "slug": "effect-of-planar-torsional-deformation-on-the-thermal-conductivity-of-2d-nanomaterials-a-molecul",
       "url": "https://doi.org/10.1016/j.mtcomm.2019.100706",
       "figure": {
@@ -381,6 +404,7 @@ export const atomsArticle = {
       "text": "The sliding and vertical-distance distributions distinguish different components of graphene motion under gas flow. Compare their axes carefully: they use different distance scales. A trajectory helps test the mechanism behind a processing step.",
       "category": "Gas–solid interactions / Processing",
       "paperTitle": "Interactions of gas particles with graphene during high-throughput compressible flow exfoliation: A Molecular Dynamics simulations study",
+      "paperLabel": "Ahmed et al. (2022), J. Phys. Chem. C (DOI)",
       "slug": "interactions-of-gas-particles-with-graphene-during-high-throughput-compressible-flow-exfoliation",
       "url": "https://doi.org/10.1021/acs.jpcc.2c00425",
       "figure": {
@@ -411,6 +435,7 @@ export const atomsArticle = {
       "text": "This figure from my perspective article connects reference configurations, training, and an interatomic potential. A learned model can make larger calculations practical, but its reliability depends on reference-data coverage and validation.",
       "category": "Machine-learning potentials / Literature perspective",
       "paperTitle": "Recent advances in lattice thermal conductivity calculation using machine-learning interatomic potentials",
+      "paperLabel": "Arabha et al. (2021), J. Appl. Phys. (DOI)",
       "slug": "recent-advances-in-lattice-thermal-conductivity-calculation-using-machine-learning-interatomic-p",
       "url": "https://doi.org/10.1063/5.0069443",
       "figure": {
@@ -423,7 +448,7 @@ export const atomsArticle = {
         "resultIndex": 0,
         "caption": "The perspective’s training workflow connects first-principles configurations, fitting, and a deployable interatomic potential.",
         "reading": "Follow the reference-data and fitting loop before the final model is used in a larger calculation.",
-        "alt": "The perspective’s training workflow connects first-principles configurations, fitting, and a deployable interatomic potential."
+        "alt": "MLIP training loop connecting first-principles configurations, force fitting, and a deployable interatomic potential."
       },
       "problem": "Electronic-structure calculations can provide valuable forces, but their cost limits the systems and times we can explore.",
       "implication": "Learn an interatomic potential from reference data, then validate it before using it for larger calculations. Speed does not guarantee transferability.",
@@ -444,6 +469,7 @@ export const atomsArticle = {
       },
       "text": "Compare the red TiO₂ curve (Lennard–Jones only) with the black curve (Lennard–Jones plus Coulomb). Removing electrostatics slows cooling markedly. It also changes the interfacial structure, so this is not an isolated subtraction of one heat-transfer channel.",
       "paperTitle": "Interfacial thermal conductance between TiO2 nanoparticle and water: A molecular dynamics study",
+      "paperLabel": "Roodbari et al. (2022), J. Mol. Liq. (DOI)",
       "slug": "interfacial-thermal-conductance-between-tio2-nanoparticle-and-water-a-molecular-dynamics-study",
       "url": "https://doi.org/10.1016/j.molliq.2021.118053",
       "figure": {
@@ -468,6 +494,8 @@ export const atomsArticle = {
     {
       "chapter": "water-structure",
       "src": "/images/atoms/water-geometry.svg",
+      "width": 960,
+      "height": 540,
       "title": "Read the geometry before running the model.",
       "caption": "Reference geometry used by TIP4P/2005. The moving explorer is a separate planar teaching model with TIP3P site parameters and finite-range interactions, not a TIP4P/2005 implementation.",
       "alt": "Bent H2O diagram with oxygen, two hydrogens, a 104.52 degree reference angle and 0.9572 angstrom bond distance",
@@ -476,6 +504,8 @@ export const atomsArticle = {
     {
       "chapter": "water-structure",
       "src": "/images/atoms/water-models.svg",
+      "width": 960,
+      "height": 540,
       "title": "A virtual site changes where the charge acts.",
       "caption": "Three-site and four-site water models assign their interaction sites differently. The M-site location is exaggerated to make it visible.",
       "alt": "Comparison of three-site water and four-site TIP4P water with a virtual negative-charge site",
@@ -484,12 +514,84 @@ export const atomsArticle = {
     {
       "chapter": "interaction-model",
       "src": "/images/atoms/bonds-and-contacts.svg",
+      "width": 960,
+      "height": 540,
       "title": "Covalent bonds and hydrogen bonds are different.",
       "caption": "Solid connections hold a molecule together. Dashed contacts connect neighbouring molecules and may change as they move; they do not indicate a chemical reaction.",
       "alt": "Water molecules joined by solid internal bonds and a dashed intermolecular contact",
       "source": 5
     }
   ],
+  "potentialComparison": {
+    "eyebrow": "Force-field & method comparison",
+    "title": "Machine-learning potentials vs. classical force fields",
+    "intro": "Choosing between an empirical force field and a machine-learning interatomic potential (MLIP) balances speed against quantum-level accuracy and transferability.",
+    "caption": "Comparison of classical empirical force fields and machine-learning interatomic potentials (MLIPs).",
+    "columns": ["Dimension", "Classical empirical force fields", "Machine-learning interatomic potentials (MLIPs)"],
+    "rows": [
+      {
+        "id": "accuracy",
+        "heading": "Energy & force accuracy",
+        "cells": [
+          "Fitted analytical forms capture select equilibrium constants; anharmonic phonon scattering or defect chemistry can drift",
+          "Near-DFT first-principles accuracy for energies, forces, and stresses inside the sampled training space"
+        ]
+      },
+      {
+        "id": "scaling",
+        "heading": "Computational cost & scale",
+        "cells": [
+          "Fast O(N) evaluation across millions of atoms and multi-nanosecond trajectories",
+          "10–100× slower per step than simple pair potentials, yet tractable at O(N) for 10⁴–10⁵ atoms"
+        ]
+      },
+      {
+        "id": "defects",
+        "heading": "Defects & bond rupture",
+        "cells": [
+          "Fixed-topology potentials cannot break bonds; reactive empirical models require delicate re-fitting",
+          "Handles bond breaking, vacancy reconstruction (e.g., 2% C₂N vacancies), and complex multi-element cells when trained on strained/defected AIMD frames"
+        ]
+      },
+      {
+        "id": "failure-risk",
+        "heading": "Primary validation risk",
+        "cells": [
+          "Systematic thermal-conductivity bias if transferred far from calibration temperatures or crystal phases",
+          "Out-of-distribution (OOD) extrapolation instability on unvisited geometries—checked via active-learning γ thresholds"
+        ]
+      }
+    ],
+    "links": [
+      { "to": "/journal/recent-advances-in-lattice-thermal-conductivity-calculation-using-machine-learning-interatomic-p/", "label": "Read the 2021 MLIP thermal conductivity perspective" },
+      { "to": "/journal/thermo-mechanical-properties-of-nitrogenated-holey-graphene-c2n-a-comparison-of-machine-learning/", "label": "Read C₂N MLIP vs. Tersoff comparison (2% vacancies)" },
+      { "to": "/journal/lattice-thermal-conductivity-and-young-s-modulus-of-xn-4-x-be-mg-and-pt-2d-materials-using-machi/", "label": "Read XN₄ monolayer stiffness & κ via MLIP (2023)" }
+    ]
+  },
+  "thermalMethods": {
+    "eyebrow": "Thermal transport workflows",
+    "title": "Green–Kubo EMD vs. Non-Equilibrium MD (NEMD)",
+    "cards": [
+      {
+        "id": "emd",
+        "kicker": "Equilibrium MD",
+        "title": "Green–Kubo (EMD)",
+        "text": "Simulates a periodic box at uniform temperature without an applied bath gradient and integrates the heat-current autocorrelation function (HCACF) over time to recover lattice thermal conductivity κ. Boundary scattering along sample length is minimized, though noisy long-time correlation tails require long trajectories and independent velocity seeds."
+      },
+      {
+        "id": "nemd",
+        "kicker": "Non-Equilibrium MD",
+        "title": "Direct thermal gradient (NEMD)",
+        "text": "Places hot and cold reservoirs across opposite ends of a finite structure to drive steady heat flux J and temperature gradient ∇T, extracting κ(L) directly from Fourier's law (J = −κ ∇T). Directly resolves ballistic-to-diffusive length dependence and interfaces, requiring 1/κ versus 1/L extrapolation to estimate bulk limits."
+      }
+    ],
+    "links": [
+      { "to": "/journal/elucidation-of-thermo-mechanical-properties-of-silicon-nanowires-from-a-molecular-dynamics-persp/", "label": "Silicon nanowire size, temperature & EMD/NEMD review" },
+      { "to": "/journal/effect-of-planar-torsional-deformation-on-the-thermal-conductivity-of-2d-nanomaterials-a-molecul/", "label": "Torsional wrinkles in graphene, h-BN & MoS₂ (2020)" },
+      { "to": "/journal/nonreciprocal-forces-enable-cold-to-hot-heat-transfer-between-nanoparticles/", "label": "Nonreciprocal Cu nanoparticle heat transfer (2023)" },
+      { "to": "/journal/free-energy-mapping-of-gas-assisted-exfoliation-pathways-for-graphene-under-compressible-flow-im/", "label": "Free-energy mapping of graphene CFE peeling (2026)" }
+    ]
+  },
   "technicalSections": [
     {
       "id": "build-a-system",

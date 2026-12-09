@@ -130,11 +130,15 @@
 .heroCopy .heroActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 26px;
-  margin: 18px 0 0;
+  gap: 10px 26px;
+  margin: 16px 0 0;
   font: 13px/1.6 'Rubik', sans-serif;
 }
 .heroCopy .heroActions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 0;
   text-decoration: none;
   color: #edc7af;
 }
@@ -398,7 +402,11 @@
   color: #c9bfb5;
 }
 .workflowBody a {
-  font: 11px/1.8 'Rubik', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 0;
+  font: 11px/1.6 'Rubik', sans-serif;
 }
 .workflowOutput {
   border-left: 1px solid #d49d8150;
@@ -695,6 +703,11 @@
   border-bottom: 1px solid #d49d8130;
 }
 .researchDetails summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 0;
   color: #e0c5ad;
   font: 12px/1.6 'Rubik', sans-serif;
 }
@@ -799,6 +812,11 @@
   color: #c9bfb5;
 }
 .tool summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 0;
   font: 11px/1.7 'Rubik', sans-serif;
   color: #cfb49d;
 }
@@ -832,6 +850,11 @@
   padding-top: 0;
 }
 .detailList summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 8px 0;
   font: 400 20px/1.5 'DM Serif Display', serif;
   color: #e1c2a9;
 }
@@ -1227,7 +1250,10 @@
   border-top: 1px solid #d49d8126;
 }
 .simulationSettings > summary {
-  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px 24px;
   font: 11px/1.6 'Rubik', sans-serif;
   color: #c9ad95;
 }
@@ -1278,6 +1304,9 @@
   color: #a89482;
 }
 .simulationFootnote a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   white-space: nowrap;
 }
 

@@ -8,8 +8,20 @@ import s from './Nanofluids.module.css';
 const FIGURE_PANELS = {
   '/journal-figures/nanoparticle-water-shells.jpg': [
     { id: 'full', label: 'Both panels' },
-    { id: 'a', label: '(a) Shell temperature curves', x0: 0, span: 0.495 },
-    { id: 'b', label: '(b) Peak arrival times', x0: 0.492, span: 0.508 },
+    {
+      id: 'a',
+      label: '(a) Shell temperature curves',
+      alt: 'Panel (a): shell temperature curves peaking lower and later farther from a heated silver particle.',
+      x0: 0,
+      span: 0.495,
+    },
+    {
+      id: 'b',
+      label: '(b) Peak arrival times',
+      alt: 'Panel (b): peak temperature arrival times across concentric water shells around a silver nanoparticle.',
+      x0: 0.492,
+      span: 0.508,
+    },
   ],
 };
 
@@ -366,7 +378,7 @@ export function PublishedFigure({ figure, paper, journalLink, legendItems, unitN
                 height={figure.height}
                 loading="lazy"
                 decoding="async"
-                alt={`${figure.title} (${activePanel.label}). ${figure.alt}`}
+                alt={activePanel.alt || figure.alt}
                 style={{
                   width: `${100 / activePanel.span}%`,
                   maxWidth: 'none',
@@ -457,6 +469,8 @@ export function OpeningFigure({ article, onInspect }) {
           <motion.img
             key={image.src}
             src={image.src}
+            srcSet={image.srcSet}
+            sizes={image.sizes}
             width={image.width}
             height={image.height}
             alt={image.alt}
@@ -1140,9 +1154,9 @@ export function ThreeStudySynthesis({ studies = [], onNavigate }) {
               <button type="button" className={s.matrixJump} onClick={() => onNavigate(st.chapterId)}>
                 Jump to chapter ↑
               </button>
-              <Link to={st.journalHref}>Full paper story ↗</Link>
+              <Link to={st.journalHref}>Read {st.year} study story ↗</Link>
               <a href={st.paperUrl} target="_blank" rel="noopener noreferrer">
-                Published paper ↗
+                {st.paperLabel || 'Published study (DOI)'} ↗
               </a>
             </footer>
           </article>
