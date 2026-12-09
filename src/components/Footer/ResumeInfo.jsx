@@ -42,6 +42,7 @@ const ResumeInfo = ({
         {!resumeClicked && (
           <>
             <animated.button
+              type="button"
               aria-current={isVenturePage ? "page" : undefined}
               onClick={handleClickCommercialization}
               style={{ ...Style_1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
@@ -55,7 +56,9 @@ const ResumeInfo = ({
               <span className="footer-page-label">VENTURE</span>
             </animated.button>
             <animated.button
+              type="button"
               aria-current={isResearchPage ? "page" : undefined}
+              aria-label="R&D Work"
               onClick={handleClickResearch}
               style={{ ...Style_2, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
               ref={Ref_2}
@@ -65,7 +68,8 @@ const ResumeInfo = ({
               onBlur={() => setIsHoveredResearch(false)}
             >
               <ResearchStoryIcon isHovered={isHoveredResearch} />
-              <span className="footer-page-label">R&amp;D WORK</span>
+              <span className="footer-page-label footer-rd-full">R&amp;D WORK</span>
+              <span className="footer-page-label footer-rd-short" aria-hidden="true">R&amp;D</span>
             </animated.button>
           </>
         )}

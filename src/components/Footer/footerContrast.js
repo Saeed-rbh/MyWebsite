@@ -111,7 +111,10 @@ export function applyControlContrast(control, samplesInput, theme = "dark", surf
   // switching to dark navy only once NAVY (#102648) exceeds 4.7:1 contrast (L > 0.28).
   const prevMode = control.dataset.footerInkMode;
   let useDarkInk;
-  if (surfaceHint === "dark" && avgLum < 0.42) {
+  if (theme === "dark") {
+    // Dark glass floating docks must always keep high-contrast white ink.
+    useDarkInk = false;
+  } else if (surfaceHint === "dark" && avgLum < 0.42) {
     useDarkInk = false;
   } else if (prevMode === "dark") {
     useDarkInk = avgLum > 0.255;

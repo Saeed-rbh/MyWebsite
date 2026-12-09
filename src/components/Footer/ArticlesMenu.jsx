@@ -166,15 +166,16 @@ export default function ArticlesMenu({ onNavigate, reducedMotion = false }) {
             event.preventDefault();
             cancelClose();
             setOpen(true);
-            requestAnimationFrame(() => root.current?.querySelector("nav a")?.focus());
+            requestAnimationFrame(() => panelRef.current?.querySelector("a")?.focus());
           }
         }}
       >
         <span className="footer-page-label">ARTICLES</span>
       </button>
-      <animated.nav
+      <animated.div
         ref={panelRef}
         id="footer-article-links"
+        role="region"
         className="footer-articles-panel"
         aria-label="Articles"
         aria-hidden={!open}
@@ -192,7 +193,7 @@ export default function ArticlesMenu({ onNavigate, reducedMotion = false }) {
             <span>{article.title}</span>
           </NavLink>
         ))}
-      </animated.nav>
+      </animated.div>
     </div>
   );
 }

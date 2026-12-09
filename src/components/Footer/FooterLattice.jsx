@@ -1,11 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 
 /**
- * FooterLattice — uses the exact same graphene benzene-ring style
- * from the Research Story page (Flake class): a hexagonal ring with
- * 6 carbon atoms at vertices + bond lines, slowly rotating.
- * Rendered on a canvas clipped into the left end of the footer pill.
- * Fully responsive: keeps the same three-ring composition on mobile.
+ * FooterLattice — renders a subtle graphene benzene-ring composition
+ * clipped into the left end of the footer pill. Keeps mobile/reduced-motion static
+ * and throttles desktop animation to avoid continuous 60fps main-thread work.
  */
 const FooterLattice = ({ accent = "#d49d81" }) => {
   const canvasRef = useRef(null);
@@ -23,27 +21,25 @@ const FooterLattice = ({ accent = "#d49d81" }) => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    if (!canvas) return undefined;
     const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    if (!ctx) return undefined;
 
-    let animId;
+    let animId = 0;
+    let lastTick = 0;
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const W = isMobile ? 64 : 72;
-    const H = isMobile ? 56 : 60;
-    const dpr = window.devicePixelRatio || 1;
+    const W = isMobile ? 40 : 72;
+    const H = isMobile ? 50 : 56;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = W * dpr;
     canvas.height = H * dpr;
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     const rings = [
-      // Main ring — centered, full opacity
-      { x: W * 0.42, y: H * 0.5, radius: isMobile ? 15 : 18, opacity: 0.55, angle: 0, vAngle: 0.004 },
-      // Small ghost ring — upper right
-      { x: W * 0.82, y: H * 0.22, radius: isMobile ? 7 : 9, opacity: 0.2, angle: 1.0, vAngle: 0.006 },
-      // Small ghost ring — lower left, partially off-screen
-      { x: W * 0.08, y: H * 0.78, radius: isMobile ? 6 : 8, opacity: 0.15, angle: 2.5, vAngle: 0.005 },
+      { x: W * 0.42, y: H * 0.5, radius: isMobile ? 10 : 17, opacity: 0.55, angle: 0, vAngle: 0.004 },
+      { x: W * 0.82, y: H * 0.22, radius: isMobile ? 5 : 9, opacity: 0.2, angle: 1.0, vAngle: 0.006 },
+      { x: W * 0.08, y: H * 0.78, radius: isMobile ? 4.5 : 8, opacity: 0.15, angle: 2.5, vAngle: 0.005 },
     ];
 
     const drawRing = (r) => {
@@ -51,7 +47,6 @@ const FooterLattice = ({ accent = "#d49d81" }) => {
       const color = accent;
       ctx.globalAlpha = r.opacity;
 
-      // Bond hexagon outline
       ctx.beginPath();
       for (let i = 0; i <= sides; i++) {
         const theta = r.angle + (i * 2 * Math.PI) / sides;
@@ -64,7 +59,6 @@ const FooterLattice = ({ accent = "#d49d81" }) => {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Carbon atoms at each vertex
       for (let i = 0; i < sides; i++) {
         const theta = r.angle + (i * 2 * Math.PI) / sides;
         const px = r.x + r.radius * Math.cos(theta);
@@ -76,27 +70,43 @@ const FooterLattice = ({ accent = "#d49d81" }) => {
       }
     };
 
-    const render = () => {
+    const drawFrame = (advance) => {
       ctx.clearRect(0, 0, W, H);
-
       rings.forEach((r) => {
-        if (!motionPreference.matches) r.angle += r.vAngle;
+        if (advance) r.angle += r.vAngle * 3;
         drawRing(r);
       });
+    };
 
-      if (!motionPreference.matches) animId = requestAnimationFrame(render);
+    const shouldAnimate = () => !motionPreference.matches && !isMobile && !document.hidden;
+
+    const render = (now = 0) => {
+      if (!shouldAnimate()) {
+        animId = 0;
+        return;
+      }
+      animId = requestAnimationFrame(render);
+      if (now - lastTick < 66) return;
+      lastTick = now;
+      drawFrame(true);
     };
 
     const handleMotionChange = () => {
       cancelAnimationFrame(animId);
-      render();
+      animId = 0;
+      lastTick = 0;
+      drawFrame(false);
+      if (shouldAnimate()) animId = requestAnimationFrame(render);
     };
 
-    render();
+    drawFrame(false);
+    if (shouldAnimate()) animId = requestAnimationFrame(render);
     motionPreference.addEventListener("change", handleMotionChange);
+    document.addEventListener("visibilitychange", handleMotionChange);
     return () => {
       cancelAnimationFrame(animId);
       motionPreference.removeEventListener("change", handleMotionChange);
+      document.removeEventListener("visibilitychange", handleMotionChange);
     };
   }, [isMobile, accent]);
 
@@ -107,8 +117,8 @@ const FooterLattice = ({ accent = "#d49d81" }) => {
         position: "absolute",
         left: 0,
         top: 0,
-        width: isMobile ? "64px" : "72px",
-        height: isMobile ? "56px" : "60px",
+        width: isMobile ? "40px" : "72px",
+        height: isMobile ? "50px" : "56px",
         pointerEvents: "none",
         borderRadius: "100px 0 0 100px",
         cornerShape: "var(--apple-pill-corner, round)",

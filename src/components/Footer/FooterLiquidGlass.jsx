@@ -497,12 +497,10 @@ export default function FooterLiquidGlass({
 
       if (!targetEl) return hidePane();
       const style = getComputedStyle(targetEl);
-      const parentStyle = targetEl.parentElement ? getComputedStyle(targetEl.parentElement) : null;
-      const opacity = parseFloat(style.opacity || "1") * parseFloat(parentStyle?.opacity || "1");
+      const opacity = parseFloat(style.opacity || "1");
       if (
         style.display === "none" ||
         style.visibility === "hidden" ||
-        parentStyle?.visibility === "hidden" ||
         opacity <= 0.01
       ) {
         return hidePane();
@@ -515,8 +513,18 @@ export default function FooterLiquidGlass({
         return hidePane();
       }
 
+      const parentTransform = targetEl.parentElement ? getComputedStyle(targetEl.parentElement).transform : "none";
+      let rootTy = 0;
+      if (parentTransform && parentTransform !== "none") {
+        try {
+          rootTy = new DOMMatrix(parentTransform).m42 || 0;
+        } catch {
+          rootTy = 0;
+        }
+      }
+
       const cx = rect.left + rect.width * 0.5;
-      const cy = rect.top + rect.height * 0.5;
+      const cy = rect.top + rect.height * 0.5 - rootTy;
       const left = Math.round((cx - baseW * 0.5) * 10) / 10;
       const top = Math.round((cy - baseH * 0.5) * 10) / 10;
 
@@ -854,7 +862,7 @@ export default function FooterLiquidGlass({
 
     const tick = (now) => {
       rafId = 0;
-      if (cancelled || !lgInstance || document.hidden) return;
+      if (cancelled || !lgInstance || document.hidden || stateRef.current.hidden) return;
 
       const isGeoSettling = now < geoUntil;
       const isScrolling = now < scrollUntil;
@@ -925,7 +933,7 @@ export default function FooterLiquidGlass({
     }
 
     const onScroll = () => {
-      if (!lgInstance) return;
+      if (!lgInstance || stateRef.current.hidden) return;
       const now = performance.now();
       scrollUntil = Math.max(scrollUntil, now + 220);
       geoUntil = Math.max(geoUntil, now + 260);
@@ -933,7 +941,7 @@ export default function FooterLiquidGlass({
     };
     const onRefresh = () => {
       applyConfigs();
-      if (!lgInstance) return;
+      if (!lgInstance || stateRef.current.hidden) return;
       backdropDirty = true;
       contrastDirty = true;
       geoUntil = Math.max(geoUntil, performance.now() + 450);
@@ -941,7 +949,7 @@ export default function FooterLiquidGlass({
     };
     const onResize = () => {
       applyConfigs();
-      if (!lgInstance) return;
+      if (!lgInstance || stateRef.current.hidden) return;
       resizeSceneCanvas();
       backdropDirty = true;
       contrastDirty = true;
@@ -1040,7 +1048,7 @@ export default function FooterLiquidGlass({
     actionPane.dataset.config = JSON.stringify(cfgs.action);
     if (hidden) return undefined;
     // Dispatch a synthetic scroll event on window resize/route transition to wake settle window
-    const timers = [0, 450, 1000].map(ms =>
+    const timers = [0, 500, 1000].map(ms =>
       window.setTimeout(() => {
         window.dispatchEvent(new Event("liquidglass-refresh"));
       }, ms)
@@ -1051,7 +1059,7 @@ export default function FooterLiquidGlass({
   return (
     <div
       ref={stageRef}
-      className="footer-liquid-stage"
+      className={`footer-liquid-stage${hidden ? " footer-scroll-hidden" : ""}`}
       data-liquid-glass-stage="true"
       aria-hidden="true"
     >
