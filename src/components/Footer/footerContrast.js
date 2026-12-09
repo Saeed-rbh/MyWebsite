@@ -196,29 +196,46 @@ export function backgroundBehind(x, y) {
   }, WHITE);
 }
 
-function gradientAt(image, rect, x, y) {
+function parseGradientLayer(image) {
   const stops = [...image.matchAll(/(rgba?\([^)]+\)|transparent)(?:\s+([\d.]+)%)?/g)].map(match => ({
     color: parse(match[1]),
     position: match[2] === undefined ? undefined : Number(match[2]) / 100,
   }));
-  if (stops.length < 2) return [0, 0, 0, 0];
+  if (stops.length < 2) return null;
   stops[0].position ??= 0;
   stops[stops.length - 1].position ??= 1;
   for (let i = 1; i < stops.length - 1; i++) {
     if (stops[i].position === undefined) stops[i].position = i / (stops.length - 1);
   }
-
-  let position;
   if (/^radial-gradient\(/i.test(image)) {
     const atMatch = image.match(/at\s+([\d.]+)%?\s+([\d.]+)%?/i);
-    const cx = rect.left + (atMatch ? Number(atMatch[1]) / 100 : 0.5) * rect.width;
-    const cy = rect.top + (atMatch ? Number(atMatch[2]) / 100 : 0.5) * rect.height;
+    return {
+      radial: true,
+      stops,
+      cxFrac: atMatch ? Number(atMatch[1]) / 100 : 0.5,
+      cyFrac: atMatch ? Number(atMatch[2]) / 100 : 0.5,
+    };
+  }
+  const angle = (Number(image.match(/linear-gradient\(([-\d.]+)deg/)?.[1] ?? 180) * Math.PI) / 180;
+  return {
+    radial: false,
+    stops,
+    dx: Math.sin(angle),
+    dy: -Math.cos(angle),
+  };
+}
+
+function evalParsedGradient(parsed, rect, x, y) {
+  if (!parsed) return [0, 0, 0, 0];
+  const { stops } = parsed;
+  let position;
+  if (parsed.radial) {
+    const cx = rect.left + parsed.cxFrac * rect.width;
+    const cy = rect.top + parsed.cyFrac * rect.height;
     const radius = Math.max(1, Math.max(rect.width, rect.height) * 0.65);
     position = Math.min(1, Math.hypot(x - cx, y - cy) / radius);
   } else {
-    const angle = (Number(image.match(/linear-gradient\(([-\d.]+)deg/)?.[1] ?? 180) * Math.PI) / 180;
-    const dx = Math.sin(angle);
-    const dy = -Math.cos(angle);
+    const { dx, dy } = parsed;
     const length = Math.abs(rect.width * dx) + Math.abs(rect.height * dy);
     position = 0.5 + ((x - rect.left - rect.width / 2) * dx + (y - rect.top - rect.height / 2) * dy) / Math.max(1, length);
   }
@@ -238,16 +255,37 @@ function gradientAt(image, rect, x, y) {
   ];
 }
 
-export function throughGlass(background, glass, x, y) {
-  if (!glass) return background;
+function gradientAt(image, rect, x, y) {
+  return evalParsedGradient(parseGradientLayer(image), rect, x, y);
+}
+
+/**
+ * Pre-reads a glass element's computed styles, geometry, and gradient layers once
+ * so repeated pixel-sample evaluations avoid DOM reads and regex parsing.
+ */
+export function createGlassSampler(glass) {
+  if (!glass) return background => background;
   const style = getComputedStyle(glass);
+  const beforeStyle = getComputedStyle(glass, "::before");
   const rect = glass.getBoundingClientRect();
-  let color = composite(parse(style.backgroundColor), background);
-  for (const image of [style.backgroundImage, getComputedStyle(glass, "::before").backgroundImage]) {
+  const bgColor = parse(style.backgroundColor);
+  const parsedLayers = [];
+  for (const image of [style.backgroundImage, beforeStyle.backgroundImage]) {
     const layers = splitGradientLayers(image);
     for (let i = layers.length - 1; i >= 0; i--) {
-      color = composite(gradientAt(layers[i], rect, x, y), color);
+      const parsed = parseGradientLayer(layers[i]);
+      if (parsed) parsedLayers.push(parsed);
     }
   }
-  return color;
+  return (background, x, y) => {
+    let color = composite(bgColor, background);
+    for (let i = 0; i < parsedLayers.length; i++) {
+      color = composite(evalParsedGradient(parsedLayers[i], rect, x, y), color);
+    }
+    return color;
+  };
+}
+
+export function throughGlass(background, glass, x, y) {
+  return createGlassSampler(glass)(background, x, y);
 }

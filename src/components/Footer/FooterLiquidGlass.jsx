@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { LiquidGlass } from "@ybouane/liquidglass";
-import { applyControlContrast, throughGlass } from "./footerContrast";
+import { applyControlContrast, createGlassSampler } from "./footerContrast";
 
 const SAMPLE_PAD = 26;
 
@@ -408,12 +408,6 @@ function buildGlassConfigs(theme, isMobile) {
   return {
     main: pureRefractionBase,
     action: pureRefractionBase,
-    articles: {
-      ...pureRefractionBase,
-      cornerRadius: 15,
-      zRadius: 32,
-      blurAmount: 0.38,
-    },
   };
 }
 
@@ -430,7 +424,6 @@ export default function FooterLiquidGlass({
   const sceneCanvasRef = useRef(null);
   const mainPaneRef = useRef(null);
   const actionPaneRef = useRef(null);
-  const articlesPaneRef = useRef(null);
   const stateRef = useRef({
     theme,
     isMobile,
@@ -449,19 +442,20 @@ export default function FooterLiquidGlass({
     const sceneCanvas = sceneCanvasRef.current;
     const mainPane = mainPaneRef.current;
     const actionPane = actionPaneRef.current;
-    const articlesPane = articlesPaneRef.current;
-    if (!stage || !sceneCanvas || !mainPane || !actionPane || !articlesPane) return undefined;
+    if (!stage || !sceneCanvas || !mainPane || !actionPane) return undefined;
 
     let cancelled = false;
     let lgInstance = null;
     let rafId = 0;
-    let settleUntil = performance.now() + 2600;
-    let sceneDirty = true;
-    let lastLatticeTick = 0;
+    let initHandle = null;
+    let backdropDirty = true;
+    let contrastDirty = true;
+    let geoUntil = 0;
+    let scrollUntil = 0;
+    let lastBackdropTick = 0;
     let lastContrastProbe = 0;
     const sharedRange = document.createRange();
-    const motionPref = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const PROBE_W = 240;
+    const PROBE_W = 120;
     const PROBE_H = 36;
     const probeCanvas = document.createElement("canvas");
     probeCanvas.width = PROBE_W;
@@ -473,22 +467,21 @@ export default function FooterLiquidGlass({
       const cfgs = buildGlassConfigs(curTheme, curMobile, mainHover, actionHover, actionPressed);
       const nextMain = JSON.stringify(cfgs.main);
       const nextAction = JSON.stringify(cfgs.action);
-      const nextArticles = JSON.stringify(cfgs.articles);
       if (mainPane.dataset.config !== nextMain) mainPane.dataset.config = nextMain;
       if (actionPane.dataset.config !== nextAction) actionPane.dataset.config = nextAction;
-      if (articlesPane.dataset.config !== nextArticles) articlesPane.dataset.config = nextArticles;
     };
 
     const resizeSceneCanvas = () => {
       const vw = Math.max(1, window.innerWidth);
       const vh = Math.max(1, window.innerHeight);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, stateRef.current.isMobile ? 1 : 1.25);
       const targetW = Math.round(vw * dpr);
       const targetH = Math.round(vh * dpr);
       if (sceneCanvas.width !== targetW || sceneCanvas.height !== targetH) {
         sceneCanvas.width = targetW;
         sceneCanvas.height = targetH;
-        sceneDirty = true;
+        backdropDirty = true;
+        contrastDirty = true;
       }
       return { vw, vh, dpr };
     };
@@ -544,32 +537,30 @@ export default function FooterLiquidGlass({
         }
       }
 
+      const fullHalfW = Math.max(rect.width, baseW) * 0.5;
+      const fullHalfH = Math.max(rect.height, baseH) * 0.5;
       return {
-        left: Math.max(0, rect.left - SAMPLE_PAD),
-        top: Math.max(0, rect.top - SAMPLE_PAD),
-        right: Math.min(window.innerWidth, rect.right + SAMPLE_PAD),
-        bottom: Math.min(window.innerHeight, rect.bottom + SAMPLE_PAD),
+        left: Math.max(0, cx - fullHalfW - SAMPLE_PAD),
+        top: Math.max(0, cy - fullHalfH - SAMPLE_PAD),
+        right: Math.min(window.innerWidth, cx + fullHalfW + SAMPLE_PAD),
+        bottom: Math.min(window.innerHeight, cy + fullHalfH + SAMPLE_PAD),
       };
     };
 
     const syncAllPanes = () => {
       const glassRoot = glassRootRef.current;
-      const inkRoot = inkRootRef.current;
       const mainTarget = glassRoot?.querySelector(".HomeConsole:not(.footer-action-pill)") || null;
       const actionTarget = glassRoot?.querySelector(".footer-action-pill") || null;
-      const articlesTarget = inkRoot?.querySelector('.footer-articles-panel[data-open="true"]') || null;
 
       const boxes = [];
       const b1 = syncPaneGeometry(mainPane, mainTarget, false);
       const b2 = syncPaneGeometry(actionPane, actionTarget, true);
-      const b3 = syncPaneGeometry(articlesPane, articlesTarget, true);
       if (b1) boxes.push(b1);
       if (b2) boxes.push(b2);
-      if (b3) boxes.push(b3);
       return boxes;
     };
 
-    const paintBackdrop = (boxes) => {
+    const paintBackdrop = (boxes, allowContrast = true) => {
       if (!boxes.length) return;
       const { vw, vh, dpr } = resizeSceneCanvas();
       const ctx = sceneCanvas.getContext("2d");
@@ -779,14 +770,14 @@ export default function FooterLiquidGlass({
 
       // Update per-label text & active contrast directly from the rendered backdrop strip.
       const now = performance.now();
-      if (probeCtx && (sceneDirty || now < settleUntil || now - lastContrastProbe >= 90)) {
+      if (allowContrast && probeCtx && (contrastDirty || now - lastContrastProbe >= 180)) {
+        contrastDirty = false;
         lastContrastProbe = now;
         const inkRoot = inkRootRef.current;
         const glassRoot = glassRootRef.current;
         if (inkRoot && glassRoot) {
           try {
             probeCtx.clearRect(0, 0, PROBE_W, PROBE_H);
-            if ("filter" in probeCtx) probeCtx.filter = "blur(1.5px)";
             probeCtx.drawImage(
               sceneCanvas,
               sampleBox.left * dpr,
@@ -798,22 +789,17 @@ export default function FooterLiquidGlass({
               PROBE_W,
               PROBE_H
             );
-            if ("filter" in probeCtx) probeCtx.filter = "none";
             const imgData = probeCtx.getImageData(0, 0, PROBE_W, PROBE_H).data;
             const mainGlassEl = glassRoot.querySelector(".HomeConsole:not(.footer-action-pill)");
             const actionGlassEl = glassRoot.querySelector(".footer-action-pill");
+            const mainSampler = createGlassSampler(mainGlassEl);
+            const actionSampler = createGlassSampler(actionGlassEl);
             const curTheme = stateRef.current.theme;
 
-            inkRoot.querySelectorAll("a, button").forEach(control => {
-              if (control.closest(".footer-articles-panel")) return;
-              const labelEl = control.querySelector(".footer-page-label, p, span") || control;
-              const r = labelEl.getBoundingClientRect();
-              if (!r.width || !r.height) return;
-              const isAction = Boolean(control.closest(".footer-action-pill"));
-              const paneEl = isAction ? actionGlassEl : mainGlassEl;
-              const samples = [];
-              const xSteps = [0.08, 0.24, 0.4, 0.5, 0.6, 0.76, 0.92];
-              const ySteps = [0.22, 0.5, 0.78];
+            const xSteps = [0.12, 0.3, 0.5, 0.7, 0.88];
+            const ySteps = [0.32, 0.68];
+            const sampleControlRect = (r, sampler) => {
+              const out = [];
               for (const yt of ySteps) {
                 const sy = r.top + r.height * yt;
                 const py = Math.max(0, Math.min(PROBE_H - 1, Math.round(((sy - sampleBox.top) / sampleBox.height) * (PROBE_H - 1))));
@@ -822,9 +808,19 @@ export default function FooterLiquidGlass({
                   const px = Math.max(0, Math.min(PROBE_W - 1, Math.round(((sx - sampleBox.left) / sampleBox.width) * (PROBE_W - 1))));
                   const idx = (py * PROBE_W + px) * 4;
                   const rawRgb = [imgData[idx], imgData[idx + 1], imgData[idx + 2]];
-                  samples.push(throughGlass(rawRgb, paneEl, sx, sy));
+                  out.push(sampler(rawRgb, sx, sy));
                 }
               }
+              return out;
+            };
+
+            inkRoot.querySelectorAll("a, button").forEach(control => {
+              if (control.closest(".footer-articles-panel")) return;
+              const labelEl = control.querySelector(".footer-page-label, p, span") || control;
+              const r = labelEl.getBoundingClientRect();
+              if (!r.width || !r.height) return;
+              const isAction = Boolean(control.closest(".footer-action-pill"));
+              const samples = sampleControlRect(r, isAction ? actionSampler : mainSampler);
               const cx = Math.max(0, Math.min(vw - 1, r.left + r.width * 0.5));
               const cy = Math.max(0, Math.min(vh - 1, r.top + r.height * 0.5));
               const hit = document
@@ -850,86 +846,107 @@ export default function FooterLiquidGlass({
       }
     };
 
-    const markInteractiveSettle = (durationMs = 600) => {
-      settleUntil = Math.max(settleUntil, performance.now() + durationMs);
-      sceneDirty = true;
+    const scheduleTick = () => {
+      if (!cancelled && !rafId && lgInstance) {
+        rafId = requestAnimationFrame(tick);
+      }
     };
 
     const tick = (now) => {
-      if (cancelled) return;
-      rafId = requestAnimationFrame(tick);
+      rafId = 0;
+      if (cancelled || !lgInstance || document.hidden) return;
 
-      if (document.hidden) return;
+      const isGeoSettling = now < geoUntil;
+      const isScrolling = now < scrollUntil;
+      const scrollStepDue = isScrolling && now - lastBackdropTick >= 33;
+      const needBackdrop = backdropDirty || scrollStepDue;
 
-      const latticeActive =
-        !motionPref.matches &&
-        !stateRef.current.hidden &&
-        Boolean(document.querySelector("canvas[data-lattice-theme]"));
-
-      const isSettling = now < settleUntil;
-      const latticeStepDue = latticeActive && now - lastLatticeTick >= 1000 / 28;
-
-      if (!sceneDirty && !isSettling && !latticeStepDue) return;
-      if (latticeStepDue) lastLatticeTick = now;
-
-      const boxes = syncAllPanes();
-      if (boxes.length > 0) {
-        paintBackdrop(boxes);
+      if (isGeoSettling || needBackdrop) {
+        const boxes = syncAllPanes();
+        if (needBackdrop && boxes.length > 0) {
+          paintBackdrop(boxes, true);
+          lastBackdropTick = now;
+        }
+        backdropDirty = false;
       }
-      sceneDirty = false;
+
+      if (now < geoUntil || now < scrollUntil || backdropDirty) {
+        scheduleTick();
+      }
     };
 
-    // Pre-size panes before LiquidGlass.init so initial FBOs match the dock pills.
-    mainPane.style.width = `${stateRef.current.isMobile ? 320 : 680}px`;
-    mainPane.style.height = `${stateRef.current.isMobile ? 56 : 60}px`;
-    actionPane.style.width = "230px";
-    actionPane.style.height = "60px";
-    articlesPane.style.width = "520px";
-    articlesPane.style.height = "56px";
-    resizeSceneCanvas();
     applyConfigs();
-    const initialBoxes = syncAllPanes();
-    if (initialBoxes.length > 0) paintBackdrop(initialBoxes);
 
-    (async () => {
+    const startLiquidGlass = async () => {
+      initHandle = null;
+      if (cancelled) return;
       try {
         if (document.fonts?.ready) {
           await Promise.race([
             document.fonts.ready,
-            new Promise(resolve => window.setTimeout(resolve, 400)),
+            new Promise(resolve => window.setTimeout(resolve, 300)),
           ]);
         }
         if (cancelled) return;
+        mainPane.style.width = "680px";
+        mainPane.style.height = "60px";
+        actionPane.style.width = "230px";
+        actionPane.style.height = "60px";
+        resizeSceneCanvas();
         const instance = await LiquidGlass.init({
           root: stage,
-          glassElements: [mainPane, actionPane, articlesPane],
+          glassElements: [mainPane, actionPane],
         });
         if (cancelled) {
           instance.destroy();
           return;
         }
         lgInstance = instance;
-        markInteractiveSettle(2200);
+        geoUntil = Math.max(geoUntil, performance.now() + 900);
+        backdropDirty = true;
+        contrastDirty = true;
         const readyBoxes = syncAllPanes();
-        if (readyBoxes.length > 0) paintBackdrop(readyBoxes);
+        if (readyBoxes.length > 0) {
+          paintBackdrop(readyBoxes, true);
+          backdropDirty = false;
+        }
         onReadyChange?.(true);
+        scheduleTick();
       } catch (err) {
         console.warn("LiquidGlass unavailable, keeping CSS frosted fallback:", err);
         onReadyChange?.(false);
       }
-    })();
+    };
 
-    rafId = requestAnimationFrame(tick);
+    if ("requestIdleCallback" in window) {
+      initHandle = { kind: "idle", id: window.requestIdleCallback(startLiquidGlass, { timeout: 900 }) };
+    } else {
+      initHandle = { kind: "timeout", id: window.setTimeout(startLiquidGlass, 450) };
+    }
 
-    const onScroll = () => markInteractiveSettle(420);
+    const onScroll = () => {
+      if (!lgInstance) return;
+      const now = performance.now();
+      scrollUntil = Math.max(scrollUntil, now + 220);
+      geoUntil = Math.max(geoUntil, now + 260);
+      scheduleTick();
+    };
     const onRefresh = () => {
       applyConfigs();
-      markInteractiveSettle(700);
+      if (!lgInstance) return;
+      backdropDirty = true;
+      contrastDirty = true;
+      geoUntil = Math.max(geoUntil, performance.now() + 450);
+      scheduleTick();
     };
     const onResize = () => {
-      resizeSceneCanvas();
       applyConfigs();
-      markInteractiveSettle(700);
+      if (!lgInstance) return;
+      resizeSceneCanvas();
+      backdropDirty = true;
+      contrastDirty = true;
+      geoUntil = Math.max(geoUntil, performance.now() + 350);
+      scheduleTick();
     };
 
     document.addEventListener("scroll", onScroll, { capture: true, passive: true });
@@ -943,7 +960,6 @@ export default function FooterLiquidGlass({
       if (!target) return;
       const inAction = Boolean(target.closest(".footer-action-pill"));
       const inMain = Boolean(target.closest(".HomeConsole:not(.footer-action-pill)"));
-      const inArticles = Boolean(target.closest(".footer-articles"));
       if (
         inAction !== stateRef.current.actionHover ||
         inMain !== stateRef.current.mainHover
@@ -951,9 +967,8 @@ export default function FooterLiquidGlass({
         stateRef.current.actionHover = inAction;
         stateRef.current.mainHover = inMain;
         applyConfigs();
-        markInteractiveSettle(350);
-      } else if (inArticles) {
-        markInteractiveSettle(550);
+        geoUntil = Math.max(geoUntil, performance.now() + 250);
+        scheduleTick();
       }
     };
     const onInkPointerOut = (e) => {
@@ -963,7 +978,8 @@ export default function FooterLiquidGlass({
           stateRef.current.actionHover = false;
           stateRef.current.actionPressed = false;
           applyConfigs();
-          markInteractiveSettle(450);
+          geoUntil = Math.max(geoUntil, performance.now() + 250);
+          scheduleTick();
         }
       }
     };
@@ -972,16 +988,16 @@ export default function FooterLiquidGlass({
       if (target?.closest(".footer-action-pill")) {
         stateRef.current.actionPressed = true;
         applyConfigs();
-        markInteractiveSettle(350);
-      } else if (target?.closest(".footer-articles")) {
-        markInteractiveSettle(550);
+        geoUntil = Math.max(geoUntil, performance.now() + 250);
+        scheduleTick();
       }
     };
     const onWindowPointerUp = () => {
       if (stateRef.current.actionPressed) {
         stateRef.current.actionPressed = false;
         applyConfigs();
-        markInteractiveSettle(250);
+        geoUntil = Math.max(geoUntil, performance.now() + 250);
+        scheduleTick();
       }
     };
 
@@ -990,15 +1006,16 @@ export default function FooterLiquidGlass({
     inkRoot?.addEventListener("pointerdown", onInkPointerDown, { passive: true });
     window.addEventListener("pointerup", onWindowPointerUp, { passive: true });
 
-    const articlesPanel = inkRoot?.querySelector(".footer-articles-panel");
-    const panelObserver = new MutationObserver(() => markInteractiveSettle(550));
-    if (articlesPanel) {
-      panelObserver.observe(articlesPanel, { attributes: true, attributeFilter: ["data-open"] });
-    }
-
     return () => {
       cancelled = true;
-      cancelAnimationFrame(rafId);
+      if (initHandle) {
+        if (initHandle.kind === "idle" && "cancelIdleCallback" in window) {
+          window.cancelIdleCallback(initHandle.id);
+        } else {
+          window.clearTimeout(initHandle.id);
+        }
+      }
+      if (rafId) cancelAnimationFrame(rafId);
       document.removeEventListener("scroll", onScroll, true);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("liquidglass-refresh", onRefresh);
@@ -1006,7 +1023,6 @@ export default function FooterLiquidGlass({
       inkRoot?.removeEventListener("pointerout", onInkPointerOut);
       inkRoot?.removeEventListener("pointerdown", onInkPointerDown);
       window.removeEventListener("pointerup", onWindowPointerUp);
-      panelObserver.disconnect();
       onReadyChange?.(false);
       lgInstance?.destroy();
       lgInstance = null;
@@ -1017,15 +1033,14 @@ export default function FooterLiquidGlass({
   useEffect(() => {
     const mainPane = mainPaneRef.current;
     const actionPane = actionPaneRef.current;
-    const articlesPane = articlesPaneRef.current;
-    if (!mainPane || !actionPane || !articlesPane) return undefined;
+    if (!mainPane || !actionPane) return undefined;
     const { mainHover, actionHover, actionPressed } = stateRef.current;
     const cfgs = buildGlassConfigs(theme, isMobile, mainHover, actionHover, actionPressed);
     mainPane.dataset.config = JSON.stringify(cfgs.main);
     actionPane.dataset.config = JSON.stringify(cfgs.action);
-    articlesPane.dataset.config = JSON.stringify(cfgs.articles);
+    if (hidden) return undefined;
     // Dispatch a synthetic scroll event on window resize/route transition to wake settle window
-    const timers = [0, 350, 950, 1650].map(ms =>
+    const timers = [0, 450, 1000].map(ms =>
       window.setTimeout(() => {
         window.dispatchEvent(new Event("liquidglass-refresh"));
       }, ms)
@@ -1043,7 +1058,6 @@ export default function FooterLiquidGlass({
       <canvas ref={sceneCanvasRef} className="footer-liquid-scene" />
       <div ref={mainPaneRef} className="footer-liquid-pane footer-liquid-main" />
       <div ref={actionPaneRef} className="footer-liquid-pane footer-liquid-action" />
-      <div ref={articlesPaneRef} className="footer-liquid-pane footer-liquid-articles" />
     </div>
   );
 }

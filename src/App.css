@@ -349,11 +349,6 @@ html.site-document-exit .App {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
-.App .HomeLandingFooter.footer-ink-layer[data-liquid-glass="ready"] .footer-articles-panel {
-  background: rgba(20, 16, 14, .85);
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
 .App .HomeLandingFooter.footer-ink-layer :is(.HomeConsole, .footer-action-pill) {
   background: transparent !important;
   border-color: transparent !important;
