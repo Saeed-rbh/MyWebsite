@@ -36,3 +36,10 @@ bower_components/foo/*.js
 /tmp/
 /graphify-out/
 /.codex/previews/
+
+# Local AI tooling and skill configs
+.agent/
+.agents/
+.codex/
+skills-lock.json
+.graphifyignore
