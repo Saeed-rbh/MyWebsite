@@ -247,7 +247,7 @@ const exfoliatedMaterialSamples = [
     id: "hbn",
     name: "h-BN",
     concentration: "0.21",
-    image: `${import.meta.env.BASE_URL}rnd-materials/hbn-vial.png`,
+    image: `${import.meta.env.BASE_URL}rnd-materials/hbn-vial.webp`,
     alt: "Pale h-BN dispersion vial with pink laser scattering",
   },
   {
@@ -540,7 +540,7 @@ const ExfoliatedMaterialsShowcase = ({ samples, scrollRef }) => {
     >
       <img
         className={styles.materialsReferenceTexture}
-        src={`${import.meta.env.BASE_URL}rnd-materials/exfoliated-materials-reference.png`}
+        src={`${import.meta.env.BASE_URL}rnd-materials/exfoliated-materials-reference.webp`}
         alt=""
         aria-hidden="true"
         loading="lazy"

@@ -182,7 +182,7 @@ export const grapheneArticle = {
       "challenge": "A useful sensor must distinguish the intended signal from other changes and remain stable over repeated measurements.",
       "source": 1,
       "figure": {
-        "src": "/images/graphene/application-sensor-illustration.png",
+        "src": "/images/graphene/application-sensor-illustration.webp",
         "alt": "A wearable sensor. Molecules reaching a specially prepared graphene surface can change its electrical response. The device reads that change as a signal.",
         "caption": "Molecules reaching a specially prepared graphene surface can change its electrical response. The device reads that change as a signal.",
         "url": "https://doi.org/10.1038/ncomms14997",
@@ -200,7 +200,7 @@ export const grapheneArticle = {
       "challenge": "Contacts, transfer defects and repeated bending can determine whether the complete device works reliably.",
       "source": 14,
       "figure": {
-        "src": "/images/graphene/application-flexible-illustration.png",
+        "src": "/images/graphene/application-flexible-illustration.webp",
         "alt": "A bendable electronic film. A supported graphene film can carry current while bending with a device. The film is one layer in a larger electronic system.",
         "caption": "A supported graphene film can carry current while bending with a device. The film is one layer in a larger electronic system.",
         "url": "https://doi.org/10.1038/ncomms14997",
@@ -218,7 +218,7 @@ export const grapheneArticle = {
       "challenge": "Measure the whole cell: capacity, charging behaviour, lifetime and manufacturability. Adding graphene alone does not guarantee a better battery.",
       "source": 12,
       "figure": {
-        "src": "/images/graphene/application-battery-illustration.png",
+        "src": "/images/graphene/application-battery-illustration.webp",
         "alt": "Inside a battery electrode. Graphene-containing networks can help connect the particles that store charge. They are part of the electrode, not the whole battery.",
         "caption": "Graphene-containing networks can help connect the particles that store charge. They are part of the electrode, not the whole battery.",
         "url": "https://doi.org/10.1038/srep26146",
@@ -236,7 +236,7 @@ export const grapheneArticle = {
       "challenge": "Flakes must be distributed and bonded appropriately. Clumps and weak interfaces can prevent the hoped-for improvement.",
       "source": 13,
       "figure": {
-        "src": "/images/graphene/application-coating-illustration.png",
+        "src": "/images/graphene/application-coating-illustration.webp",
         "alt": "Graphene flakes inside a coating. Overlapping flakes can make water or gas take a longer path through a coating. Protection depends on the coating, its defects and how well the flakes are dispersed.",
         "caption": "Overlapping flakes can make water or gas take a longer path through a coating. Protection depends on the coating, its defects and how well the flakes are dispersed.",
         "url": "https://doi.org/10.1039/C7RA08536B",
@@ -254,7 +254,7 @@ export const grapheneArticle = {
       "challenge": "Heat must enter and leave the material too. Contact resistance and the surrounding layers can limit the benefit of a highly conducting sheet.",
       "source": 6,
       "figure": {
-        "src": "/images/graphene/application-heat-illustration.png",
+        "src": "/images/graphene/application-heat-illustration.webp",
         "alt": "A heat-spreading layer above a chip. A graphene-based layer can spread heat away from a small hot spot. Other parts of the device must then carry that heat to the surroundings.",
         "caption": "A graphene-based layer can spread heat away from a small hot spot. Other parts of the device must then carry that heat to the surroundings. Layers are shown separated so you can see them; a working heat spreader needs thermal contact with the chip and surrounding assembly.",
         "url": "https://doi.org/10.1038/ncomms11281",
@@ -272,7 +272,7 @@ export const grapheneArticle = {
       "challenge": "This is a specific laboratory demonstration. Its performance depends on the patterned composite and the optical setup.",
       "source": 10,
       "figure": {
-        "src": "/images/graphene/application-optics-illustration.png",
+        "src": "/images/graphene/application-optics-illustration.webp",
         "alt": "A patterned film shapes light. A patterned graphene-oxide composite changes how light passes through it. In research demonstrations, this can reconstruct an image.",
         "caption": "A patterned graphene-oxide composite changes how light passes through it. In research demonstrations, this can reconstruct an image.",
         "url": "https://doi.org/10.1038/ncomms7984",
@@ -291,7 +291,7 @@ export const grapheneArticle = {
       "caption": "Graphite contains stacked carbon sheets. The challenge is to separate useful layers while controlling their size and quality."
     },
     {
-      "src": "/story/structure.png",
+      "src": "/story/structure.webp",
       "inlineSrc": "/images/graphene/structure-560.webp",
       "inlineSrcSet": "/images/graphene/structure-560.webp 560w, /images/graphene/structure-1024.webp 1024w",
       "width": 1024,
@@ -301,7 +301,7 @@ export const grapheneArticle = {
       "caption": "A conceptual view of the carbon lattice. Colours and glowing bonds are illustrative; this is not a microscope image."
     },
     {
-      "src": "/story/electronics.png",
+      "src": "/story/electronics.webp",
       "inlineSrc": "/images/graphene/electronics-560.webp",
       "inlineSrcSet": "/images/graphene/electronics-560.webp 560w, /images/graphene/electronics-1024.webp 1024w",
       "width": 1024,
@@ -499,7 +499,7 @@ export const grapheneArticle = {
   "diagrams": [
     {
       "chapter": "graphene-discovery",
-      "src": "/images/graphene/learning-discovery-illustration.png",
+      "src": "/images/graphene/learning-discovery-illustration.webp",
       "title": "How does graphite become graphene?",
       "alt": "Illustration of exfoliation: stacked graphite sheets on the left, an isolated graphene sheet on the right.",
       "caption": "Peeling separates neighbouring layers rather than changing carbon into a different element. This illustration illustrates the idea, not the experimental apparatus.",
@@ -522,7 +522,7 @@ export const grapheneArticle = {
     },
     {
       "chapter": "why-it-matters",
-      "src": "/images/graphene/learning-mechanics-illustration.png",
+      "src": "/images/graphene/learning-mechanics-illustration.webp",
       "title": "How can a sheet be strong and flexible?",
       "alt": "Illustration comparing in-plane stretching with out-of-plane bending of a sheet.",
       "caption": "Pulling within the sheet and bending it out of plane test different mechanical responses. Deformations are exaggerated; arrows do not encode a measured force.",
@@ -545,7 +545,7 @@ export const grapheneArticle = {
     },
     {
       "chapter": "electrical-and-thermal-properties",
-      "src": "/images/graphene/learning-transport-illustration.png",
+      "src": "/images/graphene/learning-transport-illustration.webp",
       "title": "What carries electricity, and what carries heat?",
       "alt": "Conceptual comparison of moving charge carriers and a wave representing lattice vibrations.",
       "caption": "The two panels distinguish electrical transport from phonon-mediated heat transport. They are teaching illustrations, not simulated paths or measured signals.",
@@ -568,7 +568,7 @@ export const grapheneArticle = {
     },
     {
       "chapter": "graphene-family",
-      "src": "/images/graphene/learning-family-illustration.png",
+      "src": "/images/graphene/learning-family-illustration.webp",
       "inlineSrc": "/images/graphene/learning-family-illustration.webp",
       "title": "Why are these materials different?",
       "alt": "Comparison of monolayer graphene, a few-layer stack and graphene oxide with coloured markers for oxygen-containing groups.",
@@ -609,7 +609,7 @@ export const grapheneArticle = {
       "layout": "production",
       "steps": [
         {
-          "src": "/images/graphene/exfoliation-mechanical.png",
+          "src": "/images/graphene/exfoliation-mechanical.webp",
           "title": "Mechanical exfoliation",
           "text": "Adhesive tape lifts sheets from graphite. This is the peeling idea behind the early graphene experiments.",
           "stages": [
@@ -625,7 +625,7 @@ export const grapheneArticle = {
           "alt": "Mechanical exfoliation: Graphite stack → Peel with tape → Thin flake"
         },
         {
-          "src": "/images/graphene/exfoliation-liquid-tip-sonication.png",
+          "src": "/images/graphene/exfoliation-liquid-tip-sonication.webp",
           "title": "Liquid-phase exfoliation (LPE)",
           "text": "In this liquid-phase exfoliation (LPE) route, an immersed ultrasonic probe creates cavitation in a graphite suspension, helping separate the layers. The flakes remain dispersed in the liquid.",
           "stages": [
@@ -641,7 +641,7 @@ export const grapheneArticle = {
           "alt": "Liquid-phase exfoliation (LPE): Graphite + liquid → Tip sonication → Dispersed flakes"
         },
         {
-          "src": "/images/graphene/exfoliation-chemical.png",
+          "src": "/images/graphene/exfoliation-chemical.webp",
           "title": "Oxidation and reduction",
           "text": "Chemical treatment adds oxygen-containing groups and helps separate sheets as graphene oxide. Reduction can remove some oxygen to make reduced graphene oxide.",
           "stages": [
@@ -657,7 +657,7 @@ export const grapheneArticle = {
           "alt": "Oxidation and reduction: Graphite → Graphene oxide → Reduced graphene oxide"
         },
         {
-          "src": "/images/graphene/production-cvd.png",
+          "src": "/images/graphene/production-cvd.webp",
           "title": "Chemical vapour deposition (CVD)",
           "text": "A carbon-containing gas supplies the ingredients for a film to grow on a suitable surface. The film may then be transferred to the surface needed by a device.",
           "stages": [
@@ -673,7 +673,7 @@ export const grapheneArticle = {
           "alt": "Chemical vapour deposition: carbon-containing gas enters a furnace, graphene grows on copper, and the film is transferred to a support."
         },
         {
-          "src": "/images/graphene/exfoliation-cfe-open-outlet.png",
+          "src": "/images/graphene/exfoliation-cfe-open-outlet.webp",
           "title": "Compressible-flow exfoliation (CFE)",
           "featured": true,
           "benefits": [
@@ -699,7 +699,7 @@ export const grapheneArticle = {
     },
     {
       "chapter": "measuring-graphene",
-      "src": "/images/graphene/learning-raman-illustration.png",
+      "src": "/images/graphene/learning-raman-illustration.webp",
       "title": "How does Raman spectroscopy work?",
       "alt": "Raman measurement illustration with incident laser light, a graphene sample and scattered light.",
       "caption": "Raman spectroscopy examines energy shifts in scattered light. The spectrum provides clues about vibrations, defects, strain and layer structure. Beam directions are illustrative.",
@@ -796,7 +796,7 @@ export const grapheneArticle = {
       "name": "MXene",
       "text": "A family of 2D carbides and nitrides. Titanium carbide (Ti₃C₂Tₓ) is one example; surface groups influence its properties.",
       "source": 20,
-      "src": "/images/graphene/beyond-mxene-v4.png",
+      "src": "/images/graphene/beyond-mxene-v4.webp",
       "alt": "Angled and side views of an illustrative Ti3C2 MXene core: blue titanium and copper carbon form five alternating atomic planes; surface terminations are omitted.",
       "legend": "Ti₃C₂ core: five atomic planes. Surface groups omitted.",
       "elements": [{"symbol":"Ti","name":"Titanium","color":"#4cabc2","colorName":"Blue"},{"symbol":"C","name":"Carbon","color":"#c07a51","colorName":"Copper"}]

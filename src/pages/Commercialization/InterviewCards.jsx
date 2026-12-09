@@ -10,10 +10,10 @@ const insights = [
   ['Industrial volume', 'Promising lab results need to translate into reliable supply. Customers require enough usable material to support their production needs.'],
 ];
 const portraits = [
-  'executive-portrait-cutout.png',
-  'interview-executive-woman.png',
-  'interview-executive-man.png',
-  'interview-executive-woman-2.png',
+  'executive-portrait-cutout.webp',
+  'interview-executive-woman.webp',
+  'interview-executive-man.webp',
+  'interview-executive-woman-2.webp',
 ];
 
 export default function InterviewCards({ root }) {

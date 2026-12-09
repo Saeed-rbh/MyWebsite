@@ -1793,7 +1793,7 @@
   z-index: 2;
   width: min(38vw, 590px);
   aspect-ratio: 567 / 435;
-  background-image: url("/images/work-story/cfe-process-cutout.png");
+  background-image: url("/images/work-story/cfe-process-cutout.webp");
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;

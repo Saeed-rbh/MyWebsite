@@ -327,7 +327,7 @@ export function ThesisFigure({ name, title, reading, number, legendItems, onInsp
   const dims = FIGURE_DIMENSIONS[name] || [1400, 780];
   const activePanel = panels?.find(panel => panel.id === activePanelId) || null;
   const isCropped = Boolean(activePanel && activePanel.id !== 'full');
-  const src = `/images/metrology/${name}.png`;
+  const src = `/images/metrology/${name}.webp`;
 
   const inspectItem = () => {
     onInspect?.({
@@ -443,7 +443,7 @@ export function ThesisFigure({ name, title, reading, number, legendItems, onInsp
         <p>
           <cite>Saeed Arabha · PhD dissertation, 2026</cite> · Figure {number} · Unaltered ·{' '}
           <a href={src} target="_blank" rel="noopener noreferrer">
-            Open raw PNG ↗
+            Open raw WebP ↗
           </a>
         </p>
         <SmoothDetails summary="Image details">
@@ -473,7 +473,7 @@ export function FigureExplorer({ kind, figureSets, note, onInspect }) {
 
   useEffect(() => {
     if (!inView) return;
-    figures.forEach(([figName]) => preloadImage(`/images/metrology/${figName}.png`));
+    figures.forEach(([figName]) => preloadImage(`/images/metrology/${figName}.webp`));
   }, [inView, figures]);
 
   return (
@@ -486,7 +486,7 @@ export function FigureExplorer({ kind, figureSets, note, onInspect }) {
               type="button"
               key={fig[0]}
               aria-pressed={isSelected}
-              onMouseEnter={() => preloadImage(`/images/metrology/${fig[0]}.png`)}
+              onMouseEnter={() => preloadImage(`/images/metrology/${fig[0]}.webp`)}
               onClick={() => setSelected(index)}
               className={styles.materialTab}
             >

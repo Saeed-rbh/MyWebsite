@@ -10,7 +10,7 @@ export const processExample = {
 export const surfaceExample = {
   title: "Surface characterization",
   summary: "I compared the surface chemistry of reference MoS₂ and samples processed in air and helium. I wrote a Python workflow to fit overlapping XPS peaks.",
-  figure: "/images/metrology/mos2-xps.png",
+  figure: "/images/metrology/mos2-xps.webp",
   caption: "Reference, helium, and air from left to right. The dominant Mo–S peaks persisted after processing.",
 };
 

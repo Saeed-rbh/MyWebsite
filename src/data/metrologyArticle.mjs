@@ -257,7 +257,7 @@ export const metrologyArticle = {
       "source": 0,
       "why": "Before comparing two batches, we need to know how much solid each contains. UV–Vis, short for ultraviolet–visible, measures how light passes through the liquid. With a suitable reference measurement, it gives a quick estimate of concentration: the mass of solid in a given volume of liquid.",
       "illustration": {
-        "src": "/images/metrology/device-uv-vis-principle-v1.png",
+        "src": "/images/metrology/device-uv-vis-principle-v1.webp",
         "width": 1536,
         "height": 1024,
         "alt": "A benchtop UV–Vis instrument and an optical path through a wavelength selector, nanosheet suspension cuvette and detector.",
@@ -282,7 +282,7 @@ export const metrologyArticle = {
       "source": 0,
       "why": "Knowing how much solid we collected does not tell us its shape. Did we separate broad sheets, or mostly make small chunks? Electron microscopes let us see individual flakes and, at higher resolution, examine the repeating arrangement of atoms in small regions.",
       "illustration": {
-        "src": "/images/metrology/device-tem-principle-v1.png",
+        "src": "/images/metrology/device-tem-principle-v1.webp",
         "width": 1536,
         "height": 1024,
         "alt": "A TEM instrument and vertical column cutaway showing electrons passing through a thin specimen to a detector below.",
@@ -307,7 +307,7 @@ export const metrologyArticle = {
       "source": 1,
       "why": "A wide flake can still be a thick stack. An atomic force microscope adds the missing height measurement. It follows the surface of a flake placed on a flat support, helping us work out how thin the flake is.",
       "illustration": {
-        "src": "/images/metrology/device-afm-principle-v1.png",
+        "src": "/images/metrology/device-afm-principle-v1.webp",
         "width": 1536,
         "height": 1024,
         "alt": "An AFM instrument and scanning tip on a cantilever; a laser reflects off the cantilever to a photodiode while the probe follows a flake surface.",
@@ -332,7 +332,7 @@ export const metrologyArticle = {
       "source": 5,
       "why": "Now step back from a single flake. Are the sheets spread across a surface or gathered in clumps? A scanning electron microscope helps us explore these patterns and compare starting powders with the material left after processing.",
       "illustration": {
-        "src": "/images/metrology/device-sem-principle-v1.png",
+        "src": "/images/metrology/device-sem-principle-v1.webp",
         "width": 1536,
         "height": 1024,
         "alt": "An SEM instrument and scanning electron column; secondary electrons leave the sample surface toward a detector at the side.",
@@ -357,7 +357,7 @@ export const metrologyArticle = {
       "source": 0,
       "why": "A sheet can keep its shape while its surface chemistry changes. Have new bonds formed, perhaps involving oxygen? X-ray photoelectron spectroscopy helps identify which elements are near the surface and how they are chemically bonded.",
       "illustration": {
-        "src": "/images/metrology/device-xps-principle-v1.png",
+        "src": "/images/metrology/device-xps-principle-v1.webp",
         "width": 1536,
         "height": 1024,
         "alt": "An XPS vacuum instrument and working principle: incident X-rays release photoelectrons from a layered sample into an energy analyzer.",
@@ -382,7 +382,7 @@ export const metrologyArticle = {
       "source": 0,
       "why": "We have examined the shape and surface chemistry. Now we ask how the atoms vibrate. Raman spectroscopy measures a pattern of vibrations that helps identify the material and can reveal changes associated with thinning, edges or damage.",
       "illustration": {
-        "src": "/images/metrology/device-raman-principle-v1.png",
+        "src": "/images/metrology/device-raman-principle-v1.webp",
         "width": 1536,
         "height": 1024,
         "alt": "A Raman microscope and optical path: laser light reaches a 2D flake through an objective, and collected light returns toward a filter, spectrometer and detector.",
