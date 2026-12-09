@@ -2,7 +2,6 @@ import "./App.css";
 import React, { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import store from "./store/configureStore";
 import useUpdateVariable from "./pages/Resume/General/useUpdateVariable";
 import Header from "./components/Header/Header";
 import Menu from "./components/Menu/Menu";
@@ -12,7 +11,6 @@ const Nanofluids = lazy(() => import("./pages/Research/Nanofluids"));
 const Metrology = lazy(() => import("./pages/Research/Metrology"));
 const Graphene = lazy(() => import("./pages/Research/Research"));
 import Mouse from "./Mouse";
-import ScrollToNavigate from "./Helper/ScrollToNavigate"; // Import scroll detector
 import ErrorBoundary from "./components/ErrorBoundary/ErrorBoundary";
 import BackgroundLattice from "./components/BackgroundLattice/BackgroundLattice";
 import SiteMotionObserver from "./components/SiteMotion/SiteMotionObserver";
@@ -80,7 +78,7 @@ function AppContent({ onRouteReady, introComplete }) {
           <Suspense fallback={null}>
             <div key={location.pathname} className="RouteMotionFrame" data-route-motion-root inert={isMenuOpen ? true : undefined}>
                 <Routes location={location}>
-                  <Route exact path="/" element={<HomePage entranceReady={introComplete} />} />
+                  <Route path="/" element={<HomePage entranceReady={introComplete} />} />
                   <Route path="/venture" element={<Commercialization />} />
                   <Route path="/commercialization" element={<Navigate to={`/venture${location.search}${location.hash}`} replace />} />
                   <Route path="/R&D-Portfolio" element={<WorkStory />} />
@@ -94,7 +92,7 @@ function AppContent({ onRouteReady, introComplete }) {
                   <Route path="/simulate-atoms" element={<Atoms />} />
                   <Route path="/nanofluids" element={<Nanofluids />} />
                   <Route path="/metrology" element={<Metrology />} />
-                  <Route exact path="/Graphene" element={<Graphene />} />
+                  <Route path="/Graphene" element={<Graphene />} />
                   <Route path="/graphene" element={<Navigate to="/Graphene" replace />} />
                   <Route caseSensitive path="/Mafia" element={<Mafia />} />
                   <Route path="/mafia" element={<Navigate to="/Mafia" replace />} />
@@ -116,9 +114,8 @@ function App() {
 
   return (
     <HelmetProvider>
-      <Router store={store}>
+      <Router>
         <Loader routeReady={routeReady} onComplete={completeIntro} />
-        {/*<ScrollToNavigate /> {/* Scroll/Drag Detector */}
         <PageTransition onInitialReady={setRouteReady}>
           {(onReady) => <AppContent onRouteReady={onReady} introComplete={introComplete} />}
         </PageTransition>
