@@ -2,7 +2,7 @@ import "./App.css";
 import React, { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { BrowserRouter as Router, Navigate, Route, Routes, useLocation } from "react-router-dom";
-import useUpdateVariable from "./pages/Resume/General/useUpdateVariable";
+import useViewportStages from "./Helper/useViewportStages";
 import Header from "./components/Header/Header";
 import Menu from "./components/Menu/Menu";
 import Footer from "./components/Footer/Footer";
@@ -36,7 +36,7 @@ function RouteReady({ onReady }) {
 }
 
 function AppContent({ onRouteReady, introComplete }) {
-  useUpdateVariable();
+  useViewportStages();
   const { visibility, isMenuOpen } = useSelector((state) => state.ui);
   const location = useLocation();
   const normalizedPath = (() => {

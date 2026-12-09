@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { researchProfile } from "../../data/homeResume.mjs";
-import { useDispatch, useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import {
@@ -85,9 +85,23 @@ function TabContent({ reducedMotion, hash, children }) {
   );
 }
 
+function saveBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.style.display = "none";
+  document.body.appendChild(link);
+  try {
+    link.click();
+  } finally {
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+}
+
 export default function Resume() {
   const dispatch = useDispatch();
-  const cms = useSelector(state => state.data.academicData);
   const location = useLocation();
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
@@ -111,16 +125,17 @@ export default function Resume() {
     navigate({ pathname: location.pathname, search: location.search, hash: label.toLowerCase().replaceAll(" ", "-") });
   }
   const [downloadState, setDownloadState] = useState("idle");
-  const list = name => cms.find(item => item.name === name)?.list ?? academicCV.find(item => item.name === name)?.list ?? [];
+  const list = name => academicCV.find(item => item.name === name)?.list ?? [];
   useEffect(() => { dispatch(updateCurrentPage("/AcademicCV")); }, [dispatch]);
 
   async function downloadCV() {
     setDownloadState("loading");
     try {
-      const [{ pdf }, { default: Document }, { saveAs }] = await Promise.all([
-        import("@react-pdf/renderer"), import("./PDF/ResumePDF"), import("file-saver"),
+      const [{ pdf }, { default: Document }] = await Promise.all([
+        import("@react-pdf/renderer"), import("./PDF/ResumePDF"),
       ]);
-      saveAs(await pdf(<Document cvData={academicCV} />).toBlob(), "Saeed_Arabha_CV.pdf");
+      const blob = await pdf(<Document cvData={academicCV} />).toBlob();
+      saveBlob(blob, "Saeed_Arabha_CV.pdf");
       setDownloadState("idle");
     } catch { setDownloadState("error"); }
   }

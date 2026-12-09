@@ -5,12 +5,4 @@ export {
   updateCurrentPage,
 } from "../features/ui/uiSlice";
 
-export {
-  updateData,
-  updateHomeData,
-  updateContactData,
-  updateStages,
-  updateToggle,
-  updateHover,
-  updateAcademicElementSize,
-} from "../features/data/dataSlice";
+export { updateStages } from "../features/data/dataSlice";
