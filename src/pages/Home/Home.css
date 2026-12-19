@@ -126,16 +126,6 @@ button {
   margin: 5px;
 }
 
-.MainHeader {
-  position: fixed;
-  top: 20px;
-  left: calc(50px + 3vw);
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .resumee {
   display: flex;
   align-items: center;

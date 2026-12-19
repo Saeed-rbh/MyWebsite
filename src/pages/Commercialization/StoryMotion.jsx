@@ -14,7 +14,7 @@ export function InterviewCount({ root, className }) {
     });
     return () => control.stop();
   }, [visible, reduce]);
-  return <strong className={className} aria-label="More than 40 customer interviews"><span aria-hidden="true" ref={ref}>40+</span></strong>;
+  return <strong className={className}><span role="img" aria-label="More than 40" ref={ref}>40+</span></strong>;
 }
 
 // Scroll position drives both entry and exit. Content stays mounted and can

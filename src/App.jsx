@@ -32,6 +32,27 @@ const NotFound = lazy(() => import("./pages/NotFound/NotFound"));
 import { HelmetProvider } from "react-helmet-async";
 
 function RouteReady({ onReady }) {
+  const { hash, pathname } = useLocation();
+
+  // Lazy routes mount after the browser's initial fragment lookup. The CV owns
+  // its tab hashes and scrolls its own panel when the active tab changes.
+  useEffect(() => {
+    if (!hash || /^\/academiccv\/?$/i.test(pathname)) return;
+    let id;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(id);
+      if (target?.closest("[data-route-motion-root]")) {
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash]);
+
   useEffect(() => {
     onReady(true);
   }, [onReady]);
@@ -50,9 +71,13 @@ function AppContent({ onRouteReady, introComplete }) {
     }
   })();
 
-  const isCommercialization = normalizedPath.replace(/\/$/, '') === '/venture';
-  const isWorkStoryPage = normalizedPath === '/R&D-Portfolio' || normalizedPath === '/work-story';
-  const isMafia = normalizedPath.replace(/\/$/, '').toLowerCase() === '/mafia';
+  const path = normalizedPath.replace(/\/+$/, "").toLowerCase() || "/";
+  const isCommercialization = path === "/venture";
+  const isWorkStoryPage = path === "/r&d-portfolio" || path === "/work-story";
+  const isMafia = path === "/mafia";
+  const redirect = pathname => (
+    <Navigate to={{ pathname, search: location.search, hash: location.hash }} replace />
+  );
 
   return (
     <div className="App" data-site-theme={isCommercialization ? "cfe" : "dark"}>
@@ -71,7 +96,7 @@ function AppContent({ onRouteReady, introComplete }) {
           aria-modal={isMenuOpen ? true : undefined}
           aria-labelledby={isMenuOpen ? "portfolio-menu-title" : undefined}
         >
-          <Header />
+          <Header normalizedPath={path} />
           <Menu />
         </div>
       )}
@@ -79,28 +104,28 @@ function AppContent({ onRouteReady, introComplete }) {
 
       <ErrorBoundary key={location.pathname} onError={onRouteReady}>
           <Suspense fallback={null}>
-            <div key={location.pathname} className="RouteMotionFrame" data-route-motion-root inert={isMenuOpen ? true : undefined}>
+            <div key={location.pathname} id="portfolio-content" tabIndex={-1} className="RouteMotionFrame" data-route-motion-root inert={isMenuOpen ? true : undefined}>
                 <Routes location={location}>
                   <Route path="/" element={<HomePage entranceReady={introComplete} />} />
                   <Route path="/venture" element={<Commercialization />} />
-                  <Route path="/commercialization" element={<Navigate to={`/venture${location.search}${location.hash}`} replace />} />
+                  <Route path="/commercialization" element={redirect("/venture")} />
                   <Route path="/R&D-Portfolio" element={<WorkStory />} />
                   <Route path={opticalSensor.path} element={<QuantumOptics />} />
                   <Route path="/journal/:slug/" element={<JournalPaper />} />
                   <Route path="/journal/" element={<Journal />} />
-                  <Route path="/journal" element={<Navigate to="/journal/" replace />} />
-                  <Route path="/R%26D-Portfolio" element={<Navigate to="/R&D-Portfolio" replace />} />
-                  <Route path="/work-story" element={<Navigate to="/R&D-Portfolio" replace />} />
+                  <Route path="/journal" element={redirect("/journal/")} />
+                  <Route path="/R%26D-Portfolio" element={redirect("/R&D-Portfolio")} />
+                  <Route path="/work-story" element={redirect("/R&D-Portfolio")} />
                   <Route path="/AcademicCV" element={<AcademicCV />} />
                   <Route path="/academiccv" element={<AcademicCV />} />
                   <Route path="/simulate-atoms" element={<Atoms />} />
                   <Route path="/nanofluids" element={<Nanofluids />} />
                   <Route path="/metrology" element={<Metrology />} />
                   <Route path="/Graphene" element={<Graphene />} />
-                  <Route path="/graphene" element={<Navigate to="/Graphene" replace />} />
+                  <Route path="/graphene" element={redirect("/Graphene")} />
                   <Route path="/privacy" element={<Privacy />} />
                   <Route caseSensitive path="/Mafia" element={<Mafia />} />
-                  <Route path="/mafia" element={<Navigate to="/Mafia" replace />} />
+                  <Route path="/mafia" element={redirect("/Mafia")} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
                 <SiteMotionObserver />

@@ -318,6 +318,13 @@ html.site-document-exit .App {
   --footer-glass-tint: rgba(241, 226, 213, .28);
   --footer-glass-edge: rgba(255, 243, 230, .48);
 }
+/* CSS fallback glass needs more tint over mixed text, photos and light cards. */
+.App .HomeLandingFooter.footer-profile-glass:not([data-liquid-glass="ready"]) {
+  --footer-glass-tint: rgba(241, 226, 213, .8);
+}
+.App[data-site-theme="cfe"] .HomeLandingFooter:not([data-liquid-glass="ready"]) {
+  --footer-glass-tint: rgba(224, 235, 253, .8);
+}
 .App:not([data-site-theme="cfe"]) .HomeLandingFooter:not(.footer-profile-glass) {
   --footer-glass-tint: rgba(18, 15, 13, .72);
   --footer-glass-edge: rgba(244, 204, 180, .34);

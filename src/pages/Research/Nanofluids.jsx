@@ -4,7 +4,6 @@ import { AnimatePresence } from 'motion/react';
 import {
   ArticleText,
   ElectrostaticsRace,
-  FigureLightbox,
   OpeningFigure,
   PublishedFigure,
   ShellExplorer,
@@ -14,6 +13,7 @@ import {
   ThreeStudySynthesis,
   ViscosityContrastCard,
 } from './NanofluidExperiments';
+import FigureLightbox from './FigureLightbox';
 import useStoryNavigation from './useStoryNavigation';
 import StoryNavigation from './AtomsStoryNavigation';
 import { ScrollFade } from '../Commercialization/StoryMotion';
@@ -60,18 +60,17 @@ export default function Nanofluids() {
   return (
     <div className={`${styles.page} ${layout.page}`} ref={page} data-site-motion-ignore="true">
       <SEO title={article.seoTitle || `${article.title} | Saeed Arabha`} description={article.description || article.intro} type="article" schema={buildNanofluidsSchema(article)} />
-      <a
-        href="#suspension"
-        className={layout.skip}
-        onClick={e => {
-          e.preventDefault();
-          navigate('suspension', true);
-        }}
-      >
-        Skip to article
-      </a>
-
       <main className={styles.main}>
+        <a
+          href="#suspension"
+          className={layout.skip}
+          onClick={e => {
+            e.preventDefault();
+            navigate('suspension', true);
+          }}
+        >
+          Skip to article
+        </a>
         <article aria-label={article.title}>
           <header className={`${styles.hero} ${layout.opening}`}>
             <div className={styles.heroIdentity}>
@@ -122,7 +121,7 @@ export default function Nanofluids() {
                 type="button"
                 className={layout.heroImageButton}
                 onClick={inspectHeroSetup}
-                aria-label="Inspect solar absorption collector illustration"
+                aria-label="Inspect setup for the solar absorption collector"
               >
                 <img
                   src={article.solarImage.src}

@@ -7,6 +7,7 @@ import SEO from '../../components/SEO/SEO';
 import { buildMetrologySchema } from '../../data/siteSeo.mjs';
 import { metrologyArticle as article } from '../../data/metrologyArticle.mjs';
 import useGrapheneReveals from './useGrapheneReveals';
+import FigureLightbox from './FigureLightbox';
 import useSoftScroll from './useSoftScroll';
 import { ScrollFade } from '../Commercialization/StoryMotion';
 import { HeroDiagnosticRig, InstrumentSchematic } from './MetrologyVisuals';
@@ -15,7 +16,6 @@ import {
   CalibrationExplorer,
   EvidenceMatrix,
   FigureExplorer,
-  FigureLightbox,
   preloadImage,
   RamanExplorer,
   SmoothDetails,
@@ -437,7 +437,7 @@ export default function Metrology() {
     const target = pageRef.current?.querySelector(`#${id}`);
     if (!target) return;
     target.scrollIntoView({ block: 'start', behavior: reduced ? 'instant' : 'smooth' });
-    window.history.replaceState(null, '', `#${id}`);
+    window.history.replaceState(window.history.state, '', `#${id}`);
     if (focus) target.querySelector('h2')?.focus({ preventScroll: true });
   };
 
@@ -461,24 +461,12 @@ export default function Metrology() {
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    const align = () => {
-      const id = window.location.hash.slice(1);
-      if (stops.some(s => s.id === id)) {
-        page.querySelector(`#${id}`)?.scrollIntoView({ block: 'start', behavior: 'instant' });
-      }
-    };
-    const initial = requestAnimationFrame(() => {
-      align();
-      update();
-    });
+    update();
     page.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
-    window.addEventListener('hashchange', align);
     return () => {
       page.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      window.removeEventListener('hashchange', align);
-      cancelAnimationFrame(initial);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -486,18 +474,17 @@ export default function Metrology() {
   return (
     <div ref={pageRef} className={`${shared.page} ${styles.page}`} data-site-motion-ignore="true">
       <SEO title={article.seoTitle || `${article.title} | Saeed Arabha`} description={article.description} type="article" schema={buildMetrologySchema(article)} />
-      <a
-        href="#why-measure"
-        className={styles.skip}
-        onClick={e => {
-          e.preventDefault();
-          navigate('why-measure', true);
-        }}
-      >
-        Skip to article
-      </a>
-
       <main className={shared.main}>
+        <a
+          href="#why-measure"
+          className={styles.skip}
+          onClick={e => {
+            e.preventDefault();
+            navigate('why-measure', true);
+          }}
+        >
+          Skip to article
+        </a>
         <header className={shared.hero}>
           <div className={shared.heroIdentity}>
             <span className={shared.ghostWord} data-page-entrance="atmosphere" aria-hidden="true">

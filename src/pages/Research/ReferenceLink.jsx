@@ -6,7 +6,7 @@ function softlyNavigate(event, target) {
   event.preventDefault();
   target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
   target.focus({ preventScroll: true });
-  window.history.replaceState(null, '', `#${target.id}`);
+  window.history.replaceState(window.history.state, '', `#${target.id}`);
   return true;
 }
 

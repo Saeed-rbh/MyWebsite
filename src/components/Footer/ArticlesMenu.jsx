@@ -168,7 +168,8 @@ export default function ArticlesMenu({ onNavigate, reducedMotion = false }) {
             event.preventDefault();
             cancelClose();
             setOpen(true);
-            requestAnimationFrame(() => panelRef.current?.querySelector("a")?.focus());
+            const destination = event.key === "ArrowUp" ? "a:last-child" : "a:first-child";
+            requestAnimationFrame(() => panelRef.current?.querySelector(destination)?.focus());
           }
         }}
       >

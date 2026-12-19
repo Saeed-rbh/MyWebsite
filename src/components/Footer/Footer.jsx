@@ -5,6 +5,8 @@ import { useSelector, useDispatch } from "react-redux";
 import "../../pages/Home/Home.css";
 import "./Footer.css";
 import ContactInfo from "./ContactInfo";
+import BookingDialog from "./BookingDialog";
+import ErrorBoundary from "../ErrorBoundary/ErrorBoundary";
 import ResumeInfo from "./ResumeInfo";
 import ArticlesMenu from "./ArticlesMenu";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
@@ -14,9 +16,6 @@ import FooterHoverIcon from "./FooterHoverIcon";
 import { backgroundBehind, createGlassSampler, applyControlContrast } from "./footerContrast";
 
 const FooterLiquidGlass = lazy(() => import("./FooterLiquidGlass"));
-const CalendlyPopupModal = lazy(() =>
-  import("react-calendly").then((mod) => ({ default: mod.PopupModal }))
-);
 
 const Footer = ({ accent = "#d49d81" }) => {
   const navigate = useNavigate();
@@ -127,11 +126,6 @@ const Footer = ({ accent = "#d49d81" }) => {
     window.addEventListener("resize", updateWidth);
     return () => window.removeEventListener("resize", updateWidth);
   }, []);
-
-  useEffect(() => {
-    document.body.classList.toggle("calendly-open-bg", isCalendlyOpen);
-    return () => document.body.classList.remove("calendly-open-bg");
-  }, [isCalendlyOpen]);
 
   const contactInfoOpenSpring = useSpring({
     from: { opacity: 1, y: 0, width: footerWidth, height: footerHeight },
@@ -245,18 +239,21 @@ const Footer = ({ accent = "#d49d81" }) => {
 
   return (
     <>
+      {isCalendlyOpen && <BookingDialog onClose={() => setIsCalendlyOpen(false)} />}
       {!mobileFooter && mountLiquidGlass && (
-        <Suspense fallback={null}>
-          <FooterLiquidGlass
-            glassRootRef={glassRef}
-            inkRootRef={inkRef}
-            theme={glassTheme}
-            isMobile={false}
-            hidden={isScrollHidden || isMenuOpen}
-            pathname={location.pathname}
-            onReadyChange={handleLiquidReady}
-          />
-        </Suspense>
+        <ErrorBoundary fallback={null} onError={() => setLiquidGlassReady(false)}>
+          <Suspense fallback={null}>
+            <FooterLiquidGlass
+              glassRootRef={glassRef}
+              inkRootRef={inkRef}
+              theme={glassTheme}
+              isMobile={false}
+              hidden={isScrollHidden || isMenuOpen}
+              pathname={location.pathname}
+              onReadyChange={handleLiquidReady}
+            />
+          </Suspense>
+        </ErrorBoundary>
       )}
       <div
         ref={glassRef}
@@ -293,21 +290,6 @@ const Footer = ({ accent = "#d49d81" }) => {
         inert={isMenuOpen || isScrollHidden ? true : undefined}
         aria-hidden={isScrollHidden || undefined}
       >
-        {isCalendlyOpen && (
-          <Suspense fallback={null}>
-            <CalendlyPopupModal
-              url="https://calendly.com/arabha-yorku/30min"
-              onModalClose={() => setIsCalendlyOpen(false)}
-              open={isCalendlyOpen}
-              rootElement={document.getElementById("root")}
-              pageSettings={{
-                backgroundColor: "020201",
-                textColor: "faf9f1",
-                primaryColor: "d49d81",
-              }}
-            />
-          </Suspense>
-        )}
         <animated.div
           style={{
             ...contactInfoOpenSpring,

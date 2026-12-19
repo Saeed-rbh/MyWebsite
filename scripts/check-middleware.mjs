@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import middleware, { config } from '../middleware.js';
+import { coreMarkdownRoutes, journalPaperRoutes } from '../src/data/agentRoutes.mjs';
 import handler from '../api/markdown.mjs';
 import { prefersMarkdown } from '../src/data/markdownNegotiation.mjs';
 
@@ -44,4 +47,57 @@ test('unknown paths serve 404 text/markdown pointing to llms.txt and sitemap.xml
   assert.match(res.headers.get('content-type') || '', /^text\/markdown\b/);
   assert.equal(res.headers.get('vary'), 'Accept');
   assert.ok(res.body.includes('llms.txt') && res.body.includes('sitemap.xml'));
+});
+
+test('page requests preferring HTML bypass Markdown negotiation', () => {
+  const hosting = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  for (const accept of [
+    'text/html, text/markdown;q=0.2',
+    'text/markdown;q=0, text/html',
+    'text/x-markdown;q=0, */*',
+    'text/markdown;q=0.4, text/*;q=0.8',
+    'text/markdown;q=0.4, */*',
+    'text/html',
+    '*/*',
+  ]) {
+    assert.equal(middleware(new Request('https://example.org/Graphene', { headers: { accept } })), undefined, accept);
+  }
+  assert.ok(!hosting.rewrites.some(rule => rule.destination.startsWith('/api/markdown')),
+    'A second rewrite would bypass the Accept quality check');
+});
+
+test('Markdown rewrites preserve page paths and exclude APIs, scripts and media', () => {
+  const matches = path => config.matcher.some(pattern => new RegExp('^' + pattern + '$').test(path));
+  for (const path of ['/api/markdown', '/_vercel/speed-insights/script.js', '/robots.txt', '/assets/app.js',
+    '/sitemap.xml', '/llms.txt', '/journal/example/figure.webp', '/journal/example/audio.mp3']) {
+    assert.equal(matches(path), false, path);
+  }
+  const pages = [
+    ...Object.keys(coreMarkdownRoutes),
+    ...Object.keys(journalPaperRoutes).map(slug => `/journal/${slug}/`),
+  ];
+  for (const path of pages) {
+    assert.ok(matches(path), path);
+    const accept = 'TEXT/X-MARKDOWN, text/html;q=0.2';
+    const response = middleware(new Request('https://example.org' + path + '?ref=example', { headers: { accept } }));
+    const destination = new URL(response.headers.get('x-middleware-rewrite'));
+    assert.equal(destination.pathname, '/api/markdown');
+    assert.equal(destination.searchParams.get('path'), path);
+    const result = invokeHandler(destination.searchParams.get('path'), accept);
+    assert.equal(result.status, 200, path);
+    assert.ok(result.body.includes('Canonical URL: https://www.saeedarabha.com' + path));
+  }
+});
+
+test('unknown journal slugs remain 404 and HEAD responses have no body', () => {
+  for (const path of ['/journal/constructor/', '/journal/missing/']) {
+    const res = invokeHandler(path);
+    assert.equal(res.status, 404);
+    assert.equal(res.headers.get('x-robots-tag'), 'noindex');
+  }
+  for (const accept of ['text/html', 'text/markdown']) {
+    const head = invokeHandler('/privacy', accept, 'HEAD');
+    assert.equal(head.status, accept === 'text/html' ? 406 : 200);
+    assert.equal(head.body, '');
+  }
 });

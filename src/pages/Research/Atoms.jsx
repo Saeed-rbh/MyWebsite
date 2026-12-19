@@ -12,12 +12,12 @@ import AtomisticExplorer from './AtomisticExplorer';
 import WaterShellExplorer from './WaterShellExplorer';
 import AtomicForceExplorer from './AtomicForceExplorer';
 import AtomsStoryNavigation from './AtomsStoryNavigation';
+import FigureLightbox from './FigureLightbox';
 import useSoftScroll from './useSoftScroll';
 import ComparisonTable from './ComparisonTable';
 import { AtomisticIllustration, SimulationWorkflow } from './AtomisticFigures';
 import {
   ArticleText,
-  FigureLightbox,
   HeroScaleCard,
   MlipLoopDiagram,
   PublishedStudyCardFigure,
@@ -106,8 +106,7 @@ function WaterResearch({ onInspect, navigate }) {
           {metrics.map(item => (
             <div key={item.label}>
               <dt>{item.label}</dt>
-              <dd>{item.value}</dd>
-              <span>{item.detail}</span>
+              <dd>{item.value}<span>{item.detail}</span></dd>
             </div>
           ))}
         </dl>
@@ -236,8 +235,7 @@ function ResearchCarousel({ active, setActive, onInspect }) {
                 {item.metrics.map(metric => (
                   <div key={metric.label}>
                     <dt>{metric.label}</dt>
-                    <dd>{metric.value}</dd>
-                    <span>{metric.detail}</span>
+                    <dd>{metric.value}<span>{metric.detail}</span></dd>
                   </div>
                 ))}
               </dl>
@@ -371,8 +369,6 @@ export default function Atoms() {
     const main = page.querySelector('main');
     if (main) observer.observe(main);
 
-    const hashTarget = document.getElementById(window.location.hash.slice(1));
-    if (hashTarget && page.contains(hashTarget)) hashTarget.scrollIntoView({ behavior: 'instant' });
     update();
 
     return () => {
@@ -412,18 +408,17 @@ export default function Atoms() {
   return (
     <div ref={pageRef} className={`${styles.page} ${s.page}`} data-site-motion-ignore="true">
       <SEO title={article.seoTitle || `${article.title} | Saeed Arabha`} description={article.description} type="article" schema={buildAtomsSchema(article)} />
-      <a
-        href="#atoms-explorer"
-        className={s.skip}
-        onClick={event => {
-          event.preventDefault();
-          navigate('atoms-explorer', true);
-        }}
-      >
-        Skip to live explorer
-      </a>
-
       <main className={`${styles.main} ${s.main}`}>
+        <a
+          href="#atoms-explorer"
+          className={s.skip}
+          onClick={event => {
+            event.preventDefault();
+            navigate('atoms-explorer', true);
+          }}
+        >
+          Skip to live explorer
+        </a>
         <header id="atoms-opening" className={s.hero} aria-labelledby="atoms-opening-title">
           <div className={s.heroCopy}>
             <div className={s.heroIdentity}>

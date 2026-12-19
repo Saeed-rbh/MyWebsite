@@ -7,7 +7,8 @@
   opacity: 1;
   visibility: visible;
   transform: translate3d(0, 0, 0);
-  will-change: transform, opacity;
+  /* An opacity layer here prevents the glass from blurring the page behind it. */
+  will-change: transform;
   transition:
     opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -204,7 +205,6 @@
 }
 
 .HomeLandingFooter .footer-page-label { position: relative; }
-.HomeLandingFooter .footer-rd-short { display: none; }
 
 .HomeLandingFooter .social button[aria-current="page"],
 .HomeLandingFooter .footer-journal-link[aria-current="page"] {
@@ -429,7 +429,6 @@
     box-sizing: border-box;
   }
   .HomeLandingFooter .footer-rd-full { display: none; }
-  .HomeLandingFooter .footer-rd-short { display: inline; }
   .HomeLandingFooter .footer-articles::before { display: none; pointer-events: none; }
   .HomeLandingFooter.HomePage-M-T-F .footer-articles-trigger,
   .HomeLandingFooter.HomePage-M-T-F .resumee .social button,
@@ -444,7 +443,7 @@
     justify-content: center;
     opacity: 1;
     padding: 6px 2px !important;
-    font-size: 12px;
+    font-size: var(--mobile-nav-size, 12px);
     letter-spacing: .01em;
   }
   .HomeLandingFooter .contact-1 .bookCallBtn { display: none !important; }
@@ -481,18 +480,13 @@
   }
 }
 
-@media (max-width: 359px) {
+/* Reserve the full width for navigation when the lattice would push a link off-screen. */
+@media (max-width: 367px) {
+  .HomeLandingFooter .HomeConsole > canvas { display: none; }
   .HomeLandingFooter.HomePage-M-T-F .home-footer-content {
-    padding-left: 36px;
-    padding-right: 8px;
-    gap: 4px;
-  }
-  .HomeLandingFooter .resumee .social button,
-  .HomeLandingFooter .social a,
-  .HomeLandingFooter .footer-journal-link,
-  .HomeLandingFooter .footer-articles-trigger {
-    font-size: 11px;
-    letter-spacing: 0;
+    --mobile-nav-size: min(12px, 3.3vw);
+    padding-inline: 10px;
+    gap: 2px;
   }
   .App .HomeLandingFooter.footer-ink-layer .footer-articles-panel a {
     padding: 7px 11px;
@@ -551,3 +545,37 @@
   overflow: clip !important;
   z-index: 1;
 }
+
+.booking-dialog {
+  width: min(1000px, 96vw);
+  height: min(760px, 94dvh);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid #d49d8159;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #020201;
+  color: #faf9f1;
+  font: 14px/1.6 Rubik, sans-serif;
+}
+.booking-dialog[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.booking-dialog::backdrop { background: rgb(0 0 0 / 72%); }
+.booking-dialog p { padding: 24px; }
+.booking-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 18px;
+  border-bottom: 1px solid #d49d8159;
+}
+.booking-actions button, .booking-actions a {
+  padding: 12px 0;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  color: #edc7af;
+  cursor: pointer;
+}
+.booking-actions :focus-visible { outline: 2px solid #d49d81; outline-offset: 2px; }

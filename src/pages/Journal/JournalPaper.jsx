@@ -62,12 +62,6 @@ export default function JournalPaper() {
   usePageReveals(pageRef);
   const paper = papers.find((item) => item.slug === slug);
 
-  React.useEffect(() => {
-    if (!paper) return;
-    const fragment = window.location.hash.slice(1);
-    if (fragment) document.getElementById(fragment)?.scrollIntoView({ behavior: "instant", block: "start" });
-  }, [paper?.slug]);
-
   if (!paper) {
     return (
       <div className={styles.page} ref={pageRef} data-site-motion-ignore="true">
@@ -154,7 +148,7 @@ export default function JournalPaper() {
             </aside>
             {(editorial.publisherPreview || []).map((paragraph) => <ScrollFade root={pageRef} as="p" key={paragraph}>{paragraph}</ScrollFade>)}
             <div className={styles.previewResults}>
-              <span className={styles.eyebrow}>Key reported findings</span>
+              <h2 className={styles.eyebrow}>Key reported findings</h2>
               {story.results.map((result) => (
                 <div className={styles.previewResultItem} key={result.label}>
                   <ScrollFade root={pageRef} as="dl" className={styles.resultFact}>

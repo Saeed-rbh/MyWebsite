@@ -6,29 +6,7 @@ import {
   siteOrigin,
 } from './agentRoutes.mjs';
 
-export function prefersMarkdown(acceptHeader) {
-  if (!acceptHeader) return false;
-  let mdQ = -1;
-  let htmlQ = -1;
-  for (const rawPart of acceptHeader.split(',')) {
-    const [mediaRange, ...params] = rawPart.trim().toLowerCase().split(';');
-    const type = mediaRange.trim();
-    let q = 1;
-    for (const p of params) {
-      const [k, v] = p.trim().split('=');
-      if (k === 'q' && v !== undefined) {
-        const parsed = Number.parseFloat(v);
-        if (!Number.isNaN(parsed)) q = parsed;
-      }
-    }
-    if (type === 'text/markdown' || type === 'text/x-markdown') {
-      mdQ = Math.max(mdQ, q);
-    } else if (type === 'text/html' || type === 'application/xhtml+xml') {
-      htmlQ = Math.max(htmlQ, q);
-    }
-  }
-  return mdQ > 0 && mdQ >= htmlQ;
-}
+export { prefersMarkdown } from './prefersMarkdown.mjs';
 
 export function resolveMarkdownForPath(rawPathname) {
   let decoded = rawPathname || '/';
@@ -60,7 +38,7 @@ export function resolveMarkdownForPath(rawPathname) {
   const journalMatch = canonical.match(/^\/journal\/([^/]+)\/$/);
   if (journalMatch) {
     const slug = journalMatch[1];
-    if (journalPaperRoutes[slug]) {
+    if (Object.hasOwn(journalPaperRoutes, slug)) {
       const body = renderJournalPaperMarkdown(slug);
       return { status: 200, body };
     }

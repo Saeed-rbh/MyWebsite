@@ -12,7 +12,7 @@ export default function handler(req, res) {
   if (accept && !prefersMarkdown(accept)) {
     res.statusCode = 406;
     res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    res.end('Expected Accept: text/markdown');
+    res.end(req.method === 'HEAD' ? undefined : 'Expected Accept: text/markdown');
     return;
   }
 

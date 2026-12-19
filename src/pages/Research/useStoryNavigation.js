@@ -38,23 +38,13 @@ export default function useStoryNavigation(page, chapters) {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    const alignHash = () => {
-      const id = window.location.hash.slice(1);
-      if (id) root.querySelector(`#${CSS.escape(id)}`)?.scrollIntoView({ block: 'start', behavior: 'instant' });
-    };
-
-    const initialFrame = requestAnimationFrame(() => {
-      alignHash();
-      update();
-    });
+    const initialFrame = requestAnimationFrame(update);
 
     root.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
-    window.addEventListener('hashchange', alignHash);
     return () => {
       root.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      window.removeEventListener('hashchange', alignHash);
       cancelAnimationFrame(initialFrame);
       cancelAnimationFrame(frame);
     };

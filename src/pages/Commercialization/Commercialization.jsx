@@ -61,7 +61,6 @@ export default function Commercialization() {
   const current = markets[market];
   return <div className={s.page} ref={page} data-site-motion-ignore="true" data-footer-surface="light">
     <SEO {...commercializationSeo} />
-    <a className={s.skip} href="#cfe-main">Skip to content</a>
     <motion.div className={s.scrollProgress} style={{ scaleX: reducedMotion ? scrollYProgress : progress }} aria-hidden="true"/>
     <main id="cfe-main">
       <section className={s.hero}>
@@ -139,9 +138,9 @@ export default function Commercialization() {
           ['PROCESS','High-pressure flow','Use compressed gas to generate intense shear.'],
           ['OUTPUT','Exfoliated 2D material','Thinner sheets for application testing and qualification.'],
         ].map(([label,title,text],i)=><ScrollFade root={page} as="li" stagger={i} key={label}><motion.button aria-pressed={processStage===i} onClick={()=>setProcessStage(i)} whileHover={reducedMotion?{}:{y:-3}} whileTap={{scale:0.99}}><span>0{i+1} / {label}</span><h3>{title}</h3><p>{text}</p></motion.button></ScrollFade>)}</ol>
-        <div className={s.tableWrap}>
+        <div className={s.tableWrap} role="region" aria-labelledby="exfoliation-comparison" tabIndex={0}>
           <table className={s.comparisonTable}>
-            <caption>Comparison of conventional batch exfoliation and the CFE continuous scale-up pathway</caption>
+            <caption id="exfoliation-comparison">Comparison of conventional batch exfoliation and the CFE continuous scale-up pathway</caption>
             <thead>
               <tr>
                 <th scope="col">Dimension</th>
@@ -185,9 +184,9 @@ export default function Commercialization() {
           <ScrollFade root={page} as="article"><img src={`${assets}graphite-market.webp`} srcSet={`${assets}graphite-market-400.webp 400w, ${assets}graphite-market-800.webp 800w, ${assets}graphite-market.webp 1536w`} sizes="(max-width: 640px) calc(100vw - 48px), 45vw" alt="Layered graphite specimens with a mineral processing facility in the background" loading="lazy" decoding="async" width="1536" height="1024"/><div><span className={s.marketLabel}>GRAPHITE &amp; MINING</span><h3>Move up the <br/>materials value chain.</h3><p>Help producers turn layered feedstock into higher-value 2D materials through a gas-driven process.</p><dl><dt>Candidate business model</dt><dd>Licensing and advisory</dd><dt>What needs validation</dt><dd>Feedstock compatibility, process economics, throughput, and integration.</dd></dl></div></ScrollFade>
           <ScrollFade root={page} as="article"><img src={`${assets}concrete-market.webp`} srcSet={`${assets}concrete-market-400.webp 400w, ${assets}concrete-market-800.webp 800w, ${assets}concrete-market.webp 1536w`} sizes="(max-width: 640px) calc(100vw - 48px), 45vw" alt="Concrete test cubes and a core sample in front of a batching plant and aggregate bins" loading="lazy" decoding="async" width="1536" height="1024"/><div><span className={s.marketLabel}>CONCRETE &amp; RELATED ADDITIVES</span><h3>Match the material <br/>to the application.</h3><p>Supply consistent additives for strength, durability, or lower cement use. These applications may not require perfect monolayers.</p><dl><dt>Candidate business model</dt><dd>Direct sales of 2D materials</dd><dt>What needs validation</dt><dd>Customer specifications, dispersion, dosage, performance, and price.</dd></dl></div></ScrollFade>
         </div>
-        <div className={s.tableWrap}>
+        <div className={s.tableWrap} role="region" aria-labelledby="markets-comparison" tabIndex={0}>
           <table className={s.comparisonTable}>
-            <caption>Candidate entry markets and business models identified across 40+ customer discovery interviews</caption>
+            <caption id="markets-comparison">Candidate entry markets and business models identified across 40+ customer discovery interviews</caption>
             <thead>
               <tr>
                 <th scope="col">Market route</th>

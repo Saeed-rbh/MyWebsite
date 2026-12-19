@@ -1,22 +1,28 @@
-import React, { lazy, Suspense, useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
+import CarbonLayers from './CarbonLayers';
+import ErrorBoundary from '../../components/ErrorBoundary/ErrorBoundary';
 import styles from './GrapheneArticle.module.css';
 
-const Explorer = lazy(() => import('./GrapheneExplorer'));
 const views = [['perspective', 'Angle'], ['top', 'Top view'], ['edge', 'Side view']];
 
-class ModelBoundary extends React.Component {
-  state = { failed: false };
-  static getDerivedStateFromError() { return { failed: true }; }
-  componentDidCatch() { this.props.onUnavailable(); }
-  render() { return this.state.failed ? null : this.props.children; }
+function supportsWebGL() {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    gl?.getExtension('WEBGL_lose_context')?.loseContext();
+    return Boolean(gl);
+  } catch {
+    return false;
+  }
 }
 
 export default function GrapheneLab({ scrollRoot }) {
   const sectionRef = React.useRef(null);
   const [mounted, setMounted] = useState(false);
   const [status, setStatus] = useState('loading');
-  const [attempt, setAttempt] = useState(0);
+  const [module, setModule] = useState(null);
+  const Explorer = module?.default;
+  const diagram = status === 'unsupported' || status === 'unavailable';
   const [single, setSingle] = useState(false);
   const [separation, setSeparation] = useState(0.45);
   const [view, setView] = useState({ name: 'perspective' });
@@ -38,26 +44,61 @@ export default function GrapheneLab({ scrollRoot }) {
     return () => observer.disconnect();
   }, [scrollRoot]);
 
+  useEffect(() => {
+    if (!mounted) return;
+    if (!supportsWebGL()) {
+      setStatus('unsupported');
+      return;
+    }
+    let current = true;
+    import('./GrapheneExplorer').then(
+      loaded => { if (current) setModule(loaded); },
+      () => { if (current) onUnavailable(); },
+    );
+    return () => { current = false; };
+  }, [mounted, onUnavailable]);
+
+  function retry() {
+    if (!module) {
+      // A failed module URL can remain cached until the next page load.
+      window.history.replaceState(window.history.state, '', '#graphene-explorer');
+      window.location.reload();
+      return;
+    }
+    module.clearModelCache();
+    setStatus('loading');
+  }
+
   return <section ref={sectionRef} id="graphene-explorer" className={styles.experience} aria-labelledby="explorer-title">
     <header className={styles.explorerHeading} data-graphene-reveal="0">
       <div><span className={styles.eyebrow}>Explore the structure</span><h2 id="explorer-title">From graphite to <span className={styles.textAccent}>graphene.</span></h2></div>
-      <span className={styles.labBadge}>Interactive 3D</span>
+      <span className={styles.labBadge}>{diagram ? 'Layer diagram' : 'Interactive 3D'}</span>
     </header>
     <div className={styles.lab}>
       <div className={styles.labStage}>
         <div className={styles.viewport} data-interactive={status === 'ready'} role="group" aria-label="Carbon structure explorer" aria-busy={mounted && status === 'loading'}>
-          {mounted && status !== 'ready' && <div className={styles.labPlaceholder} role="status">
-            {status === 'loading' ? <><span className={styles.labLoader} aria-hidden="true" /><p>Loading the structure…</p></> : <><p>The 3D model could not load.</p><button type="button" onClick={() => { setAttempt(value => value + 1); setStatus('loading'); }}>Try again</button></>}
+          {mounted && status === 'loading' && <div className={styles.labPlaceholder} role="status">
+            <span className={styles.labLoader} aria-hidden="true" /><p>Loading the structure…</p>
           </div>}
-          {mounted && status !== 'unavailable' && <ModelBoundary key={attempt} onUnavailable={onUnavailable}>
-            <Suspense fallback={null}><Explorer separation={separation} single={single} view={view} onReady={onReady} onUnavailable={onUnavailable} onOrbitStart={onOrbitStart} /></Suspense>
-          </ModelBoundary>}
+          {diagram && <CarbonLayers separation={separation} single={single} />}
+          {Explorer && !diagram && <ErrorBoundary fallback={null} onError={onUnavailable}>
+            <Explorer separation={separation} single={single} view={view} onReady={onReady} onUnavailable={onUnavailable} onOrbitStart={onOrbitStart} />
+          </ErrorBoundary>}
         </div>
         <div className={styles.labToolbar}>
-          <span className={styles.labHint}>Drag to rotate</span>
-          <div className={styles.labViews} role="group" aria-label="Viewing angle">
-            {views.map(([name, label]) => <button key={name} type="button" aria-pressed={view.name === name} onClick={() => setView({ name })}>{label}</button>)}
-          </div>
+          {diagram ? <>
+            <span className={styles.labStatus} role="status">
+              {status === 'unsupported' ? 'Showing a diagram because WebGL 2 is unavailable.' : 'The 3D model could not load. Showing a diagram.'}
+            </span>
+            {status === 'unavailable' && <div className={styles.labViews}>
+              <button type="button" onClick={retry}>{module ? 'Try again' : 'Reload page'}</button>
+            </div>}
+          </> : <>
+            <span className={styles.labHint}>Drag to rotate</span>
+            <div className={styles.labViews} role="group" aria-label="Viewing angle">
+              {views.map(([name, label]) => <button key={name} type="button" aria-pressed={view.name === name} onClick={() => setView({ name })}>{label}</button>)}
+            </div>
+          </>}
         </div>
       </div>
       <div className={styles.labControls}>

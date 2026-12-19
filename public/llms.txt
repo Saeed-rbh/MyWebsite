@@ -5,6 +5,7 @@
 - Canonical site: https://www.saeedarabha.com
 - Sitemap: https://www.saeedarabha.com/sitemap.xml
 - Resume (PDF): https://www.saeedarabha.com/materials-rd-resume.pdf
+- Academic CV (PDF): https://www.saeedarabha.com/academic-cv.pdf
 - LinkedIn: https://www.linkedin.com/in/saeedarabha/
 - Google Scholar: https://scholar.google.com/citations?user=mroBfIwAAAAJ&hl=en
 - ORCID: https://orcid.org/0000-0002-6183-5066

@@ -139,7 +139,7 @@
 .previewExpanded .previewCaption { height: auto; min-height: 58px; padding: 14px 24px; box-sizing: border-box; font: 400 27px/1.2 'DM Serif Display', serif; }
 .previewDescription { padding: 0 24px 24px; color: #ded3ca; font: 400 14px/1.75 Poppins, sans-serif; }
 .previewDescription p { margin: 0 0 16px; }
-.previewDescription h3 { margin: 22px 0 8px; color: #edc7af; font: 400 21px/1.3 'DM Serif Display', serif; }
+.previewDescription h2 { margin: 22px 0 8px; color: #edc7af; font: 400 21px/1.3 'DM Serif Display', serif; }
 .previewLead { color: #faf9f1; }
 .previewEvidence { color: #d49d81; font-size: 12px; }
 .previewClose { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; padding: 0; border: 1px solid #d49d81; border-radius: 50%; background: #211c19; color: #faf9f1; font: 24px/1 sans-serif; cursor: pointer; }

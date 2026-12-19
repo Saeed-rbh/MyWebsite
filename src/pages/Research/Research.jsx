@@ -327,16 +327,6 @@ export default function Graphene() {
   useSoftScroll(pageRef);
   const [activeChapter, setActiveChapter] = useState(storyStops[0].id);
   useEffect(() => {
-    // The article mounts after the route module, so native initial hash scrolling can miss it.
-    const alignHash = () => {
-      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-      if (target && pageRef.current?.contains(target)) target.scrollIntoView({ block: 'start', behavior: 'instant' });
-    };
-    const frame = requestAnimationFrame(alignHash);
-    window.addEventListener('hashchange', alignHash);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('hashchange', alignHash); };
-  }, []);
-  useEffect(() => {
     const page = pageRef.current;
     let frame;
     const update = () => {
@@ -359,7 +349,7 @@ export default function Graphene() {
     const page = pageRef.current;
     const target = document.getElementById(id);
     if (target) page.scrollTo({ top: page.scrollTop + target.getBoundingClientRect().top - page.getBoundingClientRect().top - 150, behavior: 'instant' });
-    window.history.replaceState(null, '', `#${id}`);
+    window.history.replaceState(window.history.state, '', `#${id}`);
     setActiveChapter(id);
   };
   const transmission = 100 * Math.pow(0.977, opticalLayers);
@@ -419,7 +409,13 @@ export default function Graphene() {
                     <linearGradient id="graphene-sheet-surface" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#342c24"/><stop offset=".5" stopColor="#171816"/><stop offset="1" stopColor="#352b21"/></linearGradient>
                     <pattern id="graphene-honeycomb" width="18" height="10.392" patternUnits="userSpaceOnUse"><path d="M0 5.196 3 0H9L12 5.196 9 10.392H3ZM12 5.196H18" fill="none" stroke="#d1ae84" strokeWidth=".7" strokeOpacity=".6"/><circle cx="3" cy="0" r=".9" fill="#e1c198"/><circle cx="12" cy="5.196" r=".9" fill="#e1c198"/></pattern>
                     <filter id="graphene-beam-glow" x="-15%" y="-100%" width="130%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
-                    <filter id="graphene-ray-glow" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="1.6"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                    <filter id="graphene-ray-glow" x="-10%" y="-200%" width="120%" height="500%">
+                      <feGaussianBlur stdDeviation="1.6" />
+                      <feMerge>
+                        <feMergeNode />
+                        <feMergeNode {...{ in: 'SourceGraphic' }} />
+                      </feMerge>
+                    </filter>
                   </defs>
                   <rect x="24" y="68" width={280 - 24} height="64" fill="url(#graphene-light-in)" opacity=".6" filter="url(#graphene-beam-glow)"/>
                   {[0,1,2,3,4,5,6].map(ray => <g key={ray}>
@@ -468,9 +464,9 @@ export default function Graphene() {
         </React.Fragment>)}
       </article>
       <BeyondGraphene />
-      <section id="graphene-takeaways" className={styles.recap} aria-labelledby="recap-title"><span className={styles.eyebrow}>What to take with you</span><h2 id="recap-title">Back to the pencil.<br />Now we <span className={styles.headingAccent}>see it differently.</span></h2><p>What looked like an ordinary solid held a structure worth following. The journey from graphite to a useful material connects three decisions.</p><ol>{article.takeaways.map((text, index) => <ScrollFade as="li" key={text} stagger={index}>{text}</ScrollFade>)}</ol><a href="#graphene-explorer">Revisit the 3D model ↑</a><div className={styles.relatedLinks} aria-label="Related guides and case studies"><Link to="/R&D-Portfolio">Explore my R&amp;D portfolio ↗</Link><Link to="/metrology">Explore 2D materials metrology ↗</Link><Link to="/venture">Explore CFE commercialization case ↗</Link><Link to="/simulate-atoms">Explore atomistic simulation ↗</Link><Link to="/nanofluids">Explore nanofluids &amp; heat transfer ↗</Link><Link to="/journal/">Read all journal stories ↗</Link></div></section>
+      <section id="graphene-takeaways" className={styles.recap} aria-labelledby="recap-title"><span className={styles.eyebrow}>What to take with you</span><h2 id="recap-title">Back to the pencil.<br />Now we <span className={styles.headingAccent}>see it differently.</span></h2><p>What looked like an ordinary solid held a structure worth following. The journey from graphite to a useful material connects three decisions.</p><ol>{article.takeaways.map((text, index) => <ScrollFade as="li" key={text} stagger={index}>{text}</ScrollFade>)}</ol><a href="#graphene-explorer">Revisit the 3D model ↑</a><div className={styles.relatedLinks} aria-label="Related guides and case studies"><Link to="/R&amp;D-Portfolio">Explore my R&amp;D portfolio ↗</Link><Link to="/metrology">Explore 2D materials metrology ↗</Link><Link to="/venture">Explore CFE commercialization case ↗</Link><Link to="/simulate-atoms">Explore atomistic simulation ↗</Link><Link to="/nanofluids">Explore nanofluids &amp; heat transfer ↗</Link><Link to="/journal/">Read all journal stories ↗</Link></div></section>
       <section className={styles.faq} aria-labelledby="faq-title"><span className={styles.eyebrow}>Questions worth asking</span><h2 id="faq-title">Common questions about graphene</h2>{article.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer} <Source index={item.source} /></p></details>)}</section>
-      <section className={styles.sources} aria-labelledby="sources-title"><h2 id="sources-title">Sources & further reading</h2><ol>{article.sources.map((source, index) => <li id={`reference-${index + 1}`} tabIndex={-1} key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a> <BackToText number={index + 1} /></li>)}</ol></section>
+      <section className={styles.sources} aria-labelledby="sources-title"><h2 id="sources-title">Sources &amp; further reading</h2><ol>{article.sources.map((source, index) => <li id={`reference-${index + 1}`} tabIndex={-1} key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a> <BackToText number={index + 1} /></li>)}</ol></section>
     </main>
   </div></ScrollRoot.Provider>;
 }

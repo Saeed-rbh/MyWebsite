@@ -2,8 +2,8 @@ import { isOpticalStudy, opticalSensor } from "../../data/opticalSensor.mjs";
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { researchProfile } from "../../data/homeResume.mjs";
 import { useDispatch, useSelector } from "react-redux";
-import { useSpring, animated, easings } from "react-spring";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useSpring, animated } from "react-spring";
+import { NavLink, useNavigate } from "react-router-dom";
 
 import { updateMenu, updateCurrentPage } from "../../actions/Actions";
 import Logo from "./Logo";
@@ -19,42 +19,9 @@ const headerGuides = [
   { path: opticalSensor.path, label: opticalSensor.menuLabel },
 ];
 
-const useScrollOpacity = (isResumeClicked) => {
-  const [scrollOpacity, setScrollOpacity] = useState(false);
-
-  useEffect(() => {
-    if (isResumeClicked && window.location.pathname.toLowerCase() === "/academiccv") {
-      const scrollableDiv = document.getElementById("AcademicCV-M");
-      if (!scrollableDiv) return undefined;
-
-      const handleScroll = () => {
-        const scrollPosition = scrollableDiv.scrollTop;
-        const maxScroll = scrollableDiv.scrollHeight - scrollableDiv.clientHeight;
-        setScrollOpacity(scrollPosition / maxScroll + 1 > 0.1);
-      };
-
-      scrollableDiv.addEventListener("scroll", handleScroll, { passive: true });
-      return () => scrollableDiv.removeEventListener("scroll", handleScroll);
-    }
-    return undefined;
-  }, [isResumeClicked]);
-
-  return scrollOpacity;
-};
-
-const Header = () => {
+const Header = ({ normalizedPath }) => {
   const dispatch = useDispatch();
-  const location = useLocation();
-  const normalizedPath = (() => {
-    try {
-      return decodeURIComponent(location.pathname).toLowerCase();
-    } catch {
-      return location.pathname.toLowerCase();
-    }
-  })();
-
   const { isMenuOpen } = useSelector((state) => state.ui);
-  const { stages } = useSelector((state) => state.data);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
@@ -65,17 +32,10 @@ const Header = () => {
     return () => preference.removeEventListener("change", updateMotion);
   }, []);
 
-  const [isResumeClicked, setIsResumeClicked] = useState(normalizedPath !== "/");
-
-  useEffect(() => {
-    setIsResumeClicked(normalizedPath !== "/");
-  }, [normalizedPath]);
-
   const handleButtonClick = useCallback(
     (value) => dispatch(updateMenu(value)),
     [dispatch]
   );
-  const scrollOpacity = useScrollOpacity(isResumeClicked);
   const MainRef = useRef(null);
   const MainStyle = useHoverMoveEffect(MainRef, 50, 0.2);
 
@@ -221,22 +181,6 @@ const Header = () => {
     "6": "My Focus",
   };
 
-  const contactInfoAnimation1 = useSpring({
-    transform: `translate3d(0px,${isMenuOpen ? (stages[1] ? 0 : 10) : stages[1] ? -20 : 0}px,0)`,
-    backgroundColor: isResumeClicked && scrollOpacity ? "rgba(0, 0, 0, 1)" : "rgba(0, 0, 0, 0)",
-    easing: easings.easeOutCubic,
-    config: { duration: 500, delay: 5 },
-    immediate: reducedMotion,
-  });
-
-  const contactInfoAnimation3 = useSpring({
-    opacity: "1",
-    transform: `translate3d(${isResumeClicked ? 55 : 0}px,${stages[1] ? (isMenuOpen ? -5 : -25) : isMenuOpen ? 15 : 0}px,0)`,
-    config: { duration: 500 },
-    delay: 5,
-    immediate: reducedMotion,
-  });
-
   const navigate = useNavigate();
 
   const handleHomeClick = () => {
@@ -255,20 +199,16 @@ const Header = () => {
       return activeSection && sectionLabels[activeSection] ? sectionLabels[activeSection] : "R&D Journey";
     }
     if (path === "/academiccv") return researchProfile.label;
-    if (path.replace(/\/$/, "") === "/venture") return "Venture";
+    if (path === "/venture") return "Venture";
     if (isOpticalStudy(path)) return opticalSensor.menuLabel;
     if (path === "/journal" || path.startsWith("/journal/")) return "Journal";
     if (path === "/simulate-atoms") return "Atomic simulation";
-    if (path === "/graphene") return "Graphene";
-    if (path.replace(/\/$/, "") === "/privacy") return "Privacy";
-
-    const formatted = normalizedPath.replace(/^\//, "").replace(/-/g, " ");
-    if (!formatted) return null;
-    return formatted.replace(/\b\w/g, (l) => l.toUpperCase());
+    if (path === "/privacy") return "Privacy";
+    // A long unknown URL must never push the navigation button off screen.
+    return headerGuides.find(guide => guide.path.toLowerCase() === path)?.label || "Page not found";
   };
 
   const currentLabel = getPageTitle();
-  const isHomePage = location.pathname === "/";
 
   const containerAnimation = useSpring({
     opacity: 1,
@@ -283,25 +223,36 @@ const Header = () => {
       style={containerAnimation}
       className={`HomePage-M-T-H HomeLandingHeader${isMenuOpen ? " NavigationOpen" : ""}`}
     >
-      <animated.div style={contactInfoAnimation1} className="MainHeader" />
-
-      <animated.div className="HomePage-M-T-L" inert={isMenuOpen ? true : undefined}>
-        <animated.div style={contactInfoAnimation3}>
-          <animated.div ref={MainRef} style={MainStyle} className="header-identity">
-            <button type="button" onClick={handleHomeClick}>
-              <Logo className="Logo" size="26" />
-              <p>Saeed</p>
-              <b>Arabha</b>
-            </button>
-            {!isHomePage && currentLabel && (
-              <span className="header-section-label" aria-label={`Current section: ${currentLabel}`}>
-                <span className="header-section-divider" aria-hidden="true">·</span>
-                <span>{currentLabel}</span>
-              </span>
-            )}
-          </animated.div>
+      {!isMenuOpen && (
+        <a
+          className="header-skip"
+          href="#portfolio-content"
+          onClick={event => {
+            const content = document.getElementById("portfolio-content");
+            if (content) {
+              event.preventDefault();
+              content.focus();
+            }
+          }}
+        >
+          Skip to content
+        </a>
+      )}
+      <div className="HomePage-M-T-L" inert={isMenuOpen ? true : undefined}>
+        <animated.div ref={MainRef} style={MainStyle} className="header-identity">
+          <button type="button" onClick={handleHomeClick}>
+            <Logo className="Logo" size="26" />
+            <p>Saeed</p>
+            <b>Arabha</b>
+          </button>
+          {currentLabel && (
+            <span className="header-section-label" aria-label={`Current section: ${currentLabel}`}>
+              <span className="header-section-divider" aria-hidden="true">·</span>
+              <span>{currentLabel}</span>
+            </span>
+          )}
         </animated.div>
-      </animated.div>
+      </div>
 
       <div className="header-right-cluster">
         <nav

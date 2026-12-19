@@ -7,8 +7,6 @@
 .page em { color: var(--blue); font-style: normal; }
 .page section[id] { scroll-margin-top: 65px; }
 .page a:focus-visible, .page button:focus-visible, .page [tabindex]:focus-visible, .marketContext summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 5px; }
-.skip { position: absolute; top: -100px; left: 20px; z-index: 10; background: white; padding: 16px; }
-.skip:focus { top: 10px; }
 .scrollProgress { position: sticky; top: 0; z-index: 8; height: 2px; margin-bottom: -2px; background: var(--blue); transform-origin: left center; }
 .eyebrow { color: var(--blue); font: 400 9px/1.7 Rubik, sans-serif; margin-bottom: 24px !important; }
 .textLink { display: inline-flex; align-items: center; gap: 28px; color: var(--blue) !important; padding: 14px 0; }

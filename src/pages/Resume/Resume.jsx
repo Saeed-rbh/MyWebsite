@@ -8,7 +8,7 @@ import {
   TbLayoutDashboard, TbSchool,
 } from "react-icons/tb";
 import { updateCurrentPage } from "../../actions/Actions";
-import { academicCV, publications } from "../../data/academicCV";
+import { sections, publications } from "virtual:academic-profile";
 import {
   cvResearch, depositionExample, processExample, profileHeading, profileIntro,
   profileToolGroups, selectedPapers, surfaceExample,
@@ -79,28 +79,13 @@ function TabPanel({ label, index, isActive, hash, children }) {
       aria-hidden={!isActive ? true : undefined}
       inert={!isActive ? true : undefined}
       tabIndex={isActive ? 0 : -1}
-      className={`${s.tabPanel} tab-panel ${isActive ? s.tabPanelActive : s.tabPanelHidden}`}
+      className={`tab-panel ${isActive ? s.tabPanelActive : s.tabPanelHidden}`}
     >
       <div ref={content} className={s.panelContent}>
         {children}
       </div>
     </div>
   );
-}
-
-function saveBlob(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.style.display = "none";
-  document.body.appendChild(link);
-  try {
-    link.click();
-  } finally {
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
 }
 
 export default function Resume() {
@@ -129,21 +114,8 @@ export default function Resume() {
     if (label === active && !projectTabs.has(hash) && location.hash !== "#academic-record") return;
     navigate({ pathname: location.pathname, search: location.search, hash: label.toLowerCase().replaceAll(" ", "-") });
   }
-  const [downloadState, setDownloadState] = useState("idle");
-  const list = name => academicCV.find(item => item.name === name)?.list ?? [];
+  const list = name => sections[name] ?? [];
   useEffect(() => { dispatch(updateCurrentPage("/AcademicCV")); }, [dispatch]);
-
-  async function downloadCV() {
-    setDownloadState("loading");
-    try {
-      const [{ pdf }, { default: Document }] = await Promise.all([
-        import("@react-pdf/renderer"), import("./PDF/ResumePDF"),
-      ]);
-      const blob = await pdf(<Document cvData={academicCV} />).toBlob();
-      saveBlob(blob, "Saeed_Arabha_CV.pdf");
-      setDownloadState("idle");
-    } catch { setDownloadState("error"); }
-  }
 
   function navigateTabs(event, index) {
     let next;
@@ -179,9 +151,8 @@ export default function Resume() {
           </div>
           <div className={s.contact}>
             <a className={s.primary} href="/materials-rd-resume.pdf" download>Download résumé <TbDownload aria-hidden="true" /></a>
-            <button type="button" onClick={downloadCV} disabled={downloadState === "loading"}>{downloadState === "loading" ? "Preparing PDF…" : "Academic CV (PDF)"} <TbDownload aria-hidden="true" /></button>
+            <a href="/academic-cv.pdf" download="Saeed_Arabha_CV.pdf">Academic CV (PDF) <TbDownload aria-hidden="true" /></a>
             <a className={s.email} href="mailto:saeedarabha@outlook.com">Email me</a>
-            {downloadState === "error" && <p role="status">Download failed. Please try again.</p>}
           </div>
           <nav className={s.profileLinks} aria-label="Academic and research profiles">
             <a href="https://scholar.google.com/citations?user=mroBfIwAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>

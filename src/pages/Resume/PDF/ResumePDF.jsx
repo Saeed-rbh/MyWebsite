@@ -1,5 +1,6 @@
 import { cvResearch } from '../../../data/cvResearch.mjs';
 import React from 'react';
+import { siteUrl } from '../../../data/siteSeo.mjs';
 import { Page, Text, View, Document, StyleSheet, Link } from '@react-pdf/renderer';
 
 // Professional Academic CV Styles
@@ -10,7 +11,7 @@ const styles = StyleSheet.create({
         paddingBottom: 40,
         fontFamily: 'Helvetica',
         fontSize: 10,
-        lineHeight: 1.42,
+        lineHeight: 1.38,
         color: '#1a1a1a',
     },
     // Header Section
@@ -93,13 +94,13 @@ const styles = StyleSheet.create({
     },
     // Publications
     publication: {
-        marginBottom: 6,
+        marginBottom: 4,
         paddingLeft: 12,
     },
     publicationText: {
         fontSize: 9,
         color: '#333',
-        textAlign: 'justify',
+        textAlign: 'left',
     },
     pubAuthors: {
         fontFamily: 'Helvetica',
@@ -118,11 +119,11 @@ const styles = StyleSheet.create({
     },
     skillRow: {
         flexDirection: 'row',
-        marginBottom: 4,
+        marginBottom: 3,
         width: '100%',
     },
     skillCategory: {
-        width: 85,
+        width: 130,
         fontSize: 9,
         fontFamily: 'Helvetica-Bold',
         color: '#333',
@@ -178,7 +179,7 @@ const ResumePDF = ({ cvData }) => {
     const awards = getSection('Awards')?.list || [];
 
     return (
-        <Document>
+        <Document title="Saeed Arabha | Academic CV" author="Saeed Arabha" language="en">
             <Page size="A4" style={styles.page}>
 
                 {/* Header */}
@@ -196,12 +197,13 @@ const ResumePDF = ({ cvData }) => {
                 </View>
 
                 <View style={styles.section}>
-                    <SectionHeader title="Materials R&D | Selected research results" />
+                    <SectionHeader title="Materials R&amp;D | Selected research results" />
                     {cvResearch.map(item => (
                         <View key={item.title} style={styles.entryContainer} wrap={false}>
-                            <Text style={styles.entryTitle}>{item.title}</Text>
+                            {/* Built-in Helvetica cannot encode subscript numerals. */}
+                            <Text style={styles.entryTitle}>{item.title.replaceAll('₂', '2')}</Text>
                             <Text style={styles.entryDetail}>{item.text}</Text>
-                            {item.url && <Link src={item.url} style={styles.entryDetail}>{item.source}</Link>}
+                            {item.url && <Link src={new URL(item.url, siteUrl).href} style={styles.entryDetail}>{item.source}</Link>}
                         </View>
                     ))}
                 </View>
@@ -247,7 +249,7 @@ const ResumePDF = ({ cvData }) => {
                     <View style={styles.section}>
                         <SectionHeader title="Publications" />
                         {papers.map((paper, index) => (
-                            <View key={index} style={styles.publication}>
+                            <View key={index} style={styles.publication} wrap={false}>
                                 <Text style={styles.publicationText}>
                                     <Text style={styles.pubAuthors}>
                                         {`${index + 1}. `}
@@ -270,10 +272,10 @@ const ResumePDF = ({ cvData }) => {
 
                 {/* Skills */}
                 {skills.length > 0 && (
-                    <View style={styles.section}>
+                    <View style={styles.section} wrap={false}>
                         <SectionHeader title="Technical Skills" />
                         {skills.map((cat, index) => (
-                            <View key={index} style={styles.skillRow}>
+                            <View key={index} style={styles.skillRow} wrap={false}>
                                 <Text style={styles.skillCategory}>{cat.Title}:</Text>
                                 <Text style={styles.skillList}>
                                     {cat.skill ? cat.skill.map(s => s[0]).join(', ') : ''}
@@ -316,7 +318,7 @@ const ResumePDF = ({ cvData }) => {
                             <View key={index} style={styles.bulletItem} wrap={false}>
                                 <Text style={styles.bullet}>•</Text>
                                 <Text style={styles.bulletText}>
-                                    {conf.Type ? `${conf.Type}: "${conf.Title}" at ${conf.Location}, ${conf.Year}.` : (conf.Conference || conf.Explanation)}
+                                    {conf.Type ? `${conf.Type}: ${conf.Title} at ${conf.Location.trim()}, ${conf.Year}.` : (conf.Conference || conf.Explanation)}
                                 </Text>
                             </View>
                         ))}

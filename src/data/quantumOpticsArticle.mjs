@@ -19,7 +19,7 @@ export const viewer = `<div class="lightbox-panel" id="lightboxPanel">
     <div class="lightbox-bar">
       <span class="lightbox-title" id="lightboxTitle">Simulation Plate</span>
       <div class="lightbox-actions">
-        <div id="lightboxPlateTabs" class="utabs" role="tablist"></div>
+        <div id="lightboxPlateTabs" class="utabs" role="group" aria-label="Source plots"></div>
         <button type="button" class="text-action" id="lightboxThemeBtn" style="padding:0">Dark Invert</button>
         <button type="button" class="text-action" id="lightboxCloseBtn" style="padding:0">Close &times;</button>
       </div>
@@ -51,10 +51,10 @@ export const chapters = [
       `<div class="bench-title"><span class="diamond"></span>Explore the proposed optical bench</div>`,
       `<div class="stage-block hero-stage" data-stage-widget data-default="pbr_qpu">
          <div class="stage-bar">
-           <div class="utabs" role="tablist">
-             <button type="button" class="utab active" role="tab" aria-selected="true" data-tab="pbr_qpu">Optical bench</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-tab="pbr_macro">Strip &amp; wiring</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-tab="pbr_glow">Heater pattern</button>
+           <div class="utabs" role="group" aria-label="Optical bench views">
+             <button type="button" class="utab active" aria-pressed="true" data-tab="pbr_qpu">Optical bench</button>
+             <button type="button" class="utab" aria-pressed="false" data-tab="pbr_macro">Strip &amp; wiring</button>
+             <button type="button" class="utab" aria-pressed="false" data-tab="pbr_glow">Heater pattern</button>
            </div>
            <button type="button" class="text-action" data-expand>Expand &#8599;</button>
          </div>
@@ -77,10 +77,10 @@ export const chapters = [
     blocks: [
       `<div class="stage-block">
          <div class="stage-bar">
-           <div class="utabs" role="tablist">
-             <button type="button" class="utab active" role="tab" aria-selected="true" data-tilt-preset="0.046">With feedback (0.046 mrad)</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-tilt-preset="0.057">Target (0.057 mrad)</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-tilt-preset="0.338">Uncontrolled (0.338)</button>
+           <div class="utabs" role="group" aria-label="Mirror tilt presets">
+             <button type="button" class="utab active" aria-pressed="true" data-tilt-preset="0.046">With feedback (0.046 mrad)</button>
+             <button type="button" class="utab" aria-pressed="false" data-tilt-preset="0.057">Target (0.057 mrad)</button>
+             <button type="button" class="utab" aria-pressed="false" data-tilt-preset="0.338">Uncontrolled (0.338)</button>
            </div>
            <span class="stage-title-only">2&theta; OPTICAL LEVER</span>
          </div>
@@ -121,9 +121,9 @@ export const chapters = [
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="cut_lig" data-callback="drawBimorph" data-sim-cap="Interactive Timoshenko thickness sweep and dual-zone walk-off cancellation around a pre-warmed bias.">
          <div class="stage-bar">
-           <div class="utabs" role="tablist">
-             <button type="button" class="utab active" role="tab" aria-selected="true" data-tab="cut_lig">3D Bimorph Stack</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-tab="__sim__">Interactive Thickness &amp; Tilt</button>
+           <div class="utabs" role="group" aria-label="Bimorph views">
+             <button type="button" class="utab active" aria-pressed="true" data-tab="cut_lig">3D Bimorph Stack</button>
+             <button type="button" class="utab" aria-pressed="false" data-tab="__sim__">Interactive Thickness &amp; Tilt</button>
            </div>
            <button type="button" class="text-action" data-expand>Expand &#8599;</button>
          </div>
@@ -136,9 +136,9 @@ export const chapters = [
                <div class="slider-meta"><span>Silicone Thickness t_PDMS</span><strong id="pdmsVal">300 &mu;m</strong></div>
                <input type="range" class="copper-range" id="pdmsSlider" min="50" max="600" step="10" value="300" aria-label="Silicone thickness in micrometers">
              </div>
-             <div class="utabs" role="tablist" style="border-bottom:1px solid var(--line);">
-               <button type="button" class="utab" role="tab" aria-selected="false" id="btnModeSingle">Single heater</button>
-               <button type="button" class="utab active" role="tab" aria-selected="true" id="btnModeSplit">Two heaters</button>
+             <div class="utabs" role="group" aria-label="Heater arrangement" style="border-bottom:1px solid var(--line);">
+               <button type="button" class="utab" aria-pressed="false" id="btnModeSingle">Single heater</button>
+               <button type="button" class="utab active" aria-pressed="true" id="btnModeSplit">Two heaters</button>
              </div>
            </div>
            <canvas id="canvasBimorph"></canvas>
@@ -220,10 +220,10 @@ export const chapters = [
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="cut_knife" data-sim-cap="Interactive convection visualizer comparing gravity sag and warm plume bleed across three orientations.">
          <div class="stage-bar">
-           <div class="utabs" role="tablist">
-             <button type="button" class="utab active" role="tab" aria-selected="true" data-tab="cut_knife">3D Knife-Edge</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-tab="r3_vert">3D Vertical Hang</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-tab="__sim__">Live Plume Sim</button>
+           <div class="utabs" role="group" aria-label="Mounting and airflow views">
+             <button type="button" class="utab active" aria-pressed="true" data-tab="cut_knife">3D Knife-Edge</button>
+             <button type="button" class="utab" aria-pressed="false" data-tab="r3_vert">3D Vertical Hang</button>
+             <button type="button" class="utab" aria-pressed="false" data-tab="__sim__">Live Plume Sim</button>
            </div>
            <button type="button" class="text-action" data-expand>Expand &#8599;</button>
          </div>
@@ -232,10 +232,10 @@ export const chapters = [
          </div>
          <div class="stage-viewport sim-pad is-hidden" data-sim>
            <div class="sim-controls">
-             <div class="utabs" role="tablist" id="orientBtns" style="border-bottom:1px solid var(--line);">
-               <button type="button" class="utab" role="tab" aria-selected="false" data-orient="flat">Flat</button>
-               <button type="button" class="utab" role="tab" aria-selected="false" data-orient="vert">Vertical Hang</button>
-               <button type="button" class="utab active" role="tab" aria-selected="true" data-orient="knife">On edge</button>
+             <div class="utabs" role="group" aria-label="Mirror orientation" id="orientBtns" style="border-bottom:1px solid var(--line);">
+               <button type="button" class="utab" aria-pressed="false" data-orient="flat">Flat</button>
+               <button type="button" class="utab" aria-pressed="false" data-orient="vert">Vertical Hang</button>
+               <button type="button" class="utab active" aria-pressed="true" data-orient="knife">On edge</button>
              </div>
            </div>
            <canvas id="canvasPlume"></canvas>
@@ -273,9 +273,9 @@ export const chapters = [
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="pbr_dot" data-sim-cap="Wavefront flattening from 14.91 nm to 1.13 nm (1x1 mm dot) and FR4 collar resonance lift out of sub-8 Hz floor sway.">
          <div class="stage-bar">
-           <div class="utabs" role="tablist">
-             <button type="button" class="utab active" role="tab" aria-selected="true" data-tab="pbr_dot">3D Micro-Dot Zoom</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-tab="__sim__">Wavefront &amp; Resonance</button>
+           <div class="utabs" role="group" aria-label="Mirror surface views">
+             <button type="button" class="utab active" aria-pressed="true" data-tab="pbr_dot">3D Micro-Dot Zoom</button>
+             <button type="button" class="utab" aria-pressed="false" data-tab="__sim__">Wavefront &amp; Resonance</button>
            </div>
            <button type="button" class="text-action" data-expand>Expand &#8599;</button>
          </div>
@@ -332,9 +332,9 @@ export const chapters = [
     blocks: [
       `<div class="stage-block">
          <div class="stage-bar">
-           <div class="utabs" role="tablist">
-             <button type="button" class="utab" role="tab" aria-selected="false" id="btnLoopOpen">Fixed power</button>
-             <button type="button" class="utab active" role="tab" aria-selected="true" id="btnLoopClosed">With feedback</button>
+           <div class="utabs" role="group" aria-label="Mirror drift controls">
+             <button type="button" class="utab" aria-pressed="false" id="btnLoopOpen">Fixed power</button>
+             <button type="button" class="utab active" aria-pressed="true" id="btnLoopClosed">With feedback</button>
              <button type="button" class="utab active" aria-pressed="true" id="btnPreemph">4.3 s Boost: ON</button>
            </div>
            <span class="stage-title-only">60 S TIME-SHARE</span>
@@ -387,11 +387,11 @@ export const chapters = [
     blocks: [
       `<div class="stage-block">
          <div class="stage-bar">
-           <div class="utabs" role="tablist" id="cadTabs">
-             <button type="button" class="utab" role="tab" aria-selected="false" data-cad="Split">Narrow tracks</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-cad="Wide">Wider turns</button>
-             <button type="button" class="utab is-reject" role="tab" aria-selected="false" data-cad="Overlap">Overlap</button>
-             <button type="button" class="utab active" role="tab" aria-selected="true" data-cad="Symmetric">Symmetric</button>
+           <div class="utabs" role="group" aria-label="Laser pattern" id="cadTabs">
+             <button type="button" class="utab" aria-pressed="false" data-cad="Split">Narrow tracks</button>
+             <button type="button" class="utab" aria-pressed="false" data-cad="Wide">Wider turns</button>
+             <button type="button" class="utab is-reject" aria-pressed="false" data-cad="Overlap">Overlap</button>
+             <button type="button" class="utab active" aria-pressed="true" data-cad="Symmetric">Symmetric</button>
            </div>
            <div style="display:flex;align-items:baseline;gap:16px">
              <span class="stage-title-only">LASER PATTERN</span>
@@ -435,9 +435,9 @@ export const chapters = [
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="pbr_gate4b" data-sim-cap="Three changes to reduce environmental effects: tapered silicone fillet, hydrophobic carbon, and cold bend calibration.">
          <div class="stage-bar">
-           <div class="utabs" role="tablist">
-             <button type="button" class="utab active" role="tab" aria-selected="true" data-tab="pbr_gate4b">Cold bend test</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-tab="__sim__">Three Defenses</button>
+           <div class="utabs" role="group" aria-label="Cold bend test views">
+             <button type="button" class="utab active" aria-pressed="true" data-tab="pbr_gate4b">Cold bend test</button>
+             <button type="button" class="utab" aria-pressed="false" data-tab="__sim__">Three Defenses</button>
            </div>
            <button type="button" class="text-action" data-expand>Expand &#8599;</button>
          </div>
@@ -495,9 +495,9 @@ export const chapters = [
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="pbr_macro" data-sim-cap="Five hardware bench fixes spanning 25 C casting, 200 Hz switching, INA849 amplification, 50 mW pre-bias, and 38 AWG S-leads.">
          <div class="stage-bar">
-           <div class="utabs" role="tablist">
-             <button type="button" class="utab active" role="tab" aria-selected="true" data-tab="pbr_macro">3D Wired Strip &amp; PCB</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-tab="__sim__">5 Hardware Closures</button>
+           <div class="utabs" role="group" aria-label="Wiring and fabrication views">
+             <button type="button" class="utab active" aria-pressed="true" data-tab="pbr_macro">3D Wired Strip &amp; PCB</button>
+             <button type="button" class="utab" aria-pressed="false" data-tab="__sim__">5 Hardware Closures</button>
            </div>
            <button type="button" class="text-action" data-expand>Expand &#8599;</button>
          </div>
@@ -628,9 +628,9 @@ export const chapters = [
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="pbr_bench">
          <div class="stage-bar">
-           <div class="utabs" role="tablist">
-             <button type="button" class="utab active" role="tab" aria-selected="true" data-tab="pbr_bench">3D Tabletop Rig (650 nm)</button>
-             <button type="button" class="utab" role="tab" aria-selected="false" data-tab="sch_system">System Schematic (Bench &rarr; quantum processor)</button>
+           <div class="utabs" role="group" aria-label="Experimental setup views">
+             <button type="button" class="utab active" aria-pressed="true" data-tab="pbr_bench">3D Tabletop Rig (650 nm)</button>
+             <button type="button" class="utab" aria-pressed="false" data-tab="sch_system">System Schematic (Bench &rarr; quantum processor)</button>
            </div>
            <button type="button" class="text-action" data-expand>Expand &#8599;</button>
          </div>

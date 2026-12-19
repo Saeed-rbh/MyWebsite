@@ -8,6 +8,10 @@ import * as THREE from 'three';
 const modelUrl = '/grapheneNew1.gltf';
 const cameraViews = { perspective: [7.8, 8, 10], top: [0, 16, 0.01], edge: [0, 0.2, 17] };
 
+export function clearModelCache() {
+  useGLTF.clear(modelUrl);
+}
+
 function Layer({ index, separation, single, reducedMotion }) {
   const { scene: original } = useGLTF(modelUrl);
   const group = useRef();

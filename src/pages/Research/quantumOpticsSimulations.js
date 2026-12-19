@@ -56,7 +56,7 @@ export default function mountSimulations(root) {
     Array.from(lightboxTabs.children).forEach(b => {
       const active = b.dataset.pkey === key;
       b.classList.toggle('active', active);
-      b.setAttribute('aria-selected', active ? 'true' : 'false');
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
   }
   function openLightboxKeys(keys) {
@@ -65,9 +65,8 @@ export default function mountSimulations(root) {
       keys.forEach((k, idx) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.role = 'tab';
         b.className = 'utab' + (idx === 0 ? ' active' : '');
-        b.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+        b.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
         b.dataset.pkey = k;
         b.textContent = k === 'clamp_cad' ? 'Clamp CAD' : ('Plate ' + (idx + 1));
         b.onclick = () => loadLightboxPlate(k);
@@ -303,7 +302,7 @@ export default function mountSimulations(root) {
   listen(tiltSlider, 'input', () => {
     presetBtns.forEach(b => {
       b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
+      b.setAttribute('aria-pressed', 'false');
     });
     drawOptics();
   });
@@ -311,7 +310,7 @@ export default function mountSimulations(root) {
     presetBtns.forEach(x => {
       const act = x === b;
       x.classList.toggle('active', act);
-      x.setAttribute('aria-selected', act ? 'true' : 'false');
+      x.setAttribute('aria-pressed', act ? 'true' : 'false');
     });
     tiltSlider.value = b.dataset.tiltPreset;
     drawOptics();
@@ -466,14 +465,14 @@ export default function mountSimulations(root) {
   listen(pdmsSlider, 'input', drawBimorph);
   listen(btnModeSingle, 'click', () => {
     bimorphMode = 'Single';
-    btnModeSingle.classList.add('active'); btnModeSingle.setAttribute('aria-selected', 'true');
-    btnModeSplit.classList.remove('active'); btnModeSplit.setAttribute('aria-selected', 'false');
+    btnModeSingle.classList.add('active'); btnModeSingle.setAttribute('aria-pressed', 'true');
+    btnModeSplit.classList.remove('active'); btnModeSplit.setAttribute('aria-pressed', 'false');
     drawBimorph();
   });
   listen(btnModeSplit, 'click', () => {
     bimorphMode = 'Split';
-    btnModeSplit.classList.add('active'); btnModeSplit.setAttribute('aria-selected', 'true');
-    btnModeSingle.classList.remove('active'); btnModeSingle.setAttribute('aria-selected', 'false');
+    btnModeSplit.classList.add('active'); btnModeSplit.setAttribute('aria-pressed', 'true');
+    btnModeSingle.classList.remove('active'); btnModeSingle.setAttribute('aria-pressed', 'false');
     drawBimorph();
   });
 
@@ -596,7 +595,7 @@ export default function mountSimulations(root) {
     orientBtns.forEach(b => {
       const act = b === btn;
       b.classList.toggle('active', act);
-      b.setAttribute('aria-selected', act ? 'true' : 'false');
+      b.setAttribute('aria-pressed', act ? 'true' : 'false');
     });
     currentOrient = btn.dataset.orient;
     const d = orientData[currentOrient];
@@ -627,7 +626,7 @@ export default function mountSimulations(root) {
       tabs.forEach(t => {
         const act = t === tab;
         t.classList.toggle('active', act);
-        t.setAttribute('aria-selected', act ? 'true' : 'false');
+        t.setAttribute('aria-pressed', act ? 'true' : 'false');
       });
       const key = tab.dataset.tab;
       if (key === '__sim__' && sim) {
@@ -764,14 +763,14 @@ export default function mountSimulations(root) {
 
   listen(btnLoopOpen, 'click', () => {
     loopMode = 'open';
-    btnLoopOpen.classList.add('active'); btnLoopOpen.setAttribute('aria-selected', 'true');
-    btnLoopClosed.classList.remove('active'); btnLoopClosed.setAttribute('aria-selected', 'false');
+    btnLoopOpen.classList.add('active'); btnLoopOpen.setAttribute('aria-pressed', 'true');
+    btnLoopClosed.classList.remove('active'); btnLoopClosed.setAttribute('aria-pressed', 'false');
     drawCreep();
   });
   listen(btnLoopClosed, 'click', () => {
     loopMode = 'closed';
-    btnLoopClosed.classList.add('active'); btnLoopClosed.setAttribute('aria-selected', 'true');
-    btnLoopOpen.classList.remove('active'); btnLoopOpen.setAttribute('aria-selected', 'false');
+    btnLoopClosed.classList.add('active'); btnLoopClosed.setAttribute('aria-pressed', 'true');
+    btnLoopOpen.classList.remove('active'); btnLoopOpen.setAttribute('aria-pressed', 'false');
     drawCreep();
   });
   listen(btnPreemph, 'click', () => {
@@ -841,7 +840,7 @@ export default function mountSimulations(root) {
     cadBtns.forEach(x => {
       const act = x === b;
       x.classList.toggle('active', act);
-      x.setAttribute('aria-selected', act ? 'true' : 'false');
+      x.setAttribute('aria-pressed', act ? 'true' : 'false');
     });
     renderCad(b.dataset.cad);
   }));

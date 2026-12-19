@@ -1,23 +1,16 @@
 import { rewrite } from '@vercel/functions';
+import { prefersMarkdown } from './src/data/prefersMarkdown.mjs';
 
 export const config = {
-  matcher: [
-    '/',
-    '/venture',
-    '/R&D-Portfolio',
-    '/AcademicCV',
-    '/Graphene',
-    '/metrology',
-    '/nanofluids',
-    '/simulate-atoms',
-    '/journal/:path*',
-  ],
+  // Only page URLs participate. A journal entry can also host images and audio.
+  matcher: ['/((?!api/|_vercel/|.*\\.).*)'],
 };
 
 export default function middleware(request) {
-  const accept = (request.headers.get('accept') || '').toLowerCase();
-  if (accept.includes('text/markdown') || accept.includes('text/x-markdown')) {
-    const url = new URL(request.url);
-    return rewrite(new URL(`/api/markdown?path=${encodeURIComponent(url.pathname)}`, request.url));
-  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') return;
+  if (!prefersMarkdown(request.headers.get('accept'))) return;
+
+  const url = new URL('/api/markdown', request.url);
+  url.searchParams.set('path', new URL(request.url).pathname);
+  return rewrite(url);
 }

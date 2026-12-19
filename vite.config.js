@@ -1,9 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import academicCv from './scripts/academic-cv.jsx';
 
 // https://vitejs.dev/config/
 export default defineConfig({
-    plugins: [react()],
+    plugins: [react(), academicCv()],
     server: {
         port: 3000,
         open: true,
@@ -14,6 +15,9 @@ export default defineConfig({
         rollupOptions: {
             output: {
                 manualChunks(id) {
+                    // Keep the on-demand 3D libraries cacheable across changes to the explorer.
+                    if (id.endsWith('/three/build/three.core.js')) return 'three-core';
+                    if (id.endsWith('/three/build/three.module.js')) return 'three-renderer';
                     if (id.includes('/node_modules/motion/')) return 'framer';
                     if (
                         id.includes('/node_modules/react/') ||
@@ -30,7 +34,6 @@ export default defineConfig({
                         return 'react-vendor';
                     }
                     if (id.includes('/src/data/journalPapers.json')) return 'journal-data';
-                    if (id.includes('/src/data/cvData.json') || id.includes('/src/data/academicCV.js')) return 'cv-data';
                     return undefined;
                 },
             },

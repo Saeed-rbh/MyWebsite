@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import shared from './GrapheneArticle.module.css';
@@ -90,197 +89,6 @@ export function preloadAsset(src) {
   PRELOADED.add(src);
   const img = new Image();
   img.src = src;
-}
-
-export function FigureLightbox({ item, onClose }) {
-  const reduceMotion = useReducedMotion();
-  const [zoom, setZoom] = useState(1);
-  const [pan, setPan] = useState({ x: 0, y: 0 });
-  const [dragging, setDragging] = useState(false);
-  const [panelId, setPanelId] = useState('full');
-  const dragOrigin = useRef({ x: 0, y: 0, px: 0, py: 0 });
-  const closeBtnRef = useRef(null);
-
-  useEffect(() => {
-    if (!item) return undefined;
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
-    setPanelId(item.initialPanel || 'full');
-    const previousFocus = document.activeElement;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    closeBtnRef.current?.focus({ preventScroll: true });
-
-    const onKeyDown = event => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-      if (previousFocus && typeof previousFocus.focus === 'function') {
-        previousFocus.focus({ preventScroll: true });
-      }
-    };
-  }, [item, onClose]);
-
-  if (!item) return null;
-
-  const panels = item.panels || null;
-  const activePanel = panels?.find(p => p.id === panelId) || null;
-  const isCropped = Boolean(activePanel && activePanel.id !== 'full');
-  const [naturalW, naturalH] = item.dimensions || [1200, 800];
-
-  const handlePointerDown = event => {
-    if (zoom <= 1) return;
-    event.currentTarget.setPointerCapture(event.pointerId);
-    setDragging(true);
-    dragOrigin.current = { x: event.clientX, y: event.clientY, px: pan.x, py: pan.y };
-  };
-
-  const handlePointerMove = event => {
-    if (!dragging || zoom <= 1) return;
-    setPan({
-      x: dragOrigin.current.px + (event.clientX - dragOrigin.current.x),
-      y: dragOrigin.current.py + (event.clientY - dragOrigin.current.y),
-    });
-  };
-
-  const handlePointerUp = () => setDragging(false);
-
-  const chooseZoom = nextZoom => {
-    setZoom(nextZoom);
-    if (nextZoom <= 1) setPan({ x: 0, y: 0 });
-  };
-
-  const choosePanel = nextId => {
-    setPanelId(nextId);
-    setZoom(1);
-    setPan({ x: 0, y: 0 });
-  };
-
-  return createPortal(
-    <div
-      className={s.lightboxBackdrop}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Inspect ${item.title}`}
-      onClick={event => {
-        if (event.target === event.currentTarget) onClose();
-      }}
-    >
-      <motion.div
-        className={s.lightboxDialog}
-        initial={reduceMotion ? false : { opacity: 0, scale: 0.97 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={reduceMotion ? undefined : { opacity: 0, scale: 0.97 }}
-        transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <div className={s.lightboxHeader}>
-          <div className={s.lightboxMeta}>
-            <span>{item.eyebrow || 'Figure inspection'}</span>
-            <h3>{item.title}</h3>
-          </div>
-          <div className={s.lightboxToolbar}>
-            <div className={s.lightboxZoomGroup} role="group" aria-label="Zoom level">
-              {[1, 2, 3].map(level => (
-                <button
-                  key={level}
-                  type="button"
-                  aria-pressed={zoom === level}
-                  onClick={() => chooseZoom(level)}
-                >
-                  {level}×
-                </button>
-              ))}
-            </div>
-            {(zoom > 1 || pan.x !== 0 || pan.y !== 0) && (
-              <button type="button" onClick={() => chooseZoom(1)}>
-                Reset
-              </button>
-            )}
-            <a href={item.src} target="_blank" rel="noopener noreferrer">
-              Raw file ↗
-            </a>
-            <button
-              ref={closeBtnRef}
-              type="button"
-              className={s.lightboxClose}
-              onClick={onClose}
-              aria-label="Close figure viewer"
-            >
-              Close ✕
-            </button>
-          </div>
-        </div>
-
-        {panels && (
-          <div className={s.lightboxPanels} role="group" aria-label="Focus panel inside figure">
-            {panels.map(panel => (
-              <button
-                key={panel.id}
-                type="button"
-                aria-pressed={panel.id === panelId}
-                onClick={() => choosePanel(panel.id)}
-              >
-                {panel.label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        <div
-          className={`${s.lightboxStage} ${item.isPaperFigure ? s.lightboxPaper : ''}`}
-          data-zoomed={zoom > 1 || undefined}
-          data-dragging={dragging || undefined}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-        >
-          <div
-            className={s.lightboxTransform}
-            style={{ transform: `translate3d(${pan.x}px, ${pan.y}px, 0) scale(${zoom})` }}
-          >
-            {isCropped ? (
-              <div
-                className={s.panelCropFrame}
-                style={{
-                  width: `min(82vw, 760px, calc(62vh * ${(naturalW * activePanel.span) / naturalH}))`,
-                  aspectRatio: `${naturalW * activePanel.span} / ${naturalH}`,
-                }}
-              >
-                <img
-                  src={item.src}
-                  width={naturalW}
-                  height={naturalH}
-                  alt={item.alt}
-                  draggable={false}
-                  style={{
-                    width: `${100 / activePanel.span}%`,
-                    maxWidth: 'none',
-                    maxHeight: 'none',
-                    height: 'auto',
-                    transform: `translateX(-${activePanel.x0 * 100}%)`,
-                  }}
-                />
-              </div>
-            ) : (
-              <img src={item.src} width={naturalW} height={naturalH} alt={item.alt} draggable={false} />
-            )}
-          </div>
-        </div>
-
-        <p className={s.lightboxCaption}>
-          {item.caption} {zoom > 1 ? '· Drag image to pan' : '· Choose 2× or 3× to inspect axes and legends'}
-        </p>
-      </motion.div>
-    </div>,
-    document.body
-  );
 }
 
 export function PublishedFigure({ figure, paper, journalLink, legendItems, unitNote, onInspect }) {
@@ -693,7 +501,7 @@ export function ViscosityContrastCard({ items = [] }) {
     <aside className={s.contrastCard} aria-label="Classical vs nanolayer viscosity at 2.5% silver">
       <div className={s.contrastHeader}>
         <span className={shared.eyebrow}>Paper payoff · Figure 10 at 2.5% silver by volume</span>
-        <h4>Why classical solid-only equations underpredict viscosity by more than 4×</h4>
+        <h3>Why classical solid-only equations underpredict viscosity by more than 4×</h3>
       </div>
       <div className={s.contrastBars}>
         {items.map((item, idx) => {
@@ -920,7 +728,7 @@ export function ElectrostaticsRace({ data }) {
           <div className={s.raceMetricRow}>
             <strong className={s.raceMultiplier}>{data.ratioLabel}</strong>
             <div>
-              <h4>Higher conductance with electrostatic attraction</h4>
+              <h3>Higher conductance with electrostatic attraction</h3>
               <p>
                 <span>{data.ljCoulomb.conductance} {data.ljCoulomb.unit}</span> (LJ + Coulomb) vs{' '}
                 <span>{data.ljOnly.conductance} {data.ljOnly.unit}</span> (LJ van der Waals alone)

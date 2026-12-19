@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import ModalDialog from "../../components/ModalDialog";
 import { Helmet } from "react-helmet-async";
 import "./Mafia.css";
 import mafiaLogo from "../../assets/mafia_logo.jpg";
@@ -115,6 +116,8 @@ const Mafia = () => {
   const [manualCasualtyOverrides, setManualCasualtyOverrides] = useState({});
 
   const countStripRef = useRef(null);
+  const revealButton = useRef(null);
+  const roleHeading = useRef(null);
   const timersRef = useRef([]);
 
   const queueTimer = useCallback((fn, delay) => {
@@ -132,25 +135,6 @@ const Mafia = () => {
       if (holdRafRef.current) window.cancelAnimationFrame(holdRafRef.current);
     };
   }, []);
-
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key !== "Escape") return;
-      if (roleInfoSheetKey) setRoleInfoSheetKey(null);
-      else if (isGuideSheetOpen) setIsGuideSheetOpen(false);
-      else if (isNamesSheetOpen) setIsNamesSheetOpen(false);
-      else if (renameTargetPlayer) setRenameTargetPlayer(null);
-      else if (confirmModal) setConfirmModal(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [
-    roleInfoSheetKey,
-    isGuideSheetOpen,
-    isNamesSheetOpen,
-    renameTargetPlayer,
-    confirmModal,
-  ]);
 
   useEffect(() => {
     saveState({
@@ -199,7 +183,7 @@ const Mafia = () => {
     );
     if (activeChip && typeof activeChip.scrollIntoView === "function") {
       activeChip.scrollIntoView({
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         inline: "center",
         block: "nearest",
       });
@@ -273,6 +257,14 @@ const Mafia = () => {
     setConfirmModal(null);
     setGameState("setup");
   }, []);
+
+  // Focus only a visible face. The role title is a safe destination while the
+  // confirmation button is disabled during the flip.
+  useEffect(() => {
+    if (gameState !== "dealing") return;
+    const target = isFlipped ? roleHeading.current : revealButton.current;
+    target?.focus({ preventScroll: true });
+  }, [gameState, currentPlayerIndex, isFlipped]);
 
   // --- CARD DEALING HANDLERS ---
 
@@ -620,6 +612,7 @@ const Mafia = () => {
       <button
         type="button"
         className={`lang-seg-btn ${lang === "en" ? "active" : ""}`}
+        aria-pressed={lang === "en"}
         onClick={() => setLang("en")}
       >
         EN
@@ -627,6 +620,7 @@ const Mafia = () => {
       <button
         type="button"
         className={`lang-seg-btn lang-seg-fa ${lang === "fa" ? "active" : ""}`}
+        aria-pressed={lang === "fa"}
         onClick={() => setLang("fa")}
       >
         فا
@@ -641,23 +635,19 @@ const Mafia = () => {
     const secondary = getRoleSecondaryTitle(roleInfoSheetKey, lang);
 
     return (
-      <div
+      <ModalDialog
         className="sheet-backdrop"
-        onClick={() => setRoleInfoSheetKey(null)}
+        aria-labelledby="mafia-role-title"
+        onDismiss={() => setRoleInfoSheetKey(null)}
       >
-        <div
-          className="ios-sheet"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => e.stopPropagation()}
-        >
+        <div className="ios-sheet">
           <div className="sheet-grabber" aria-hidden="true" />
           <div className="sheet-header">
             <div className={`sheet-role-badge badge-${def.team}`}>
               <RoleIcon roleKey={roleInfoSheetKey} size={22} />
             </div>
             <div className="sheet-role-titles">
-              <h3>{getRolePrimaryTitle(roleInfoSheetKey, lang)}</h3>
+              <h3 id="mafia-role-title">{getRolePrimaryTitle(roleInfoSheetKey, lang)}</h3>
               {secondary && <span>{secondary}</span>}
             </div>
             <button
@@ -672,7 +662,7 @@ const Mafia = () => {
             {getRoleDescription(roleInfoSheetKey, lang)}
           </p>
         </div>
-      </div>
+      </ModalDialog>
     );
   };
 
@@ -680,19 +670,15 @@ const Mafia = () => {
     if (!isGuideSheetOpen) return null;
 
     return (
-      <div
+      <ModalDialog
         className="sheet-backdrop"
-        onClick={() => setIsGuideSheetOpen(false)}
+        aria-labelledby="mafia-guide-title"
+        onDismiss={() => setIsGuideSheetOpen(false)}
       >
-        <div
-          className="ios-sheet ios-sheet-tall"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => e.stopPropagation()}
-        >
+        <div className="ios-sheet ios-sheet-tall">
           <div className="sheet-grabber" aria-hidden="true" />
           <div className="sheet-toolbar">
-            <h3 className="sheet-toolbar-title">{t.guideSheetTitle}</h3>
+            <h3 id="mafia-guide-title" className="sheet-toolbar-title">{t.guideSheetTitle}</h3>
             <button
               type="button"
               className="sheet-done-btn"
@@ -751,7 +737,7 @@ const Mafia = () => {
             </div>
           </div>
         </div>
-      </div>
+      </ModalDialog>
     );
   };
 
@@ -762,16 +748,12 @@ const Mafia = () => {
       .filter((n) => n && n.trim()).length;
 
     return (
-      <div
+      <ModalDialog
         className="sheet-backdrop"
-        onClick={() => setIsNamesSheetOpen(false)}
+        aria-labelledby="mafia-names-title"
+        onDismiss={() => setIsNamesSheetOpen(false)}
       >
-        <div
-          className="ios-sheet ios-sheet-tall"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => e.stopPropagation()}
-        >
+        <div className="ios-sheet ios-sheet-tall">
           <div className="sheet-grabber" aria-hidden="true" />
           <div className="sheet-toolbar">
             {filledCount > 0 ? (
@@ -785,7 +767,7 @@ const Mafia = () => {
             ) : (
               <span className="sheet-spacer" />
             )}
-            <h3 className="sheet-toolbar-title">{t.namesModalTitle}</h3>
+            <h3 id="mafia-names-title" className="sheet-toolbar-title">{t.namesModalTitle}</h3>
             <button
               type="button"
               className="sheet-done-btn"
@@ -806,6 +788,7 @@ const Mafia = () => {
                     type="text"
                     value={playerNames[idx] || ""}
                     onChange={(e) => updateSeatNameInSetup(idx, e.target.value)}
+                    aria-label={t.playerPlaceholder(idx + 1)}
                     placeholder={t.playerPlaceholder(idx + 1)}
                     maxLength={24}
                   />
@@ -814,22 +797,20 @@ const Mafia = () => {
             </div>
           </div>
         </div>
-      </div>
+      </ModalDialog>
     );
   };
 
   const renderRenamePlayerSheet = () => {
     if (!renameTargetPlayer) return null;
     return (
-      <div
+      <ModalDialog
         className="sheet-backdrop"
-        onClick={() => setRenameTargetPlayer(null)}
+        aria-labelledby="mafia-rename-title"
+        onDismiss={() => setRenameTargetPlayer(null)}
       >
         <form
           className="ios-sheet"
-          role="dialog"
-          aria-modal="true"
-          onClick={(e) => e.stopPropagation()}
           onSubmit={saveRenamedPlayer}
         >
           <div className="sheet-grabber" aria-hidden="true" />
@@ -841,7 +822,7 @@ const Mafia = () => {
             >
               {t.confirmCancel}
             </button>
-            <h3 className="sheet-toolbar-title">
+            <h3 id="mafia-rename-title" className="sheet-toolbar-title">
               {t.renameSeatTitle} #{formatNum(renameTargetPlayer.id, lang)}
             </h3>
             <button type="submit" className="sheet-done-btn">
@@ -853,14 +834,15 @@ const Mafia = () => {
               type="text"
               className="rename-sheet-input"
               value={renameDraft}
-              autoFocus
+              data-initial-focus
+              aria-labelledby="mafia-rename-title"
               maxLength={24}
               placeholder={t.playerPlaceholder(renameTargetPlayer.id)}
               onChange={(e) => setRenameDraft(e.target.value)}
             />
           </div>
         </form>
-      </div>
+      </ModalDialog>
     );
   };
 
@@ -868,14 +850,14 @@ const Mafia = () => {
     if (!confirmModal) return null;
     const isRedeal = confirmModal === "redeal";
     return (
-      <div className="sheet-backdrop" onClick={() => setConfirmModal(null)}>
-        <div
-          className="ios-alert-dialog"
-          role="alertdialog"
-          aria-modal="true"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <h3>{isRedeal ? t.confirmRedealTitle : t.confirmAbortTitle}</h3>
+      <ModalDialog
+        className="sheet-backdrop"
+        aria-labelledby="mafia-confirm-title"
+        role="alertdialog"
+        onDismiss={() => setConfirmModal(null)}
+      >
+        <div className="ios-alert-dialog">
+          <h3 id="mafia-confirm-title">{isRedeal ? t.confirmRedealTitle : t.confirmAbortTitle}</h3>
           <div className="alert-actions">
             <button
               type="button"
@@ -898,7 +880,7 @@ const Mafia = () => {
             </button>
           </div>
         </div>
-      </div>
+      </ModalDialog>
     );
   };
 
@@ -1098,6 +1080,7 @@ const Mafia = () => {
                   key={num}
                   type="button"
                   data-count-pill={num}
+                  aria-pressed={teamCounts.total === num}
                   className={`count-chip ${
                     teamCounts.total === num && isBestMix ? "active" : ""
                   } ${teamCounts.total === num && !isBestMix ? "current-custom" : ""}`}
@@ -1222,16 +1205,7 @@ const Mafia = () => {
             <div className={`playing-card ${isFlipped ? "flipped" : ""}`}>
               <div
                 className="playing-card-face card-front"
-                role="button"
-                tabIndex={isFlipped ? -1 : 0}
-                aria-hidden={isFlipped}
-                onClick={handleRevealCard}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    handleRevealCard();
-                  }
-                }}
+                inert={isFlipped || undefined}
               >
                 <div className="card-ornament-frame">
                   <div className="card-corner-top">
@@ -1243,16 +1217,15 @@ const Mafia = () => {
 
                   <div className="card-front-hero">
                     <span className="pass-eyebrow">{t.passDeviceTo}</span>
-                    <h2 className="dealing-player-name">{displayName}</h2>
+                    <h2 id="dealing-player-name" className="dealing-player-name">{displayName}</h2>
                   </div>
 
                   <button
                     type="button"
                     className="card-reveal-pill"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleRevealCard();
-                    }}
+                    ref={revealButton}
+                    aria-describedby="dealing-player-name"
+                    onClick={handleRevealCard}
                   >
                     {t.revealButton}
                   </button>
@@ -1261,7 +1234,7 @@ const Mafia = () => {
 
               <div
                 className="playing-card-face card-back"
-                aria-hidden={!isFlipped}
+                inert={!isFlipped || undefined}
               >
                 {showBackContent && (
                   <div className="card-ornament-frame back-frame">
@@ -1280,7 +1253,7 @@ const Mafia = () => {
                       <div className="role-medallion">
                         <RoleIcon roleKey={currentPlayer.roleKey} size={32} />
                       </div>
-                      <h2 className="revealed-role-title">
+                      <h2 ref={roleHeading} tabIndex={-1} className="revealed-role-title">
                         {getRolePrimaryTitle(currentPlayer.roleKey, lang)}
                       </h2>
                       {secondaryTitle && (
@@ -2009,6 +1982,7 @@ const Mafia = () => {
       data-site-motion-ignore="true"
     >
       <Helmet>
+        <link rel="stylesheet" href={"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap"} />
         <title>{lang === "fa" ? "مافیا" : "Mafia"}</title>
         <meta name="robots" content="noindex" />
       </Helmet>

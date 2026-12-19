@@ -1,6 +1,6 @@
 import { MEDIA, PLATES } from '../src/data/quantumOpticsModels.mjs';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { resolveMarkdownForPath } from '../src/data/markdownNegotiation.mjs';
 import { opticalSensor } from '../src/data/opticalSensor.mjs';
@@ -44,6 +44,23 @@ assert.ok(existsSync(join(dist, '404.html')), '404.html must ship with build');
 assert.ok(readFileSync(join(dist, '404.html'), 'utf8').includes('content="noindex"'), '404.html must carry noindex');
 assert.ok(existsSync(join(dist, 'Mafia/index.html')), 'Unlisted /Mafia shell must ship with build');
 assert.ok(existsSync(join(dist, 'privacy/index.html')), '/privacy page must ship with build');
+
+const profile = readFileSync(join(dist, 'AcademicCV/index.html'), 'utf8');
+for (const name of ['academic-cv.pdf', 'materials-rd-resume.pdf']) {
+  const pdf = readFileSync(join(dist, name));
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', name + ' must be a PDF');
+  assert.ok(profile.includes('href="/' + name + '"'), name + ' must be linked in the profile snapshot');
+}
+
+// Do not print private field values in test failures.
+const cv = JSON.parse(readFileSync('src/data/cvData.json', 'utf8'));
+const birthDate = cv.find(section => section.name === 'PersonalInfo')?.list[0]?.dateOfBirth;
+for (const file of readdirSync(dist, { recursive: true })) {
+  if (!/\.(?:js|html|md|json|txt)$/i.test(file)) continue;
+  const contents = readFileSync(join(dist, file), 'utf8');
+  assert.ok(!contents.includes('dateOfBirth') && !(birthDate && contents.includes(birthDate)),
+    'Unexpected personal data in ' + file);
+}
 
 const papers = JSON.parse(readFileSync('src/data/journalPapers.json', 'utf8'));
 const journal = readFileSync(join(dist, 'journal/index.html'), 'utf8');

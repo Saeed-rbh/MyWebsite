@@ -389,7 +389,7 @@ const pages = [
     body: `<h1>Saeed Arabha | Academic CV &amp; Research Profile</h1><p class="lead">Materials R&amp;D · Process Development · Experimental Metrology</p>
       ${snapshotImage({ src: "/images/saeed-arabha.webp", alt: "Portrait of Saeed Arabha, materials scientist and mechanical engineer." })}
       ${paragraph("PhD in Mechanical Engineering, York University (2021 – 2026) · Toronto, ON")}
-      <p>${link("/materials-rd-resume.pdf", "Download Résumé (PDF)")} · <a href="mailto:Arabha@Yorku.ca">Arabha@Yorku.ca</a></p>
+      <p>${link("/materials-rd-resume.pdf", "Download Résumé (PDF)")} · ${link("/academic-cv.pdf", "Academic CV (PDF)")} · <a href="mailto:Arabha@Yorku.ca">Arabha@Yorku.ca</a></p>
       <p>${link("https://scholar.google.com/citations?user=mroBfIwAAAAJ&hl=en", "Google Scholar", 'rel="me noopener noreferrer"')} · ${link("https://orcid.org/0000-0002-6183-5066", "ORCID", 'rel="me noopener noreferrer"')} · ${link("https://www.linkedin.com/in/saeedarabha/", "LinkedIn", 'rel="me noopener noreferrer"')} · ${link("https://www.researchgate.net/profile/Saeed-Arabha", "ResearchGate", 'rel="me noopener noreferrer"')} · ${link("https://github.com/Saeed-rbh", "GitHub", 'rel="me noopener noreferrer"')} · ${link("https://hdl.handle.net/10315/44338", "PhD Dissertation (YorkSpace)", 'rel="noopener noreferrer"')}</p>
       <h2>${escape(profileHeading)}</h2>${paragraph(profileIntro)}
       <section id="process-development"><h2>${escape(processExample.title)}</h2>${paragraph(processExample.summary)}${paragraph(processExample.recovery + "% cumulative recovery")}${snapshotImage({ src: "/rnd-materials/graphene-vial-84.webp", alt: "Graphene dispersion illuminated by a red laser" })}<p>${link("/R&D-Portfolio", "See the exfoliation apparatus and R&D portfolio")}</p></section>
@@ -624,36 +624,35 @@ for (const paper of papers) {
   });
 }
 
-function getLastMod(files) {
-  const dates = [];
-  for (const rel of files || []) {
-    const abs = join(rootDir, rel);
-    if (!existsSync(abs)) continue;
-    try {
-      const status = execFileSync("git", ["status", "--porcelain", "--", rel], {
-        cwd: rootDir,
-        encoding: "utf8",
-      }).trim();
-      if (status) {
-        dates.push(statSync(abs).mtime.toISOString().slice(0, 10));
-        continue;
-      }
-      const gitDate = execFileSync("git", ["log", "-1", "--format=%cs", "--", rel], {
-        cwd: rootDir,
-        encoding: "utf8",
-      }).trim();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(gitDate)) {
-        dates.push(gitDate);
-        continue;
-      }
-    } catch {
-      // Fallback to file mtime if git is unavailable in build container
-    }
-    dates.push(statSync(abs).mtime.toISOString().slice(0, 10));
+// The same article sources contribute to many pages. Query each file at most
+// once and use its modification date for local edits and builds without Git.
+function collectSourceDates() {
+  const dates = new Map();
+  for (const rel of new Set(pages.flatMap(page => page.sourceFiles || []))) {
+    const path = join(rootDir, rel);
+    if (existsSync(path)) dates.set(rel, statSync(path).mtime.toISOString().slice(0, 10));
   }
-  if (dates.length === 0) return new Date().toISOString().slice(0, 10);
-  dates.sort();
-  return dates[dates.length - 1];
+  const git = args => execFileSync("git", ["--no-optional-locks", ...args], {
+    cwd: rootDir, encoding: "utf8", stdio: "pipe",
+  });
+  try {
+    const status = git(["status", "--porcelain", "--no-renames", "-z", "--", ...dates.keys()]);
+    const changed = new Set(status.split("\0").map(line => line.slice(3)));
+    for (const rel of dates.keys()) {
+      if (changed.has(rel)) continue;
+      const date = git(["log", "-1", "--format=%cs", "--", rel]).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(date)) dates.set(rel, date);
+    }
+  } catch {
+    // Exported source trees and some hosting builds have no Git metadata.
+  }
+  return dates;
+}
+
+const sourceDates = collectSourceDates();
+function getLastMod(files = []) {
+  return files.map(rel => sourceDates.get(rel)).filter(Boolean).sort().at(-1)
+    || new Date().toISOString().slice(0, 10);
 }
 
 const snapshotStyle = `<style id="seo-snapshot-style">#root>.seo-snapshot{box-sizing:border-box;min-height:100vh;background:#020201;color:#f5f1e9;padding:36px max(24px,calc((100vw - 900px)/2));font:400 17px/1.7 Arial,sans-serif}#root>.seo-snapshot img{max-width:100%;height:auto}#root>.seo-snapshot svg{max-width:100%;height:auto}#root>.seo-snapshot section{margin:48px 0}#root>.seo-snapshot table{width:100%;border-collapse:collapse;margin:24px 0}#root>.seo-snapshot th,#root>.seo-snapshot td{border:1px solid #4a4038;padding:10px 12px;text-align:left;vertical-align:top}#root>.seo-snapshot button{padding:10px;margin:5px}#root>.seo-snapshot details{margin:18px 0}#root>.seo-snapshot a{color:#edbd9d}#root>.seo-snapshot nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin-bottom:48px}#root>.seo-snapshot footer{margin-top:64px;padding-top:24px;border-top:1px solid #3a312b;font-size:15px}#root>.seo-snapshot h1{font:400 clamp(42px,7vw,76px)/1.1 Georgia,serif}#root>.seo-snapshot h2{font:400 34px/1.2 Georgia,serif;margin-top:64px}#root>.seo-snapshot h3{font-size:21px}#root>.seo-snapshot article{margin:32px 0}#root>.seo-snapshot .lead{font-size:21px;color:#dccbbd}</style>`;

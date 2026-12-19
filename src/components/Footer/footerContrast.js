@@ -96,7 +96,6 @@ export function readableText(background) {
 export function applyControlContrast(control, samplesInput, theme = "dark", surfaceHint = null) {
   const samples = samplesInput && samplesInput.length ? samplesInput : [theme === "cfe" ? WHITE : BLACK];
   const lums = samples.map(relativeLuminance).sort((a, b) => a - b);
-  const avgLum = lums.reduce((s, v) => s + v, 0) / lums.length;
   const p15 = lums[Math.floor((lums.length - 1) * 0.15)];
   const p85 = lums[Math.ceil((lums.length - 1) * 0.85)];
   const spread = p85 - p15;
@@ -106,23 +105,12 @@ export function applyControlContrast(control, samplesInput, theme = "dark", surf
     [0, 0, 0]
   );
 
-  // Human vision & Apple HIG favor crisp white ink up to ~0.28 relative luminance
-  // (covering royal blue #1247cf + glass sheen, slate, crimson, and dark cards),
-  // switching to dark navy only once NAVY (#102648) exceeds 4.7:1 contrast (L > 0.28).
-  const prevMode = control.dataset.footerInkMode;
-  let useDarkInk;
-  if (theme === "dark") {
-    // Dark glass floating docks must always keep high-contrast white ink.
-    useDarkInk = false;
-  } else if (surfaceHint === "dark" && avgLum < 0.42) {
-    useDarkInk = false;
-  } else if (prevMode === "dark") {
-    useDarkInk = avgLum > 0.255;
-  } else if (prevMode === "light") {
-    useDarkInk = avgLum > 0.305;
-  } else {
-    useDarkInk = avgLum > 0.28;
-  }
+  // Keep the previous mode near the crossover only when both choices are legible.
+  // A dark card can still have a bright glass layer over it.
+  const useDarkInk = contrastRatio(WHITE, avgBg) < 4.5 || (
+    theme !== "dark" && surfaceHint !== "dark" &&
+    control.dataset.footerInkMode === "dark" && contrastRatio(BLACK, avgBg) >= 4.5
+  );
   control.dataset.footerInkMode = useDarkInk ? "dark" : "light";
 
   const repSamples = samples.length >= 3 ? [avgBg, samples[0], samples[samples.length - 1]] : [avgBg];

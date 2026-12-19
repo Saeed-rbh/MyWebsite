@@ -680,6 +680,8 @@
   .labLoader { animation: none; }
 }
 .labToolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 18px; border-top: 1px solid #d49d811c; background: #100e0c3d; }
+.labStatus { font: 12px/1.5 Rubik, sans-serif; color: #c9bfb5; }
+.labStatus + .labViews button { white-space: nowrap; border-color: #d49d8152; }
 .labHint { font: 10px/1.5 'Rubik',sans-serif; color: #ac9988; }
 .labViews { display: flex; gap: 4px; }
 .page .labViews button { min-height: 38px; padding: 9px 12px; font-size: 10px; border: 1px solid transparent; border-radius: 20px; corner-shape: var(--apple-pill-corner, round); background: none; color: #bda48e; }

@@ -91,7 +91,7 @@
   color: #fff4eb;
   background: #ffffff0e;
 }
-.contact > :is(.primary,button) { display: flex; justify-content: space-between; align-items: center; min-height: 44px; width: 100%; padding: 10px 14px; border: 1px solid #ffffff24; border-radius: calc(14px * var(--apple-radius-scale, 1)); corner-shape: var(--apple-corner, round); color: #ead7c9; background: linear-gradient(150deg,#ffffff0d,#ffffff04); box-shadow: inset 0 1px 0 #ffffff0c; }
+.contact > [download] { display: flex; justify-content: space-between; align-items: center; min-height: 44px; width: 100%; padding: 10px 14px; border: 1px solid #ffffff24; border-radius: calc(14px * var(--apple-radius-scale, 1)); corner-shape: var(--apple-corner, round); color: #ead7c9; background: linear-gradient(150deg,#ffffff0d,#ffffff04); box-shadow: inset 0 1px 0 #ffffff0c; }
 .contact .primary { background: linear-gradient(135deg,#f6cfb0,#dca27d); border-color: #ffe0c7; box-shadow: inset 0 1px 0 #fff4e3a0, 0 5px 20px #b6704426; color: #24170e; font-weight: 500; margin-bottom: 8px; }
 .contact .email {
   display: inline-flex;
@@ -103,7 +103,6 @@
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.contact button:disabled { opacity: .6; cursor: wait; }
 .dossier {
   --ink: #30231b;
   --muted: #59483b;
@@ -393,7 +392,7 @@
   .profileLinks a { min-height: 32px; font-size: 11.5px; padding: 4px 10px; }
   .contact .primary { margin: 0; }
   .contact .email { grid-column: 1 / -1; justify-self: start; margin-top: 0; min-height: 48px; }
-  .contact > :is(.primary,button) { font-size: 12px; min-height: 48px; }
+  .contact > [download] { font-size: 12px; min-height: 48px; }
   .panel { overflow: visible; scrollbar-gutter: auto; }
   .dossier { overflow: visible; }
   .tabs {
@@ -432,13 +431,13 @@
   line-height: 1.65;
 }
 
-.contact > :is(.primary,button), .tabs button { transition: background-color 160ms ease, box-shadow 160ms ease; }
-.contact > :is(.primary,button):hover { background: #ffffff15; }
+.contact > [download], .tabs button { transition: background-color 160ms ease, box-shadow 160ms ease; }
+.contact > [download]:hover { background: #ffffff15; }
 .contact .primary:hover { background: #f4c5a5; }
 .tabs button:not([aria-selected="true"]):hover { background: #583d2712; color: var(--ink); }
 @media (prefers-reduced-motion: reduce) {
   .tabPanelActive { animation: none; }
-  .contact > :is(.primary,button), .tabs button, .featureLink svg, .projectLink svg, .profileLinks a { transition: none; }
+  .contact > [download], .tabs button, .featureLink svg, .projectLink svg, .profileLinks a { transition: none; }
   .featureLink:hover svg, .projectLink a:hover svg { transform: none; }
 }
 @media (max-width: 700px) {

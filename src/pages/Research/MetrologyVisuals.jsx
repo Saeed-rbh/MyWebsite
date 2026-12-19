@@ -450,6 +450,7 @@ function AfmSchematic({ reduceMotion }) {
         <rect x="76" y="232" width="428" height="86" rx="8" fill="#14110d" stroke="#d49d8138" strokeWidth="1.2" />
         <line x1="100" y1="296" x2="484" y2="296" stroke="#8f817544" strokeDasharray="3 3" />
         <motion.path
+          initial={false}
           fill="none"
           stroke={trappedWater ? '#8bc6bd' : '#e9b594'}
           strokeWidth="2.5"

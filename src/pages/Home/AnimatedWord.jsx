@@ -192,6 +192,7 @@ const AnimatedWord = ({ word, onClick }) => {
               if (!cardRef.current?.contains(event.relatedTarget)) hidePreviewSoon();
             }}
             type="button"
+            aria-haspopup={topic ? "dialog" : undefined}
             aria-label={`Explore ${displayWord}`}
           >
             <span className={styles.pillText}>{displayWord}</span>
@@ -278,10 +279,10 @@ const AnimatedWord = ({ word, onClick }) => {
                   <div className={styles.previewDescription}>
                     <p className={styles.previewLead}>{topic.lead}</p>
                     <p>{topic.description}</p>
-                    <h3>My work</h3>
+                    <h2>My work</h2>
                     <p>{topic.work}</p>
                     <p className={styles.previewEvidence}>{topic.evidence}</p>
-                    <h3>Why it matters</h3>
+                    <h2>Why it matters</h2>
                     <p>{topic.value}</p>
                     {topic.id === "computational-modeling" && (
                       <Link to="/simulate-atoms" onClick={closeCard}>

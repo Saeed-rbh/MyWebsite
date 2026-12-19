@@ -3,6 +3,7 @@
   inset: 0;
   height: 100dvh;
   overflow-y: auto;
+  scroll-padding-top: 96px;
   overflow-x: hidden;
   box-sizing: border-box;
   background: #100e0c;

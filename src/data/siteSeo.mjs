@@ -219,7 +219,7 @@ export function getRouteSeo(path) {
   const canonical = canonicalPath(path);
   if (routeSeo[canonical]) return routeSeo[canonical];
   const journalMatch = canonical.match(/^\/journal\/([^/]+)\/$/);
-  if (journalMatch && journalSeoBySlug[journalMatch[1]]) {
+  if (journalMatch && Object.hasOwn(journalSeoBySlug, journalMatch[1])) {
     return { ...journalSeoBySlug[journalMatch[1]], type: 'article' };
   }
   return null;

@@ -68,8 +68,7 @@ const ResumeInfo = ({
               onBlur={() => setIsHoveredResearch(false)}
             >
               <ResearchStoryIcon isHovered={isHoveredResearch} />
-              <span className="footer-page-label footer-rd-full">R&amp;D WORK</span>
-              <span className="footer-page-label footer-rd-short" aria-hidden="true">R&amp;D</span>
+              <span className="footer-page-label">R&amp;D<span className="footer-rd-full"> WORK</span></span>
             </animated.button>
           </>
         )}
