@@ -176,7 +176,7 @@ const navLinks = [
   ["/metrology", "Metrology"],
   ["/nanofluids", "Nanofluids"],
   ["/simulate-atoms", "Atomic Simulation"],
-  [opticalSensor.path, opticalSensor.title],
+  [opticalSensor.path, opticalSensor.menuLabel],
   ["/journal/", "Journal"],
 ];
 

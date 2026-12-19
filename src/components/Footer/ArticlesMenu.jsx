@@ -8,7 +8,7 @@ const articles = [
   { path: "/nanofluids", title: "Nanofluids" },
   { path: "/metrology", title: "Metrology of 2D materials" },
   { path: "/simulate-atoms", title: "Atomistic simulation" },
-  { ...opticalSensor, reloadDocument: true },
+  { path: opticalSensor.path, title: opticalSensor.menuLabel, reloadDocument: true },
 ];
 
 export default function ArticlesMenu({ onNavigate, reducedMotion = false }) {
