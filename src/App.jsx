@@ -44,13 +44,28 @@ function RouteReady({ onReady }) {
     } catch {
       return;
     }
-    const frame = requestAnimationFrame(() => {
-      const target = document.getElementById(id);
-      if (target?.closest("[data-route-motion-root]")) {
+    const target = document.getElementById(id);
+    if (!target?.closest("[data-route-motion-root]")) return;
+
+    // A late font swap can reflow several chapters above the link. Re-align
+    // only while the reader has not started navigating or scrolling.
+    const controller = new AbortController();
+    const { signal } = controller;
+    const align = () => {
+      if (!signal.aborted && window.location.hash === hash && target.isConnected) {
         target.scrollIntoView({ block: "start", behavior: "instant" });
       }
-    });
-    return () => cancelAnimationFrame(frame);
+    };
+    const frame = requestAnimationFrame(align);
+    document.fonts.addEventListener("loadingdone", align, { signal });
+    const stop = () => controller.abort();
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown"]) {
+      window.addEventListener(event, stop, { signal, capture: true, passive: true });
+    }
+    return () => {
+      stop();
+      cancelAnimationFrame(frame);
+    };
   }, [pathname, hash]);
 
   useEffect(() => {

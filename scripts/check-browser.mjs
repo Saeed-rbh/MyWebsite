@@ -72,6 +72,9 @@ async function checkDialog(page, trigger, inspect) {
 async function checkNavigation(page) {
   await visit(page, '/journal/');
   await audit(page);
+  assert(await page.locator('#journal-title').evaluate(title =>
+    title.previousElementSibling.getBoundingClientRect().right <= innerWidth
+  ), 'The Journal backdrop is clipped');
   // In macOS WebKit, Option-Tab includes links in the keyboard navigation order.
   await page.keyboard.press(engine === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab');
   assert(await page.locator('.header-skip:focus').count());
@@ -126,6 +129,21 @@ async function checkLinks(page) {
     if (path.startsWith('/work-story')) assert(page.url().endsWith('/R&D-Portfolio?from=article#evidence'));
     if (path.startsWith('/venture')) await audit(page);
   }
+  // Simulate late web fonts shifting the final chapter without a network dependency.
+  const target = page.locator('#synthesis');
+  const offset = await target.evaluate(el => parseFloat(getComputedStyle(el).scrollMarginTop));
+  const shift = margin => target.evaluate((section, margin) => {
+    section.style.marginTop = margin + 'px';
+    const before = section.getBoundingClientRect().top;
+    document.fonts.dispatchEvent(new Event('loadingdone'));
+    return [before, section.getBoundingClientRect().top];
+  }, margin);
+  const [shifted, corrected] = await shift(1200);
+  assert(shifted > offset + 500, 'The simulated font swap did not move the chapter');
+  assert(Math.abs(corrected - offset) < 2, 'Font swap left the chapter at ' + corrected + ' instead of ' + offset);
+  await page.keyboard.press('PageUp');
+  const [before, after] = await shift(1800);
+  assert.equal(after, before, 'Late fonts overrode user navigation');
   await visit(page, '/AcademicCV');
   await page.waitForFunction(() => {
     const links = [...document.querySelectorAll('footer nav :is(button, a)')]

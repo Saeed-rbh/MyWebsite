@@ -90,7 +90,7 @@
   .project { grid-template-columns: 1fr; gap: 24px; padding: 28px 0; }
   .hero { padding: 116px 0 44px; grid-template-columns: 1fr; gap: 32px; }
   .heroMark { margin-top: 58px; }
-  .heroBackdrop { font-size: min(25vw, clamp(92px, 19vw, 130px)); }
+  .heroBackdrop { font-size: min(22.5vw, clamp(92px, 19vw, 130px)); }
   .hero h1 { font-size: clamp(68px, 13vw, 94px); margin-bottom: 20px; }
   .heroLead { font-size: 15px; }
   .heroAside { max-width: 460px; }
