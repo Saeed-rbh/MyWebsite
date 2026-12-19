@@ -1,5 +1,4 @@
 import { defineConfig } from 'vite';
-import { opticalSensor } from './src/data/opticalSensor.mjs';
 import react from '@vitejs/plugin-react';
 
 // https://vitejs.dev/config/
@@ -13,7 +12,6 @@ export default defineConfig({
         outDir: 'dist',
         sourcemap: false,
         rollupOptions: {
-            input: ['index.html', opticalSensor.path.slice(1) + 'index.html'],
             output: {
                 manualChunks(id) {
                     if (id.includes('/node_modules/motion/')) return 'framer';

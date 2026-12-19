@@ -1,3 +1,4 @@
+import { opening, alignment, chapters as opticalChapters } from "../src/data/quantumOpticsArticle.mjs";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -514,6 +515,17 @@ const pages = [
       <p>${link("/Graphene", "Meet Graphene")} · ${link("/nanofluids", "Nanofluids & Interfacial Heat Transfer")} · ${link("/R&D-Portfolio", "R&D Portfolio")} · ${link("/journal/", "Read all journal stories")}</p>`,
   },
   {
+    path: opticalSensor.path,
+    ...routeSeo[opticalSensor.path],
+    schema: schemaFor(opticalSensor.path),
+    sourceFiles: ["src/pages/Research/QuantumOptics.jsx", "src/data/opticalSensor.mjs", "src/data/quantumOpticsArticle.mjs", "src/data/quantumOpticsModels.mjs", "src/pages/Research/quantumOpticsSimulations.js"],
+    body: `<article><h1>${escape(opticalSensor.title)}</h1>${opening.map(text => paragraph(text)).join("")}
+      ${alignment}
+      ${opticalChapters.map(chapter => `<section id="${chapter.id}"><p>${escape(chapter.kicker)}</p><h2>${escape(chapter.title)}</h2>
+        ${chapter.paragraphs.map(text => `<p>${text}</p>`).join("")}${chapter.blocks.join("")}</section>`).join("")}
+      </article>`,
+  },
+  {
     path: "/journal/",
     ...routeSeo["/journal/"],
     sourceFiles: ["src/pages/Journal/Journal.jsx", "src/data/journalPapers.json", "src/data/opticalSensor.mjs"],
@@ -685,8 +697,7 @@ mkdirSync(join(dist, "Mafia"), { recursive: true });
 writeFileSync(join(dist, "Mafia", "index.html"), mafiaHtml);
 
 // Vite builds the standalone interactive study directly, outside the React shell.
-const studyFile = opticalSensor.path.slice(1) + "index.html";
-const sitemapEntries = [...pages, { path: opticalSensor.path, sourceFiles: [studyFile] }].map((page) => {
+const sitemapEntries = pages.map((page) => {
   const lastmod = getLastMod(page.sourceFiles);
   return `  <url><loc>${escape(`${site}${page.path}`)}</loc><lastmod>${lastmod}</lastmod></url>`;
 });

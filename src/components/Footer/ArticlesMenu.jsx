@@ -8,7 +8,7 @@ const articles = [
   { path: "/nanofluids", title: "Nanofluids" },
   { path: "/metrology", title: "Metrology of 2D materials" },
   { path: "/simulate-atoms", title: "Atomistic simulation" },
-  { path: opticalSensor.path, title: opticalSensor.menuLabel, reloadDocument: true },
+  { path: opticalSensor.path, title: opticalSensor.menuLabel },
 ];
 
 export default function ArticlesMenu({ onNavigate, reducedMotion = false }) {
@@ -194,7 +194,6 @@ export default function ArticlesMenu({ onNavigate, reducedMotion = false }) {
           <NavLink
             key={article.path}
             to={article.path}
-            reloadDocument={article.reloadDocument}
             onClick={() => { closeMenu(); onNavigate(article.path); }}
           >
             <span>{article.title}</span>

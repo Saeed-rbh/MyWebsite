@@ -1,3 +1,4 @@
+import { MEDIA, PLATES } from '../src/data/quantumOpticsModels.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -51,12 +52,16 @@ assert.ok(urls.includes(siteUrl + opticalSensor.path), 'Sitemap must include the
 assert.ok(!papers.some(paper => `/journal/${paper.slug}/` === opticalSensor.path), 'Keep the simulation study separate from published papers');
 const study = readFileSync(join(dist, opticalSensor.path, 'index.html'), 'utf8');
 assert.doesNotMatch(study, /\bR[1-6](?:-V\d+)?\b/, 'Use descriptive design names in the study');
-assert.match(study, /<article[^>]+id="next">[^]*?<h2>What’s next\?<\/h2>[^]*?<\/article>\s*<\/main>/, 'Close the study with the experimental plan');
+assert.match(study, /<section id="next">[^]*?<h2>What’s next\?<\/h2>(?:(?!<section)[^])*?<\/section>\s*<\/article>\s*<\/main>/, 'Close the study with the experimental plan');
 for (const result of ['96.71%', '94.59%']) assert.ok(study.includes(result), `Missing coupling estimate: ${result}`);
 assert.ok(study.includes('href="/journal/"'), 'Study must link back to Journal');
 assert.doesNotMatch(study, /<audio\b|topListenBtn|walkthrough\.mp3/i, 'Study must omit podcast controls');
 assert.ok(!existsSync(join(dist, opticalSensor.path, 'walkthrough.mp3')), 'Do not ship the podcast');
-for (const [, asset] of study.matchAll(/(?:src=|"uri":\s*)"([^"]+)"/g)) {
+assert.match(study, /<script[^>]*type="module"[^>]*src=/, 'Study must load the shared app');
+for (const { uri } of [...Object.values(MEDIA), ...Object.values(PLATES)]) {
+  assert.ok(existsSync(join(dist, uri)), `Missing simulation asset: ${uri}`);
+}
+for (const [, asset] of study.matchAll(/src="(\/[^"]+)"/g)) {
   assert.ok(existsSync(join(dist, asset)), `Missing study asset: ${asset}`);
 }
 

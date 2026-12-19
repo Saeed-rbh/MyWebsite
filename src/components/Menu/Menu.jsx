@@ -1,3 +1,4 @@
+import { isOpticalStudy, opticalSensor } from "../../data/opticalSensor.mjs";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { researchProfile } from "../../data/homeResume.mjs";
 import { animated, easings, useTransition } from "react-spring";
@@ -31,6 +32,7 @@ const destinationGroups = [
       { path: "/Graphene", title: "Graphene", detail: "Structure, properties, and simulation" },
       { path: "/nanofluids", title: "Nanofluids", detail: "How nanoparticles change a liquid" },
       { path: "/metrology", title: "Metrology", detail: "Instruments, measurements, and my thesis results" },
+      { path: opticalSensor.path, title: opticalSensor.menuLabel, detail: opticalSensor.title },
       { path: "/journal/", title: "Journal", detail: "Papers and research explained" },
     ],
   },
@@ -40,6 +42,7 @@ const isCurrentDestination = (pathname, path) => {
   const normalize = (value) => value.toLowerCase().replace(/\/+$/, "") || "/";
   const current = normalize(pathname);
   const destination = normalize(path);
+  if (isOpticalStudy(current)) return current === destination;
   return current === destination || (destination !== "/" && current.startsWith(`${destination}/`));
 };
 

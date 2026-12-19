@@ -1,3 +1,4 @@
+import { opticalSensor } from "./data/opticalSensor.mjs";
 import "./App.css";
 import React, { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
@@ -6,6 +7,7 @@ import useViewportStages from "./Helper/useViewportStages";
 import Header from "./components/Header/Header";
 import Menu from "./components/Menu/Menu";
 import Footer from "./components/Footer/Footer";
+const QuantumOptics = lazy(() => import("./pages/Research/QuantumOptics"));
 const Atoms = lazy(() => import("./pages/Research/Atoms"));
 const Nanofluids = lazy(() => import("./pages/Research/Nanofluids"));
 const Metrology = lazy(() => import("./pages/Research/Metrology"));
@@ -83,6 +85,7 @@ function AppContent({ onRouteReady, introComplete }) {
                   <Route path="/venture" element={<Commercialization />} />
                   <Route path="/commercialization" element={<Navigate to={`/venture${location.search}${location.hash}`} replace />} />
                   <Route path="/R&D-Portfolio" element={<WorkStory />} />
+                  <Route path={opticalSensor.path} element={<QuantumOptics />} />
                   <Route path="/journal/:slug/" element={<JournalPaper />} />
                   <Route path="/journal/" element={<Journal />} />
                   <Route path="/journal" element={<Navigate to="/journal/" replace />} />

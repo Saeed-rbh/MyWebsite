@@ -42,7 +42,7 @@ export default function Journal() {
         </section>
 
         <ScrollFade root={pageRef} as="section" aria-labelledby="sensor-title">
-          <a className={styles.project} href={opticalSensor.path} aria-labelledby="sensor-title">
+          <Link className={styles.project} to={opticalSensor.path} aria-labelledby="sensor-title">
             <img src={opticalSensor.path + "pbr_qpu.webp"} alt="Model of the optical bench showing the light paths through the steering mirror" width="1160" height="652" />
             <div>
               <div className={styles.label}>{opticalSensor.label}</div>
@@ -50,7 +50,7 @@ export default function Journal() {
               <p>{opticalSensor.summary}</p>
               <span className={styles.textLink}>Explore the interactive study <DirectionIcon /></span>
             </div>
-          </a>
+          </Link>
         </ScrollFade>
 
         <section className={styles.archive} aria-labelledby="archive-title">

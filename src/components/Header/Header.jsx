@@ -1,3 +1,4 @@
+import { isOpticalStudy, opticalSensor } from "../../data/opticalSensor.mjs";
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { researchProfile } from "../../data/homeResume.mjs";
 import { useDispatch, useSelector } from "react-redux";
@@ -15,6 +16,7 @@ const headerGuides = [
   { path: "/metrology", label: "Metrology" },
   { path: "/nanofluids", label: "Nanofluids" },
   { path: "/simulate-atoms", label: "Atomic Simulation" },
+  { path: opticalSensor.path, label: opticalSensor.menuLabel },
 ];
 
 const useScrollOpacity = (isResumeClicked) => {
@@ -254,6 +256,7 @@ const Header = () => {
     }
     if (path === "/academiccv") return researchProfile.label;
     if (path.replace(/\/$/, "") === "/venture") return "Venture";
+    if (isOpticalStudy(path)) return opticalSensor.menuLabel;
     if (path === "/journal" || path.startsWith("/journal/")) return "Journal";
     if (path === "/simulate-atoms") return "Atomic simulation";
     if (path === "/graphene") return "Graphene";

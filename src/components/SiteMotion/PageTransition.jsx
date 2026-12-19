@@ -1,3 +1,4 @@
+import { isOpticalStudy, opticalSensor } from "../../data/opticalSensor.mjs";
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { researchProfile } from "../../data/homeResume.mjs";
 import { motion, useAnimationControls } from "motion/react";
@@ -15,6 +16,7 @@ export function canonicalPath(path) {
 
 export function pageIdentity(path) {
   const page = canonicalPath(path);
+  if (isOpticalStudy(page)) return [opticalSensor.menuLabel, opticalSensor.title];
   if (page.startsWith("/journal/")) return ["Research notes", "A closer look at the paper"];
   return ({
     "/": ["Home", "Saeed Arabha · Materials, research, engineering"],

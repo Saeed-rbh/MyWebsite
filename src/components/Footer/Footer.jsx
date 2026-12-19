@@ -1,3 +1,4 @@
+import { isOpticalStudy } from "../../data/opticalSensor.mjs";
 import React, { lazy, Suspense, useState, useEffect, useRef, useCallback } from "react";
 import { useSpring, animated } from "react-spring";
 import { useSelector, useDispatch } from "react-redux";
@@ -340,6 +341,7 @@ const Footer = ({ accent = "#d49d81" }) => {
               <NavLink
                 className="footer-journal-link"
                 to="/journal/"
+                end={isOpticalStudy(location.pathname)}
                 onClick={() => {
                   dispatch(updateCurrentPage("/journal/"));
                   dispatch(updateMenu(false));

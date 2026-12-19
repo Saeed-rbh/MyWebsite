@@ -1,3 +1,5 @@
+import { opticalSensor } from './opticalSensor.mjs';
+
 export const siteUrl = 'https://www.saeedarabha.com';
 export const defaultSocialImage = '/images/social-card.png';
 export const defaultSocialAlt = 'Saeed Arabha — Materials Scientist & Process Engineer: Materials R&D, Process Development, and Metrology.';
@@ -113,6 +115,13 @@ export const routeSeo = {
   '/simulate-atoms': {
     title: 'Atomistic Simulation & MD Guide | Saeed Arabha',
     description: 'Interactive water and Lennard-Jones molecular dynamics guide linking trajectories and MSD to published thermal transport and graphene exfoliation studies.',
+    type: 'article',
+  },
+  [opticalSensor.path]: {
+    title: `${opticalSensor.title} — Saeed Arabha`,
+    description: 'Explore 29 simulations of a self-sensing graphene mirror designed to hold optical alignment for 55 seconds without a beacon.',
+    image: opticalSensor.path + 'pbr_qpu.webp',
+    imageAlt: 'Model of the optical bench showing the light paths through the steering mirror',
     type: 'article',
   },
   '/journal/': {
@@ -536,6 +545,17 @@ export function buildJournalPaperSchema(paper) {
 
 export function schemaFor(path) {
   const canonical = canonicalPath(path);
+  if (canonical === opticalSensor.path) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: opticalSensor.title,
+      author: person,
+      articleSection: 'Research in progress',
+      url: siteUrl + canonical,
+      image: siteUrl + routeSeo[canonical].image,
+    };
+  }
 
   if (canonical === '/') {
     const seo = routeSeo['/'];
