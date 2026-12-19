@@ -54,7 +54,8 @@ assert.doesNotMatch(study, /\bR[1-6](?:-V\d+)?\b/, 'Use descriptive design names
 assert.match(study, /<article[^>]+id="next">[^]*?<h2>What’s next\?<\/h2>[^]*?<\/article>\s*<\/main>/, 'Close the study with the experimental plan');
 for (const result of ['96.71%', '94.59%']) assert.ok(study.includes(result), `Missing coupling estimate: ${result}`);
 assert.ok(study.includes('href="/journal/"'), 'Study must link back to Journal');
-assert.ok(study.includes(`src="${opticalSensor.path}walkthrough.mp3"`), 'Study must use the hosted audio walkthrough');
+assert.doesNotMatch(study, /<audio\b|topListenBtn|walkthrough\.mp3/i, 'Study must omit podcast controls');
+assert.ok(!existsSync(join(dist, opticalSensor.path, 'walkthrough.mp3')), 'Do not ship the podcast');
 for (const [, asset] of study.matchAll(/(?:src=|"uri":\s*)"([^"]+)"/g)) {
   assert.ok(existsSync(join(dist, asset)), `Missing study asset: ${asset}`);
 }

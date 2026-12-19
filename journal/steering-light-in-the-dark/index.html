@@ -240,37 +240,6 @@
       color: var(--muted);
     }
 
-    /* Quiet Inline Audio Row */
-    .audio-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 42px;
-      flex-wrap: wrap;
-    }
-    .audio-play {
-      width: 34px; height: 34px;
-      border-radius: 99px;
-      border: 1px solid var(--accent);
-      background: rgba(212, 157, 129, 0.10);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      font-size: 11px;
-      flex-shrink: 0;
-      transition: all .2s var(--ease);
-    }
-    .audio-play:hover { background: var(--accent); color: var(--canvas-deep); }
-    .audio-label { font-family: var(--ui); font-size: 11px; letter-spacing: 0.05em; color: var(--lead); }
-    .audio-label span { color: var(--muted); margin-left: 6px; }
-    .audio-drawer { display: none; align-items: center; gap: 10px; }
-    .audio-drawer.open { display: flex; }
-    .audio-scrub { width: 140px; accent-color: var(--accent); cursor: pointer; }
-    .audio-time { font-family: var(--ui); font-size: 10.5px; color: var(--muted); min-width: 78px; }
-    .audio-fallback { display: none; align-items: center; gap: 10px; font-size: 11.5px; color: var(--muted); }
-    .audio-fallback.visible { display: flex; }
-
     /* Reading Layout */
     .shell {
       max-width: 1240px;
@@ -838,7 +807,6 @@
       <div class="brand-crumb">← Journal<span>&bull;</span><em>Saeed Arabha</em></div>
     </a>
     <nav class="top-nav" aria-label="Quick navigation">
-      <button type="button" class="top-pill" id="topListenBtn">Listen</button>
       <a href="#scorecard" class="top-pill">Scorecard</a>
     </nav>
   </header>
@@ -889,21 +857,6 @@
         <p class="takeaway">Coupling is the fraction of light that enters the fibre. The thermal model clears the 95% target. Adding room disturbances brings the estimate just below it. Both figures are predictions across the 55-second interval. The moving spots above show individual moments in a simpler model.</p>
         <p class="takeaway">The first bench test will compare the angle inferred from resistance with the angle a camera sees. The camera will record the experiment without guiding the mirror.</p>
       </section>
-
-      <div class="audio-row">
-        <button type="button" class="audio-play" id="audioPlayBtn" aria-label="Play or pause spoken walkthrough">&#9654;</button>
-        <div class="audio-label">Original audio walkthrough <span>&middot; 67 min</span></div>
-        <div class="audio-drawer" id="audioDrawer">
-          <input type="range" class="audio-scrub" id="audioScrub" min="0" max="100" value="0" aria-label="Seek podcast">
-          <span class="audio-time" id="audioTime">00:00 / --:--</span>
-          <button type="button" class="text-action" id="audioSpeedBtn" style="padding:0">1.0&times;</button>
-        </div>
-        <div class="audio-fallback" id="audioFallback">
-          <span>Walkthrough audio not hosted here</span>
-          <label class="text-action" style="padding:0">Load local audio<input type="file" accept="audio/*" id="audioFilePicker" hidden></label>
-        </div>
-        <audio id="podcastAudio" preload="none" src="/journal/steering-light-in-the-dark/walkthrough.mp3"></audio>
-      </div>
 
       <div class="eyebrow"><span class="diamond"></span>Explore the proposed optical bench</div>
       <div class="stage-block hero-stage" data-stage-widget data-default="pbr_qpu">
@@ -1852,82 +1805,7 @@
     revealVisible();
 
     // ------------------------------------------------------------------
-    // 2. Inline Podcast Audio (plays in place without hijacking scroll)
-    // ------------------------------------------------------------------
-    const audio = document.getElementById('podcastAudio');
-    const playBtn = document.getElementById('audioPlayBtn');
-    const audioDrawer = document.getElementById('audioDrawer');
-    const scrub = document.getElementById('audioScrub');
-    const timeLbl = document.getElementById('audioTime');
-    const speedBtn = document.getElementById('audioSpeedBtn');
-    const audioFallback = document.getElementById('audioFallback');
-    const audioPicker = document.getElementById('audioFilePicker');
-    const topListenBtn = document.getElementById('topListenBtn');
-    const speeds = [1.0, 1.25, 1.5, 2.0];
-    let speedIdx = 0;
-
-    function fmtSec(s) {
-      if (!isFinite(s) || s < 0) return '--:--';
-      return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-    }
-    function togglePlay(fromTopNav) {
-      audioDrawer.classList.add('open');
-      if (audio.paused) {
-        audio.play().then(() => {
-          playBtn.innerHTML = '&#10074;&#10074;';
-          topListenBtn.textContent = 'Pause';
-        }).catch(() => {
-          audioFallback.classList.add('visible');
-          if (fromTopNav) {
-            topListenBtn.textContent = 'Audio N/A';
-            setTimeout(() => { if (audio.paused) topListenBtn.textContent = 'Listen'; }, 2400);
-          }
-        });
-      } else {
-        audio.pause();
-        playBtn.innerHTML = '&#9654;';
-        topListenBtn.textContent = 'Listen';
-      }
-    }
-    playBtn.addEventListener('click', () => togglePlay(false));
-    topListenBtn.addEventListener('click', () => togglePlay(true));
-    audio.addEventListener('loadedmetadata', () => {
-      audioFallback.classList.remove('visible');
-      timeLbl.textContent = fmtSec(0) + ' / ' + fmtSec(audio.duration);
-    });
-    audio.addEventListener('error', () => { audioFallback.classList.add('visible'); });
-    audio.addEventListener('timeupdate', () => {
-      if (audio.duration > 0) {
-        scrub.value = (audio.currentTime / audio.duration) * 100;
-        timeLbl.textContent = fmtSec(audio.currentTime) + ' / ' + fmtSec(audio.duration);
-      }
-    });
-    audio.addEventListener('ended', () => {
-      playBtn.innerHTML = '&#9654;';
-      topListenBtn.textContent = 'Listen';
-    });
-    scrub.addEventListener('input', () => {
-      if (audio.duration > 0) audio.currentTime = (scrub.value / 100) * audio.duration;
-    });
-    speedBtn.addEventListener('click', () => {
-      speedIdx = (speedIdx + 1) % speeds.length;
-      audio.playbackRate = speeds[speedIdx];
-      speedBtn.textContent = speeds[speedIdx] + '×';
-    });
-    audioPicker.addEventListener('change', (ev) => {
-      const f = ev.target.files && ev.target.files[0];
-      if (!f) return;
-      audio.src = URL.createObjectURL(f);
-      audioFallback.classList.remove('visible');
-      audioDrawer.classList.add('open');
-      audio.play().then(() => {
-        playBtn.innerHTML = '&#10074;&#10074;';
-        topListenBtn.textContent = 'Pause';
-      }).catch(() => {});
-    });
-
-    // ------------------------------------------------------------------
-    // 3. Lightbox & Unified Stage Switchers
+    // 2. Lightbox & Unified Stage Switchers
     // ------------------------------------------------------------------
     const lightbox = document.getElementById('lightbox');
     const lightboxPanel = document.getElementById('lightboxPanel');
@@ -2017,7 +1895,7 @@
     });
 
     // ------------------------------------------------------------------
-    // 4. Interactive Sandboxes (declared before stage switchers so callbacks bind cleanly)
+    // 3. Interactive Sandboxes (declared before stage switchers so callbacks bind cleanly)
     // ------------------------------------------------------------------
     const tiltSlider = document.getElementById('tiltSlider');
     const tiltVal = document.getElementById('tiltVal');

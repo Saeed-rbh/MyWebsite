@@ -720,7 +720,7 @@ export const coreMarkdownRoutes = {
       'Across 25 paired simulations, thermal effects alone give 96.71% projected coupling. Combining vibration, airflow and humidity lowers the estimate to 94.59%, just below the 95% target. These are predictions before physical testing.',
       '## What’s next?',
       'The results are model predictions. The next steps are to fabricate the strip, calibrate its resistance and compare its estimate of mirror motion with a camera measurement on a red-laser bench. Fibre coupling at 1550 nm requires a separate optical test.',
-      `[Interactive figures and audio walkthrough](${siteOrigin}${opticalSensor.path})`,
+      `[Interactive figures](${siteOrigin}${opticalSensor.path})`,
       `[Research Journal](${siteOrigin}/journal/)`,
     ],
   },
