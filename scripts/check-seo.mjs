@@ -72,7 +72,7 @@ for (const expectedRoute of ['/', '/R&D-Portfolio', '/AcademicCV', '/venture', '
 const homeHtml = readFileSync(join(dist, 'index.html'), 'utf8');
 const navMatch = homeHtml.match(/<nav aria-label="Main navigation">([\s\S]*?)<\/nav>/);
 assert.ok(navMatch, 'Homepage snapshot must render Main navigation');
-for (const navTarget of ['/Graphene', '/nanofluids', '/simulate-atoms', '/R&amp;D-Portfolio', '/AcademicCV', '/venture', '/metrology', '/journal/']) {
+for (const navTarget of ['/Graphene', '/nanofluids', '/simulate-atoms', '/R&amp;D-Portfolio', '/AcademicCV', '/venture', '/metrology', opticalSensor.path, '/journal/']) {
   assert.ok(navMatch[1].includes(`href="${navTarget}"`), `Homepage nav missing ${navTarget}`);
 }
 assert.ok(homeHtml.includes('href="/privacy"') && homeHtml.includes('Arabha@Yorku.ca'), 'Homepage footer must link /privacy and Arabha@Yorku.ca');

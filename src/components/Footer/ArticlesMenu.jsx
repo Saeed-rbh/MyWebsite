@@ -1,12 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { animated, useSpring } from "react-spring";
+import { opticalSensor } from "../../data/opticalSensor.mjs";
 
 const articles = [
   { path: "/Graphene", title: "Graphene" },
   { path: "/nanofluids", title: "Nanofluids" },
   { path: "/metrology", title: "Metrology of 2D materials" },
   { path: "/simulate-atoms", title: "Atomistic simulation" },
+  { ...opticalSensor, reloadDocument: true },
 ];
 
 export default function ArticlesMenu({ onNavigate, reducedMotion = false }) {
@@ -19,7 +21,7 @@ export default function ArticlesMenu({ onNavigate, reducedMotion = false }) {
   const closeTimerRef = useRef(null);
   const lastPointerYRef = useRef(null);
   const { pathname } = useLocation();
-  const active = articles.some(article => article.path.toLowerCase() === pathname.toLowerCase().replace(/\/$/, ""));
+  const active = articles.some(article => article.path.toLowerCase().replace(/\/$/, "") === pathname.toLowerCase().replace(/\/$/, ""));
   const pillMotion = useSpring({
     opacity: open ? 1 : 0,
     y: open ? 0 : 12,
@@ -189,7 +191,12 @@ export default function ArticlesMenu({ onNavigate, reducedMotion = false }) {
         }}
       >
         {articles.map(article => (
-          <NavLink key={article.path} to={article.path} onClick={() => { closeMenu(); onNavigate(article.path); }}>
+          <NavLink
+            key={article.path}
+            to={article.path}
+            reloadDocument={article.reloadDocument}
+            onClick={() => { closeMenu(); onNavigate(article.path); }}
+          >
             <span>{article.title}</span>
           </NavLink>
         ))}

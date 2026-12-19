@@ -328,6 +328,7 @@
 .App .HomeLandingFooter.footer-ink-layer .footer-articles-panel[data-open="true"] a:nth-child(2) { transition-delay: 70ms; }
 .App .HomeLandingFooter.footer-ink-layer .footer-articles-panel[data-open="true"] a:nth-child(3) { transition-delay: 100ms; }
 .App .HomeLandingFooter.footer-ink-layer .footer-articles-panel[data-open="true"] a:nth-child(4) { transition-delay: 130ms; }
+.App .HomeLandingFooter.footer-ink-layer .footer-articles-panel[data-open="true"] a:nth-child(5) { transition-delay: 160ms; }
 .App .HomeLandingFooter.footer-ink-layer .footer-articles-panel a:is(:hover, :focus-visible, [aria-current="page"]) {
   color: var(--footer-active-text, #eec2a7) !important;
   background: rgba(255, 255, 255, .14);
@@ -346,10 +347,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .HomeLandingFooter .footer-articles-panel a { transition: none; }
-}
-
-@media (min-width: 641px) and (max-width: 740px) {
-  .App .HomeLandingFooter.footer-ink-layer .footer-articles-panel a { padding: 6px 10px; font-size: 10px; letter-spacing: .06em; }
 }
 
 @media (min-width: 641px) and (max-width: 939px) {
@@ -451,6 +448,10 @@
     letter-spacing: .01em;
   }
   .HomeLandingFooter .contact-1 .bookCallBtn { display: none !important; }
+}
+
+/* Reserve space for the separate contact pill beside the navigation. */
+@media (max-width: 1120px) {
   .HomeLandingFooter .footer-articles-panel {
     left: 50%;
     --articles-anchor-x: -50%;
