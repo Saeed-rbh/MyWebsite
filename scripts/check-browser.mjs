@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import axe from 'axe-core';
 import { chromium, firefox, webkit } from 'playwright';
 import { preview } from 'vite';
+import { contrastRatio } from '../src/components/Footer/footerContrast.js';
 import { opticalSensor } from '../src/data/opticalSensor.mjs';
 
 const engine = process.argv[2] || 'chromium';
@@ -100,9 +101,31 @@ async function checkNavigation(page) {
 }
 
 async function checkFigures(page) {
+  // Verify the curve before any animation or later render can fill in its path.
+  await page.addInitScript(() => {
+    if (location.pathname !== '/metrology') return;
+    const firstRender = new MutationObserver(() => {
+      const curve = document.querySelector('svg[aria-label^="Conceptual two-peak curve"] path');
+      if (!curve) return;
+      window.initialRamanCurve = curve.getAttribute('d');
+      firstRender.disconnect();
+    });
+    firstRender.observe(document, { childList: true, subtree: true });
+  });
   for (const path of ['/nanofluids', '/simulate-atoms', '/metrology']) {
     await visit(page, path);
     await audit(page);
+    if (path === '/metrology') {
+      const initial = await page.evaluate(() => window.initialRamanCurve);
+      assert.match(initial, /^M/, 'The initial Raman curve is missing');
+      const samples = page.getByRole('group', { name: 'Inspect MoS₂ centrifuge fraction' });
+      await samples.getByRole('button').first().press('Enter');
+      await page.waitForFunction(original => {
+        const curve = document.querySelector('svg[aria-label^="Conceptual two-peak curve"] path');
+        const d = curve.getAttribute('d');
+        return d && d.startsWith('M') && d !== original;
+      }, initial);
+    }
     const trigger = page.locator('main button[aria-label^="Inspect"]').first();
     await checkDialog(page, trigger, async dialog => {
       await dialog.locator('img').evaluate(img => img.decode());
@@ -127,7 +150,17 @@ async function checkLinks(page) {
       return top >= -1 && top < innerHeight;
     });
     if (path.startsWith('/work-story')) assert(page.url().endsWith('/R&D-Portfolio?from=article#evidence'));
-    if (path.startsWith('/venture')) await audit(page);
+    if (path.startsWith('/venture')) {
+      await audit(page);
+      const labels = page.locator('main small').filter({ hasText: /^(ENTREPRENEURIAL LEAD|TECHNICAL LEAD|THE JOURNEY)$/ });
+      const colors = await labels.evaluateAll(items => items.map(label => {
+        const rgb = value => value.match(/\d+/g).slice(0, 3).map(Number);
+        const paper = label.closest('[data-footer-surface="light"]');
+        return [rgb(getComputedStyle(label).color), rgb(getComputedStyle(paper).backgroundColor)];
+      }));
+      assert.equal(colors.length, 3);
+      for (const [ink, background] of colors) assert(contrastRatio(ink, background) >= 4.5);
+    }
   }
   // Simulate late web fonts shifting the final chapter without a network dependency.
   const target = page.locator('#synthesis');

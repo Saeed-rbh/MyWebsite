@@ -1,4 +1,4 @@
-// Shared by edge middleware and the Node API. Keep filesystem-backed article data
+// Shared by routing middleware and the Markdown API. Keep filesystem-backed article data
 // out of this module so the middleware only needs the request's Accept header.
 export function prefersMarkdown(acceptHeader) {
   if (!acceptHeader) return false;

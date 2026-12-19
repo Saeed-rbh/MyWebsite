@@ -659,6 +659,7 @@ export function RamanExplorer({ result }) {
             {/* Baseline axis */}
             <line x1="36" y1="132" x2="416" y2="132" stroke="#d49d8140" />
             <motion.path
+              initial={false}
               fill="none"
               stroke={activeIndex === 0 ? '#c9bfb5' : '#e9b594'}
               strokeWidth="2.4"

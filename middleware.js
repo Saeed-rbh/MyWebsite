@@ -2,6 +2,7 @@ import { rewrite } from '@vercel/functions';
 import { prefersMarkdown } from './src/data/prefersMarkdown.mjs';
 
 export const config = {
+  runtime: 'nodejs',
   // Only page URLs participate. A journal entry can also host images and audio.
   matcher: ['/((?!api/|_vercel/|.*\\.).*)'],
 };

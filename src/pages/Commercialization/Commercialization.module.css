@@ -35,7 +35,7 @@
 .heroProof p { color: var(--muted); }
 .heroProof a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); }
 .credits { display: grid; grid-template-columns: 1fr 1fr 1.3fr; }
-.credits small { display: block; color: #71819d; line-height: 1.7; }
+.credits small { display: block; color: var(--muted); line-height: 1.7; }
 .credits strong { font-weight: 400; }
 .chapterNav { position: sticky; top: 2px; z-index: 6; width: 100%; max-width: 100%; display: flex; align-items: center; padding: 0 20px; backdrop-filter: blur(20px); scrollbar-width: none; }
 .chapterNav::-webkit-scrollbar { display: none; }
@@ -475,7 +475,7 @@ a.evidence:hover { border-color: currentColor; }
   .materialTag { font-size: 8px; color: #526e9b; letter-spacing: .09em; }
   .heroProof a { gap: 18px; font-size: 11px; }
   .credits { padding-top: 14px; border-color: #ccd9ed; }
-  .credits small { color: #617695; font-size: 8px; letter-spacing: .08em; margin-bottom: 6px; }
+  .credits small { font-size: 8px; letter-spacing: .08em; margin-bottom: 6px; }
   .credits strong { color: #203b64; font-size: 11px; line-height: 1.6; }
 }
 @media (min-width: 1000px) and (max-width: 1150px) {
