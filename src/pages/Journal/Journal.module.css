@@ -39,6 +39,12 @@
 .heroAside p { margin: 0 0 14px; color: var(--journal-muted); font-size: 12px; line-height: 1.9; }
 .textLink, .paperLink { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: var(--journal-accent) !important; font: 400 12px/1.5 'Rubik', sans-serif; text-decoration: none; }
 .textLink:hover, .paperLink:hover { color: #fff4e9 !important; }
+.project { display: grid; grid-template-columns: minmax(0, 2fr) 3fr; align-items: center; gap: clamp(28px, 5vw, 70px); padding: 36px 0; border-top: 1px solid var(--journal-line); text-decoration: none; }
+.project img { display: block; width: 100%; height: auto; }
+.project h2 { margin: 12px 0; font: 400 clamp(32px, 3.5vw, 48px)/1.08 'DM Serif Display', serif; letter-spacing: -.035em; }
+.project p { margin: 0 0 6px; max-width: 60ch; color: #c8c0b7; font-size: 14px; line-height: 1.85; }
+.project:hover h2 { color: #edc7af; }
+.project:hover .directionIcon { transform: translateX(3px); }
 .archiveHeading { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 25px 0; border-top: 1px solid var(--journal-line); }
 .archiveHeading > div { display: flex; align-items: baseline; gap: 25px; }
 .archiveHeading .label { display: inline-flex; align-items: center; gap: 10px; font: 400 16px/1.4 'DM Serif Display', serif; letter-spacing: 0; text-transform: none; }
@@ -81,6 +87,7 @@
   .archiveHeading .label { font-size: 14px; }
 }
 @media (max-width: 700px) {
+  .project { grid-template-columns: 1fr; gap: 24px; padding: 28px 0; }
   .hero { padding: 116px 0 44px; grid-template-columns: 1fr; gap: 32px; }
   .heroMark { margin-top: 58px; }
   .heroBackdrop { font-size: clamp(92px, 19vw, 130px); }

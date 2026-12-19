@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import usePageReveals from "../../components/SiteMotion/usePageReveals";
 import SEO from "../../components/SEO/SEO";
 import { buildJournalCollectionSchema, routeSeo } from "../../data/siteSeo.mjs";
+import { opticalSensor } from "../../data/opticalSensor.mjs";
 import papers from "../../data/journalPapers.json";
 import styles from "./Journal.module.css";
 
@@ -28,9 +29,9 @@ export default function Journal() {
       <main className={styles.main}>
         <section className={styles.hero} aria-labelledby="journal-title">
           <ScrollFade root={pageRef} className={styles.heroIntro}>
-            <div className={styles.eyebrow} data-page-entrance="eyebrow">Research / Peer-reviewed publications</div>
-            <div className={styles.heroMark}><span className={styles.heroBackdrop} data-page-entrance="atmosphere" aria-hidden="true">Research.</span><h1 id="journal-title" data-page-entrance="title"><span>Journal</span> <em>Publications.</em></h1></div>
-            <p className={styles.heroLead} data-page-entrance="intro">Plain-language stories behind 13 peer-reviewed papers (2018–2026) on graphene exfoliation, 2D materials, interfacial heat transfer, and molecular dynamics.</p>
+            <div className={styles.eyebrow} data-page-entrance="eyebrow">Projects and publications</div>
+            <div className={styles.heroMark}><span className={styles.heroBackdrop} data-page-entrance="atmosphere" aria-hidden="true">Research.</span><h1 id="journal-title" data-page-entrance="title"><span>The</span> <em>Journal.</em></h1></div>
+            <p className={styles.heroLead} data-page-entrance="intro">Explore my work in quantum optics and the stories behind {papers.length} peer-reviewed papers on graphene, 2D materials, heat transfer and molecular dynamics.</p>
           </ScrollFade>
           <ScrollFade root={pageRef} stagger={1} className={styles.heroAside}>
             <div className={styles.label} data-page-entrance="eyebrow">From atom to application</div>
@@ -39,6 +40,18 @@ export default function Journal() {
             <a className={styles.textLink} data-page-entrance="actions" href={scholar} target="_blank" rel="noopener noreferrer">Google Scholar profile (Saeed Arabha) <DirectionIcon /></a>
           </ScrollFade>
         </section>
+
+        <ScrollFade root={pageRef} as="section" aria-labelledby="sensor-title">
+          <a className={styles.project} href={opticalSensor.path} aria-labelledby="sensor-title">
+            <img src={opticalSensor.path + "pbr_qpu.webp"} alt="Model of the optical bench showing the light paths through the steering mirror" width="1160" height="652" />
+            <div>
+              <div className={styles.label}>{opticalSensor.label}</div>
+              <h2 id="sensor-title">{opticalSensor.title}</h2>
+              <p>{opticalSensor.summary}</p>
+              <span className={styles.textLink}>Explore the interactive study <DirectionIcon /></span>
+            </div>
+          </a>
+        </ScrollFade>
 
         <section className={styles.archive} aria-labelledby="archive-title">
           <ScrollFade root={pageRef} className={styles.archiveHeading} data-page-entrance="guide">

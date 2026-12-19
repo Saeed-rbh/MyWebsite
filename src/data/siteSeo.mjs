@@ -116,8 +116,8 @@ export const routeSeo = {
     type: 'article',
   },
   '/journal/': {
-    title: 'Journal Publications (2018–2026) | Saeed Arabha',
-    description: 'Plain-language summaries of 13 peer-reviewed papers on compressible flow exfoliation, 2D materials, thermal transport, and molecular dynamics.',
+    title: 'Research Journal | Saeed Arabha',
+    description: 'Explore a self-sensing mirror for quantum optics and 13 peer-reviewed papers on graphene, 2D materials, heat transfer and molecular dynamics.',
     type: 'website',
   },
   '/privacy': {

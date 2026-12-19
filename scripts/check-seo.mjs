@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { resolveMarkdownForPath } from '../src/data/markdownNegotiation.mjs';
+import { opticalSensor } from '../src/data/opticalSensor.mjs';
 import { journalPaperRoutes } from '../src/data/agentRoutes.mjs';
 import {
   canonicalPath,
@@ -44,6 +45,20 @@ assert.ok(existsSync(join(dist, 'Mafia/index.html')), 'Unlisted /Mafia shell mus
 assert.ok(existsSync(join(dist, 'privacy/index.html')), '/privacy page must ship with build');
 
 const papers = JSON.parse(readFileSync('src/data/journalPapers.json', 'utf8'));
+const journal = readFileSync(join(dist, 'journal/index.html'), 'utf8');
+assert.ok(journal.includes(`href="${opticalSensor.path}"`), 'Journal must link to the interactive study');
+assert.ok(urls.includes(siteUrl + opticalSensor.path), 'Sitemap must include the interactive study');
+assert.ok(!papers.some(paper => `/journal/${paper.slug}/` === opticalSensor.path), 'Keep the simulation study separate from published papers');
+const study = readFileSync(join(dist, opticalSensor.path, 'index.html'), 'utf8');
+assert.doesNotMatch(study, /\bR[1-6](?:-V\d+)?\b/, 'Use descriptive design names in the study');
+assert.match(study, /<article[^>]+id="next">[^]*?<h2>What’s next\?<\/h2>[^]*?<\/article>\s*<\/main>/, 'Close the study with the experimental plan');
+for (const result of ['96.71%', '94.59%']) assert.ok(study.includes(result), `Missing coupling estimate: ${result}`);
+assert.ok(study.includes('href="/journal/"'), 'Study must link back to Journal');
+assert.ok(study.includes(`src="${opticalSensor.path}walkthrough.mp3"`), 'Study must use the hosted audio walkthrough');
+for (const [, asset] of study.matchAll(/(?:src=|"uri":\s*)"([^"]+)"/g)) {
+  assert.ok(existsSync(join(dist, asset)), `Missing study asset: ${asset}`);
+}
+
 for (const paper of papers) {
   assert.ok(journalPaperRoutes[paper.slug], `agentRoutes.mjs missing journal slug: ${paper.slug}`);
   assert.ok(urls.includes(`${siteUrl}/journal/${paper.slug}/`), `sitemap missing journal URL: ${paper.slug}`);

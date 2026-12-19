@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { opticalSensor } from './opticalSensor.mjs';
 import { atomsArticle } from './atomsArticle.mjs';
 import {
   cvResearch,
@@ -622,6 +623,10 @@ function buildAtomsSections() {
 
 function buildJournalIndexSections() {
   return [
+    `## [${opticalSensor.title}](${siteOrigin}${opticalSensor.path})`,
+    opticalSensor.label,
+    opticalSensor.summary,
+    '',
     '## Publication Archive (2018–2026)',
     `Plain-language research stories, figures, and quantitative evidence behind ${papers.length} peer-reviewed publications by Saeed Arabha and collaborators.`,
     '',
@@ -702,6 +707,22 @@ export const coreMarkdownRoutes = {
     title: routeSeo['/nanofluids'].title,
     summary: routeSeo['/nanofluids'].description,
     sections: buildNanofluidsSections(),
+  },
+  [opticalSensor.path]: {
+    title: opticalSensor.title,
+    summary: opticalSensor.summary,
+    sections: [
+      '## How the mirror senses motion',
+      'In the proposed cycle, a camera observes the alignment beacon for five seconds. The beacon then switches off for 55 seconds. During that interval the controller must estimate the mirror angle from electrical measurements.',
+      'A laser writes conductive graphene traces on a polyimide strip backed by silicone. When current heats the strip, the layers expand by different amounts and the mirror tilts. Both temperature and bending change the electrical resistance. A reference trace and separate calibration tests help distinguish the two effects.',
+      '## What the simulations show',
+      'The interactive study compares eight designs. Adjust the mirror tilt to see how much light enters the fibre, then explore how silicone creep, air currents and humidity affect alignment. The final design alternates heating and sensing 200 times per second.',
+      'Across 25 paired simulations, thermal effects alone give 96.71% projected coupling. Combining vibration, airflow and humidity lowers the estimate to 94.59%, just below the 95% target. These are predictions before physical testing.',
+      '## What’s next?',
+      'The results are model predictions. The next steps are to fabricate the strip, calibrate its resistance and compare its estimate of mirror motion with a camera measurement on a red-laser bench. Fibre coupling at 1550 nm requires a separate optical test.',
+      `[Interactive figures and audio walkthrough](${siteOrigin}${opticalSensor.path})`,
+      `[Research Journal](${siteOrigin}/journal/)`,
+    ],
   },
   '/journal/': {
     title: routeSeo['/journal/'].title,

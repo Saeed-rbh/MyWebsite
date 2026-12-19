@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { opticalSensor } from "../src/data/opticalSensor.mjs";
 import { atomsArticle } from "../src/data/atomsArticle.mjs";
 import {
   cvResearch,
@@ -514,9 +515,10 @@ const pages = [
   {
     path: "/journal/",
     ...routeSeo["/journal/"],
-    sourceFiles: ["src/pages/Journal/Journal.jsx", "src/data/journalPapers.json"],
+    sourceFiles: ["src/pages/Journal/Journal.jsx", "src/data/journalPapers.json", "src/data/opticalSensor.mjs"],
     schema: buildJournalCollectionSchema(papers),
-    body: `<h1>The Journal — Peer-Reviewed Research Stories (2018–2026)</h1><p class="lead">Plain-language stories, figures, and quantitative evidence behind ${papers.length} peer-reviewed publications on graphene exfoliation, 2D materials, thermal transport, and molecular dynamics.</p>
+    body: `<h1>Research Journal</h1><p class="lead">Plain-language stories, figures, and quantitative evidence behind ${papers.length} peer-reviewed publications on graphene exfoliation, 2D materials, thermal transport, and molecular dynamics.</p>
+      <section><h2>${link(opticalSensor.path, opticalSensor.title)}</h2><p>${escape(opticalSensor.label)}</p>${paragraph(opticalSensor.summary)}</section>
       <section><h2>Publication archive</h2>${papers.map((paper) => `<article><h3>${link(`/journal/${paper.slug}/`, paper.title)}</h3><p>${escape(paper.journal)} · <time datetime="${escape(paper.publishedDate || paper.year)}">${escape(paper.publishedDate || paper.year)}</time> · ${escape(paper.authors.join(", "))}</p>${paragraph(paper.summary)}<p>${link(paper.url, `DOI: ${paper.url.replace(/^https?:\/\/doi\.org\//i, "")}`)}</p></article>`).join("")}</section>
       <section><h2>Related Guides</h2><p>${link("/R&D-Portfolio", "R&D Portfolio")} · ${link("/Graphene", "Meet Graphene")} · ${link("/metrology", "2D Materials Metrology")} · ${link("/nanofluids", "Nanofluids")} · ${link("/simulate-atoms", "Atomic Simulation")}</p></section>`,
   },
@@ -681,7 +683,9 @@ const mafiaHtml = template
 mkdirSync(join(dist, "Mafia"), { recursive: true });
 writeFileSync(join(dist, "Mafia", "index.html"), mafiaHtml);
 
-const sitemapEntries = pages.map((page) => {
+// Vite builds the standalone interactive study directly, outside the React shell.
+const studyFile = opticalSensor.path.slice(1) + "index.html";
+const sitemapEntries = [...pages, { path: opticalSensor.path, sourceFiles: [studyFile] }].map((page) => {
   const lastmod = getLastMod(page.sourceFiles);
   return `  <url><loc>${escape(`${site}${page.path}`)}</loc><lastmod>${lastmod}</lastmod></url>`;
 });
@@ -691,4 +695,4 @@ writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join("\n")}\n</urlset>\n`
 );
 
-console.log(`Generated ${pages.length} crawlable public pages, 404.html, Mafia shell, and sitemap.xml`);
+console.log(`Generated ${sitemapEntries.length} crawlable public pages, 404.html, Mafia shell, and sitemap.xml`);
