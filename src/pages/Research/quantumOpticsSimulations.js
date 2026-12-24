@@ -6,6 +6,10 @@ export default function mountSimulations(root) {
   const listen = (target, name, handler) => target.addEventListener(name, handler, { signal });
   const byId = id => root.querySelector('#' + id);
 
+  function selectButton(buttons, selected) {
+    buttons.forEach(button => button.setAttribute('aria-pressed', button === selected));
+  }
+
   function setupRetina(canvas, cssW, cssH) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     canvas.width = Math.round(cssW * dpr);
@@ -32,7 +36,7 @@ export default function mountSimulations(root) {
   function setLightboxTheme(isOrig) {
     lightboxBody.classList.toggle('is-original', isOrig);
     lightboxBody.classList.toggle('is-dark', !isOrig);
-    lightboxThemeBtn.textContent = isOrig ? 'Dark Invert' : 'Original Colors';
+    lightboxThemeBtn.textContent = isOrig ? 'Invert colours' : 'Original colours';
   }
   function showLightboxModal() {
     lightbox.showModal();
@@ -53,11 +57,7 @@ export default function mountSimulations(root) {
     lightboxTitle.textContent = item.title;
     setLightboxTheme(Boolean(item.defaultOriginal));
     lightboxThemeBtn.classList.toggle('is-hidden', !item.allowThemeToggle);
-    Array.from(lightboxTabs.children).forEach(b => {
-      const active = b.dataset.pkey === key;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
+    for (const b of lightboxTabs.children) b.setAttribute('aria-pressed', b.dataset.pkey === key);
   }
   function openLightboxKeys(keys) {
     lightboxTabs.innerHTML = '';
@@ -65,8 +65,6 @@ export default function mountSimulations(root) {
       keys.forEach((k, idx) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'utab' + (idx === 0 ? ' active' : '');
-        b.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
         b.dataset.pkey = k;
         b.textContent = k === 'clamp_cad' ? 'Clamp CAD' : ('Plate ' + (idx + 1));
         b.onclick = () => loadLightboxPlate(k);
@@ -300,18 +298,11 @@ export default function mountSimulations(root) {
   }
 
   listen(tiltSlider, 'input', () => {
-    presetBtns.forEach(b => {
-      b.classList.remove('active');
-      b.setAttribute('aria-pressed', 'false');
-    });
+    selectButton(presetBtns, null);
     drawOptics();
   });
   presetBtns.forEach(b => listen(b, 'click', () => {
-    presetBtns.forEach(x => {
-      const act = x === b;
-      x.classList.toggle('active', act);
-      x.setAttribute('aria-pressed', act ? 'true' : 'false');
-    });
+    selectButton(presetBtns, b);
     tiltSlider.value = b.dataset.tiltPreset;
     drawOptics();
   }));
@@ -465,14 +456,12 @@ export default function mountSimulations(root) {
   listen(pdmsSlider, 'input', drawBimorph);
   listen(btnModeSingle, 'click', () => {
     bimorphMode = 'Single';
-    btnModeSingle.classList.add('active'); btnModeSingle.setAttribute('aria-pressed', 'true');
-    btnModeSplit.classList.remove('active'); btnModeSplit.setAttribute('aria-pressed', 'false');
+    selectButton([btnModeSingle, btnModeSplit], btnModeSingle);
     drawBimorph();
   });
   listen(btnModeSplit, 'click', () => {
     bimorphMode = 'Split';
-    btnModeSplit.classList.add('active'); btnModeSplit.setAttribute('aria-pressed', 'true');
-    btnModeSingle.classList.remove('active'); btnModeSingle.setAttribute('aria-pressed', 'false');
+    selectButton([btnModeSingle, btnModeSplit], btnModeSplit);
     drawBimorph();
   });
 
@@ -482,7 +471,7 @@ export default function mountSimulations(root) {
   const outBleed = byId('outBleed');
   const outCond = byId('outCond');
   const outOrientSmf = byId('outOrientSmf');
-  const orientBtns = Array.from(root.querySelectorAll('#orientBtns .utab'));
+  const orientBtns = Array.from(root.querySelectorAll('[data-orient]'));
   let currentOrient = 'knife';
 
   const orientData = {
@@ -592,11 +581,7 @@ export default function mountSimulations(root) {
   }
 
   orientBtns.forEach(btn => listen(btn, 'click', () => {
-    orientBtns.forEach(b => {
-      const act = b === btn;
-      b.classList.toggle('active', act);
-      b.setAttribute('aria-pressed', act ? 'true' : 'false');
-    });
+    selectButton(orientBtns, btn);
     currentOrient = btn.dataset.orient;
     const d = orientData[currentOrient];
     outSag.textContent = d.sag; outSag.className = 'metric-item-v ' + d.sagCls;
@@ -623,11 +608,7 @@ export default function mountSimulations(root) {
     }
 
     tabs.forEach(tab => listen(tab, 'click', () => {
-      tabs.forEach(t => {
-        const act = t === tab;
-        t.classList.toggle('active', act);
-        t.setAttribute('aria-pressed', act ? 'true' : 'false');
-      });
+      selectButton(tabs, tab);
       const key = tab.dataset.tab;
       if (key === '__sim__' && sim) {
         viewport.classList.add('is-hidden');
@@ -763,21 +744,18 @@ export default function mountSimulations(root) {
 
   listen(btnLoopOpen, 'click', () => {
     loopMode = 'open';
-    btnLoopOpen.classList.add('active'); btnLoopOpen.setAttribute('aria-pressed', 'true');
-    btnLoopClosed.classList.remove('active'); btnLoopClosed.setAttribute('aria-pressed', 'false');
+    selectButton([btnLoopOpen, btnLoopClosed], btnLoopOpen);
     drawCreep();
   });
   listen(btnLoopClosed, 'click', () => {
     loopMode = 'closed';
-    btnLoopClosed.classList.add('active'); btnLoopClosed.setAttribute('aria-pressed', 'true');
-    btnLoopOpen.classList.remove('active'); btnLoopOpen.setAttribute('aria-pressed', 'false');
+    selectButton([btnLoopOpen, btnLoopClosed], btnLoopClosed);
     drawCreep();
   });
   listen(btnPreemph, 'click', () => {
     preemphOn = !preemphOn;
-    btnPreemph.classList.toggle('active', preemphOn);
-    btnPreemph.setAttribute('aria-pressed', preemphOn ? 'true' : 'false');
-    btnPreemph.textContent = '4.3 s Boost: ' + (preemphOn ? 'ON' : 'OFF');
+    btnPreemph.setAttribute('aria-pressed', preemphOn);
+    btnPreemph.textContent = '4.3 s boost ' + (preemphOn ? 'on' : 'off');
     drawCreep();
   });
   listen(driftSlider, 'input', drawCreep);
@@ -786,7 +764,7 @@ export default function mountSimulations(root) {
   // CAD Vector Comparator (Q6)
   const cadStage = byId('cadSvgStage');
   const cadReadouts = byId('cadReadouts');
-  const cadBtns = Array.from(root.querySelectorAll('#cadTabs .utab'));
+  const cadBtns = Array.from(root.querySelectorAll('[data-cad]'));
   const cadExpandBtn = byId('cadExpandBtn');
   const cadFaultLegend = byId('cadFaultLegend');
   let currentCadKey = 'Symmetric';
@@ -837,11 +815,7 @@ export default function mountSimulations(root) {
     `;
   }
   cadBtns.forEach(b => listen(b, 'click', () => {
-    cadBtns.forEach(x => {
-      const act = x === b;
-      x.classList.toggle('active', act);
-      x.setAttribute('aria-pressed', act ? 'true' : 'false');
-    });
+    selectButton(cadBtns, b);
     renderCad(b.dataset.cad);
   }));
   if (cadExpandBtn) {
@@ -864,11 +838,7 @@ export default function mountSimulations(root) {
   };
   const designs = root.querySelectorAll('[data-design]');
   function selectDesign(key) {
-    designs.forEach(b => {
-      const active = b.dataset.design === key;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-pressed', active);
-    });
+    designs.forEach(b => b.setAttribute('aria-pressed', b.dataset.design === key));
     byId('firstStrip').style.display = key === 'first' ? '' : 'none';
     byId('finalStrip').style.display = key === 'final' ? '' : 'none';
     byId('designStory').textContent = designCopy[key];
@@ -886,7 +856,6 @@ export default function mountSimulations(root) {
     byId('scorecardNote').textContent = m.note;
     scoreBtns.forEach(b => {
       const active = b.dataset.metric === metricKey;
-      b.classList.toggle('active', active);
       b.setAttribute('aria-pressed', active);
       if (active) chart.setAttribute('aria-label', b.textContent);
     });

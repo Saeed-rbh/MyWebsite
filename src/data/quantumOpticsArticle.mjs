@@ -8,7 +8,7 @@ export const alignment = `<figure id="alignment" aria-labelledby="beamTitle">
     <div>Self-sensing mirror<svg viewBox="-102 -75 204 150" aria-hidden="true"></svg><strong></strong></div>
   </div>
   <div class="playback">
-    <button class="top-pill" type="button" id="cyclePlay">Play</button>
+    <button type="button" id="cyclePlay">Play</button>
     <input type="range" class="copper-range" min="0" max="60" step="0.1" value="0" id="cycleTime" aria-label="Seconds into the alignment cycle">
     <span id="elapsed"></span>
   </div>
@@ -20,8 +20,8 @@ export const viewer = `<div class="lightbox-panel" id="lightboxPanel">
       <span class="lightbox-title" id="lightboxTitle">Simulation Plate</span>
       <div class="lightbox-actions">
         <div id="lightboxPlateTabs" class="utabs" role="group" aria-label="Source plots"></div>
-        <button type="button" class="text-action" id="lightboxThemeBtn" style="padding:0">Dark Invert</button>
-        <button type="button" class="text-action" id="lightboxCloseBtn" style="padding:0">Close &times;</button>
+        <button type="button" id="lightboxThemeBtn">Invert colours</button>
+        <button type="button" id="lightboxCloseBtn">Close &times;</button>
       </div>
     </div>
     <div class="lightbox-body is-original" id="lightboxBody">
@@ -50,13 +50,11 @@ export const chapters = [
       `<p class="takeaway">The first bench test will compare the angle inferred from resistance with the angle a camera sees. The camera will record the experiment without guiding the mirror.</p>`,
       `<div class="bench-title"><span class="diamond"></span>Explore the proposed optical bench</div>`,
       `<div class="stage-block hero-stage" data-stage-widget data-default="pbr_qpu">
-         <div class="stage-bar">
-           <div class="utabs" role="group" aria-label="Optical bench views">
-             <button type="button" class="utab active" aria-pressed="true" data-tab="pbr_qpu">Optical bench</button>
-             <button type="button" class="utab" aria-pressed="false" data-tab="pbr_macro">Strip &amp; wiring</button>
-             <button type="button" class="utab" aria-pressed="false" data-tab="pbr_glow">Heater pattern</button>
-           </div>
-           <button type="button" class="text-action" data-expand>Expand &#8599;</button>
+         <div class="stage-bar" role="group" aria-label="Optical bench views">
+           <button type="button" aria-pressed="true" data-tab="pbr_qpu">Optical bench</button>
+           <button type="button" aria-pressed="false" data-tab="pbr_macro">Strip &amp; wiring</button>
+           <button type="button" aria-pressed="false" data-tab="pbr_glow">Heater pattern</button>
+           <button type="button" data-expand>Expand &#8599;</button>
          </div>
          <div class="stage-viewport" data-viewport>
            <img data-img src="/journal/steering-light-in-the-dark/pbr_qpu.webp" alt="Model of the quantum optical bench">
@@ -77,10 +75,10 @@ export const chapters = [
     blocks: [
       `<div class="stage-block">
          <div class="stage-bar">
-           <div class="utabs" role="group" aria-label="Mirror tilt presets">
-             <button type="button" class="utab active" aria-pressed="true" data-tilt-preset="0.046">With feedback (0.046 mrad)</button>
-             <button type="button" class="utab" aria-pressed="false" data-tilt-preset="0.057">Target (0.057 mrad)</button>
-             <button type="button" class="utab" aria-pressed="false" data-tilt-preset="0.338">Uncontrolled (0.338)</button>
+           <div class="utabs tilt-presets" role="group" aria-label="Mirror tilt presets">
+             <button type="button" aria-pressed="true" data-tilt-preset="0.046">With feedback (0.046 mrad)</button>
+             <button type="button" aria-pressed="false" data-tilt-preset="0.057">Target (0.057 mrad)</button>
+             <button type="button" aria-pressed="false" data-tilt-preset="0.338">Uncontrolled (0.338 mrad)</button>
            </div>
            <span class="stage-title-only">2&theta; OPTICAL LEVER</span>
          </div>
@@ -120,12 +118,10 @@ export const chapters = [
     ],
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="cut_lig" data-callback="drawBimorph" data-sim-cap="Interactive Timoshenko thickness sweep and dual-zone walk-off cancellation around a pre-warmed bias.">
-         <div class="stage-bar">
-           <div class="utabs" role="group" aria-label="Bimorph views">
-             <button type="button" class="utab active" aria-pressed="true" data-tab="cut_lig">3D Bimorph Stack</button>
-             <button type="button" class="utab" aria-pressed="false" data-tab="__sim__">Interactive Thickness &amp; Tilt</button>
-           </div>
-           <button type="button" class="text-action" data-expand>Expand &#8599;</button>
+         <div class="stage-bar" role="group" aria-label="Bimorph views">
+           <button type="button" aria-pressed="true" data-tab="cut_lig">3D bimorph stack</button>
+           <button type="button" aria-pressed="false" data-tab="__sim__">Thickness &amp; tilt</button>
+           <button type="button" data-expand>Expand &#8599;</button>
          </div>
          <div class="stage-viewport tone-stone-mul" data-viewport>
            <img data-img src="/journal/steering-light-in-the-dark/cut_lig.webp" alt="3D Laser-Induced Graphene Bimorph">
@@ -136,9 +132,9 @@ export const chapters = [
                <div class="slider-meta"><span>Silicone Thickness t_PDMS</span><strong id="pdmsVal">300 &mu;m</strong></div>
                <input type="range" class="copper-range" id="pdmsSlider" min="50" max="600" step="10" value="300" aria-label="Silicone thickness in micrometers">
              </div>
-             <div class="utabs" role="group" aria-label="Heater arrangement" style="border-bottom:1px solid var(--line);">
-               <button type="button" class="utab" aria-pressed="false" id="btnModeSingle">Single heater</button>
-               <button type="button" class="utab active" aria-pressed="true" id="btnModeSplit">Two heaters</button>
+             <div class="utabs" role="group" aria-label="Heater arrangement">
+               <button type="button" aria-pressed="false" id="btnModeSingle">Single heater</button>
+               <button type="button" aria-pressed="true" id="btnModeSplit">Two heaters</button>
              </div>
            </div>
            <canvas id="canvasBimorph"></canvas>
@@ -154,7 +150,7 @@ export const chapters = [
       `<div class="outcome">
          <div class="outcome-top">
            <span class="outcome-tag">MODEL PREDICTION</span>
-           <button type="button" class="text-action" data-open-plates="p01">Source plots &#8599;</button>
+           <button type="button" data-open-plates="p01">Source plots &#8599;</button>
          </div>
          <dl class="outcome-grid">
            <div><dt>BEFORE</dt><dd>100 &mu;m top coat, 8.46 V, lateral slip</dd></div>
@@ -198,7 +194,7 @@ export const chapters = [
       `<div class="outcome">
          <div class="outcome-top">
            <span class="outcome-tag">MODEL PREDICTION</span>
-           <button type="button" class="text-action" data-open-plates="p02">Source plots &#8599;</button>
+           <button type="button" data-open-plates="p02">Source plots &#8599;</button>
          </div>
          <dl class="outcome-grid">
            <div><dt>BEFORE</dt><dd>0.90 mm tracks, 5.33 V (&gt; 5 V)</dd></div>
@@ -219,23 +215,21 @@ export const chapters = [
     ],
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="cut_knife" data-sim-cap="Interactive convection visualizer comparing gravity sag and warm plume bleed across three orientations.">
-         <div class="stage-bar">
-           <div class="utabs" role="group" aria-label="Mounting and airflow views">
-             <button type="button" class="utab active" aria-pressed="true" data-tab="cut_knife">3D Knife-Edge</button>
-             <button type="button" class="utab" aria-pressed="false" data-tab="r3_vert">3D Vertical Hang</button>
-             <button type="button" class="utab" aria-pressed="false" data-tab="__sim__">Live Plume Sim</button>
-           </div>
-           <button type="button" class="text-action" data-expand>Expand &#8599;</button>
+         <div class="stage-bar" role="group" aria-label="Mounting and airflow views">
+           <button type="button" aria-pressed="true" data-tab="cut_knife">3D knife-edge</button>
+           <button type="button" aria-pressed="false" data-tab="r3_vert">3D vertical hang</button>
+           <button type="button" aria-pressed="false" data-tab="__sim__">Live plume</button>
+           <button type="button" data-expand>Expand &#8599;</button>
          </div>
          <div class="stage-viewport tone-stone-mul" data-viewport>
            <img data-img src="/journal/steering-light-in-the-dark/cut_knife.webp" alt="3D Horizontal Knife-Edge Cutaway">
          </div>
          <div class="stage-viewport sim-pad is-hidden" data-sim>
            <div class="sim-controls">
-             <div class="utabs" role="group" aria-label="Mirror orientation" id="orientBtns" style="border-bottom:1px solid var(--line);">
-               <button type="button" class="utab" aria-pressed="false" data-orient="flat">Flat</button>
-               <button type="button" class="utab" aria-pressed="false" data-orient="vert">Vertical Hang</button>
-               <button type="button" class="utab active" aria-pressed="true" data-orient="knife">On edge</button>
+             <div class="utabs" role="group" aria-label="Mirror orientation" id="orientBtns">
+               <button type="button" aria-pressed="false" data-orient="flat">Flat</button>
+               <button type="button" aria-pressed="false" data-orient="vert">Vertical hang</button>
+               <button type="button" aria-pressed="true" data-orient="knife">On edge</button>
              </div>
            </div>
            <canvas id="canvasPlume"></canvas>
@@ -251,7 +245,7 @@ export const chapters = [
       `<div class="outcome">
          <div class="outcome-top">
            <span class="outcome-tag">MODEL PREDICTION</span>
-           <button type="button" class="text-action" data-open-plates="p03">Source plots &#8599;</button>
+           <button type="button" data-open-plates="p03">Source plots &#8599;</button>
          </div>
          <dl class="outcome-grid">
            <div><dt>BEFORE</dt><dd>Vertical hang: 13.74% plume bleed</dd></div>
@@ -272,12 +266,10 @@ export const chapters = [
     ],
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="pbr_dot" data-sim-cap="Wavefront flattening from 14.91 nm to 1.13 nm (1x1 mm dot) and FR4 collar resonance lift out of sub-8 Hz floor sway.">
-         <div class="stage-bar">
-           <div class="utabs" role="group" aria-label="Mirror surface views">
-             <button type="button" class="utab active" aria-pressed="true" data-tab="pbr_dot">3D Micro-Dot Zoom</button>
-             <button type="button" class="utab" aria-pressed="false" data-tab="__sim__">Wavefront &amp; Resonance</button>
-           </div>
-           <button type="button" class="text-action" data-expand>Expand &#8599;</button>
+         <div class="stage-bar" role="group" aria-label="Mirror surface views">
+           <button type="button" aria-pressed="true" data-tab="pbr_dot">3D micro-dot zoom</button>
+           <button type="button" aria-pressed="false" data-tab="__sim__">Wavefront &amp; resonance</button>
+           <button type="button" data-expand>Expand &#8599;</button>
          </div>
          <div class="stage-viewport" data-viewport>
            <img data-img src="/journal/steering-light-in-the-dark/pbr_dot.webp" alt="3D Mirror Micro-Dot on Bare Kapton">
@@ -309,7 +301,7 @@ export const chapters = [
       `<div class="outcome">
          <div class="outcome-top">
            <span class="outcome-tag">MODEL PREDICTION</span>
-           <button type="button" class="text-action" data-open-plates="p04">Source plots &#8599;</button>
+           <button type="button" data-open-plates="p04">Source plots &#8599;</button>
          </div>
          <dl class="outcome-grid">
            <div><dt>BEFORE</dt><dd>3&times;3 glue (14.9 nm) + 6.03 Hz sway</dd></div>
@@ -332,10 +324,10 @@ export const chapters = [
     blocks: [
       `<div class="stage-block">
          <div class="stage-bar">
-           <div class="utabs" role="group" aria-label="Mirror drift controls">
-             <button type="button" class="utab" aria-pressed="false" id="btnLoopOpen">Fixed power</button>
-             <button type="button" class="utab active" aria-pressed="true" id="btnLoopClosed">With feedback</button>
-             <button type="button" class="utab active" aria-pressed="true" id="btnPreemph">4.3 s Boost: ON</button>
+           <div class="utabs drift-controls" role="group" aria-label="Mirror drift controls">
+             <button type="button" aria-pressed="false" id="btnLoopOpen">Fixed power</button>
+             <button type="button" aria-pressed="true" id="btnLoopClosed">With feedback</button>
+             <button type="button" aria-pressed="true" id="btnPreemph" aria-label="4.3 s boost">4.3 s boost on</button>
            </div>
            <span class="stage-title-only">60 S TIME-SHARE</span>
          </div>
@@ -364,7 +356,7 @@ export const chapters = [
       `<div class="outcome">
          <div class="outcome-top">
            <span class="outcome-tag">MODEL PREDICTION</span>
-           <button type="button" class="text-action" data-open-plates="p05">Source plots &#8599;</button>
+           <button type="button" data-open-plates="p05">Source plots &#8599;</button>
          </div>
          <dl class="outcome-grid">
            <div><dt>BEFORE</dt><dd>Open-loop: 18 s lag, 0.338 mrad creep</dd></div>
@@ -388,14 +380,14 @@ export const chapters = [
       `<div class="stage-block">
          <div class="stage-bar">
            <div class="utabs" role="group" aria-label="Laser pattern" id="cadTabs">
-             <button type="button" class="utab" aria-pressed="false" data-cad="Split">Narrow tracks</button>
-             <button type="button" class="utab" aria-pressed="false" data-cad="Wide">Wider turns</button>
-             <button type="button" class="utab is-reject" aria-pressed="false" data-cad="Overlap">Overlap</button>
-             <button type="button" class="utab active" aria-pressed="true" data-cad="Symmetric">Symmetric</button>
+             <button type="button" aria-pressed="false" data-cad="Split">Narrow tracks</button>
+             <button type="button" aria-pressed="false" data-cad="Wide">Wider turns</button>
+             <button type="button" aria-pressed="false" data-cad="Overlap">Overlap</button>
+             <button type="button" aria-pressed="true" data-cad="Symmetric">Symmetric</button>
            </div>
-           <div style="display:flex;align-items:baseline;gap:16px">
+           <div class="cad-actions">
              <span class="stage-title-only">LASER PATTERN</span>
-             <button type="button" class="text-action" id="cadExpandBtn">Expand &#8599;</button>
+             <button type="button" id="cadExpandBtn">Expand &#8599;</button>
            </div>
          </div>
          <div class="stage-viewport sim-pad">
@@ -412,7 +404,7 @@ export const chapters = [
       `<div class="outcome outcome-reject">
          <div class="outcome-top">
            <span class="outcome-tag">MODEL PREDICTION</span>
-           <button type="button" class="text-action" data-open-plates="p06,p07">Source plots &amp; CAD &#8599;</button>
+           <button type="button" data-open-plates="p06,p07">Source plots &amp; CAD &#8599;</button>
          </div>
          <dl class="outcome-grid">
            <div><dt>BEFORE</dt><dd>0.00 mm short, 5.54&times; hotspot</dd></div>
@@ -434,12 +426,10 @@ export const chapters = [
     ],
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="pbr_gate4b" data-sim-cap="Three changes to reduce environmental effects: tapered silicone fillet, hydrophobic carbon, and cold bend calibration.">
-         <div class="stage-bar">
-           <div class="utabs" role="group" aria-label="Cold bend test views">
-             <button type="button" class="utab active" aria-pressed="true" data-tab="pbr_gate4b">Cold bend test</button>
-             <button type="button" class="utab" aria-pressed="false" data-tab="__sim__">Three Defenses</button>
-           </div>
-           <button type="button" class="text-action" data-expand>Expand &#8599;</button>
+         <div class="stage-bar" role="group" aria-label="Cold bend test views">
+           <button type="button" aria-pressed="true" data-tab="pbr_gate4b">Cold bend test</button>
+           <button type="button" aria-pressed="false" data-tab="__sim__">Three defenses</button>
+           <button type="button" data-expand>Expand &#8599;</button>
          </div>
          <div class="stage-viewport" data-viewport>
            <img data-img src="/journal/steering-light-in-the-dark/pbr_gate4b.webp" alt="Micrometer fixture for the cold bend test">
@@ -472,7 +462,7 @@ export const chapters = [
       `<div class="outcome">
          <div class="outcome-top">
            <span class="outcome-tag">MODEL PREDICTION</span>
-           <button type="button" class="text-action" data-open-plates="p08,p09">Source plots &amp; CAD &#8599;</button>
+           <button type="button" data-open-plates="p08,p09">Source plots &amp; CAD &#8599;</button>
          </div>
          <dl class="outcome-grid">
            <div><dt>BEFORE</dt><dd>9.65 kPa shear, 41.5% calibration error</dd></div>
@@ -494,12 +484,10 @@ export const chapters = [
     ],
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="pbr_macro" data-sim-cap="Five hardware bench fixes spanning 25 C casting, 200 Hz switching, INA849 amplification, 50 mW pre-bias, and 38 AWG S-leads.">
-         <div class="stage-bar">
-           <div class="utabs" role="group" aria-label="Wiring and fabrication views">
-             <button type="button" class="utab active" aria-pressed="true" data-tab="pbr_macro">3D Wired Strip &amp; PCB</button>
-             <button type="button" class="utab" aria-pressed="false" data-tab="__sim__">5 Hardware Closures</button>
-           </div>
-           <button type="button" class="text-action" data-expand>Expand &#8599;</button>
+         <div class="stage-bar" role="group" aria-label="Wiring and fabrication views">
+           <button type="button" aria-pressed="true" data-tab="pbr_macro">3D wired strip &amp; PCB</button>
+           <button type="button" aria-pressed="false" data-tab="__sim__">5 hardware checks</button>
+           <button type="button" data-expand>Expand &#8599;</button>
          </div>
          <div class="stage-viewport" data-viewport>
            <img data-img src="/journal/steering-light-in-the-dark/pbr_macro.webp" alt="3D Strip S-Leads and INA849 Preamp Macro">
@@ -543,7 +531,7 @@ export const chapters = [
       `<div class="outcome">
          <div class="outcome-top">
            <span class="outcome-tag">MODEL PREDICTION</span>
-           <button type="button" class="text-action" data-open-plates="p10,clamp_cad">Source plots &amp; CAD &#8599;</button>
+           <button type="button" data-open-plates="p10,clamp_cad">Source plots &amp; CAD &#8599;</button>
          </div>
          <dl class="outcome-grid">
            <div><dt>BEFORE</dt><dd>&minus;17.2&deg; curl, 3.41 mrad ADC, 35.6 mrad yaw</dd></div>
@@ -563,8 +551,8 @@ export const chapters = [
     blocks: [
       `<div class="story-compare">
          <div class="stage-bar" role="group" aria-label="Compare the mirror supports">
-           <button class="utab" type="button" aria-pressed="false" data-design="first">First idea</button>
-           <button class="utab active" type="button" aria-pressed="true" data-design="final">Self-sensing design</button>
+           <button type="button" aria-pressed="false" data-design="first">First idea</button>
+           <button type="button" aria-pressed="true" data-design="final">Self-sensing design</button>
          </div>
          <svg viewBox="0 0 380 160" role="img" aria-label="Side view of the mirror support, with layers enlarged for clarity">
            <g fill="#edc7af" font-family="var(--ui)" font-size="11">
@@ -603,12 +591,12 @@ export const chapters = [
       `<div class="stage-block">
          <div class="stage-bar">
            <div class="utabs" role="group" id="scoreTabs" aria-label="Modelled performance">
-             <button type="button" class="utab active" data-metric="coupling">Light coupled</button>
-             <button type="button" class="utab" data-metric="voltage">Voltage</button>
-             <button type="button" class="utab" data-metric="warp">Mirror warp</button>
-             <button type="button" class="utab" data-metric="freq">Resonance</button>
-             <button type="button" class="utab" data-metric="stress">Root stress</button>
-             <button type="button" class="utab" data-metric="yield">Yield</button>
+             <button type="button" aria-pressed="true" data-metric="coupling">Light coupled</button>
+             <button type="button" aria-pressed="false" data-metric="voltage">Voltage</button>
+             <button type="button" aria-pressed="false" data-metric="warp">Mirror warp</button>
+             <button type="button" aria-pressed="false" data-metric="freq">Resonance</button>
+             <button type="button" aria-pressed="false" data-metric="stress">Root stress</button>
+             <button type="button" aria-pressed="false" data-metric="yield">Yield</button>
            </div>
          </div>
          <div id="chartLimit"></div>
@@ -627,12 +615,10 @@ export const chapters = [
     ],
     blocks: [
       `<div class="stage-block" data-stage-widget data-default="pbr_bench">
-         <div class="stage-bar">
-           <div class="utabs" role="group" aria-label="Experimental setup views">
-             <button type="button" class="utab active" aria-pressed="true" data-tab="pbr_bench">3D Tabletop Rig (650 nm)</button>
-             <button type="button" class="utab" aria-pressed="false" data-tab="sch_system">System Schematic (Bench &rarr; quantum processor)</button>
-           </div>
-           <button type="button" class="text-action" data-expand>Expand &#8599;</button>
+         <div class="stage-bar" role="group" aria-label="Experimental setup views">
+           <button type="button" aria-pressed="true" data-tab="pbr_bench">3D bench (650 nm)</button>
+           <button type="button" aria-pressed="false" data-tab="sch_system" title="Bench to quantum processor">System schematic</button>
+           <button type="button" data-expand>Expand &#8599;</button>
          </div>
          <div class="stage-viewport" data-viewport>
            <img data-img src="/journal/steering-light-in-the-dark/pbr_bench.webp" alt="3D Tabletop 650 nm Validation Rig">

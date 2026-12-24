@@ -19,20 +19,6 @@
   --ui: "Rubik", -apple-system, BlinkMacSystemFont, sans-serif;
   --ease: cubic-bezier(.19, 1, .22, 1);
 }
-.quantumOptics .top-pill {
-  font-family: var(--ui);
-  font-size: 10.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--lead);
-  padding: 7px 14px;
-  border-radius: 99px;
-  border: 1px solid var(--line);
-  background: transparent;
-  cursor: pointer;
-  transition: all .2s var(--ease);
-}
-.quantumOptics .top-pill:hover { color: var(--ink); border-color: var(--accent); }
 .quantumOptics .hero-stat { border-top: 1px solid var(--line-strong); padding-top: 12px; }
 .quantumOptics .hero-stat-num {
   font-family: var(--serif);
@@ -64,66 +50,31 @@
   max-width: 920px;
   margin: 0;
 }
-.quantumOptics .stage-bar {
+/* The shared article stylesheet owns button appearance and pressed states. */
+.quantumOptics :is(.stage-bar, .utabs, .cad-actions, .outcome-top, .lightbox-actions) {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 14px;
   flex-wrap: wrap;
-}
-.quantumOptics .utabs {
-  display: flex;
   align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: 8px;
 }
-.quantumOptics .utab {
-  font-family: var(--ui);
-  font-size: 10.5px;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: transparent;
-  border: none;
-  border-bottom: 1.5px solid transparent;
-  padding: 4px 0 9px;
-  margin-bottom: -1px;
-  cursor: pointer;
-  transition: all .18s var(--ease);
+.quantumOptics .stage-bar {
+  margin-bottom: 14px;
 }
-.quantumOptics .utab:hover { color: var(--ink); }
-.quantumOptics .utab.active {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
+.quantumOptics :is(.stage-bar, .sim-controls, .lightbox-actions) button {
+  justify-content: center;
+  text-wrap: balance;
 }
-.quantumOptics .utab.is-reject.active {
-  color: #f3a18f;
-  border-bottom-color: var(--danger);
+.quantumOptics .stage-bar > :is([data-expand], .utabs + .stage-title-only, .cad-actions) {
+  margin-inline-start: auto;
 }
+.quantumOptics .cad-actions { gap: 16px; }
 .quantumOptics .stage-title-only {
   font-family: var(--ui);
   font-size: 10.5px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
-  padding-bottom: 9px;
 }
-.quantumOptics .text-action {
-  font-family: var(--ui);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: transparent;
-  border: none;
-  padding: 4px 0 9px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color .18s var(--ease);
-}
-.quantumOptics .text-action:hover { color: var(--accent-light); }
 
 /* Single-Edge Viewport */
 .quantumOptics .stage-viewport {
@@ -284,8 +235,6 @@
 }
 .quantumOptics .outcome-reject { border-top-color: rgba(217, 107, 82, 0.35); }
 .quantumOptics .outcome-top {
-  display: flex;
-  align-items: baseline;
   justify-content: space-between;
   margin-bottom: 10px;
 }
@@ -295,7 +244,6 @@
   letter-spacing: 0.16em;
   color: var(--muted);
 }
-.quantumOptics .outcome-top .text-action { padding: 0; }
 .quantumOptics .outcome-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -329,22 +277,26 @@
   padding-top: 12px;
   max-width: 660px;
 }
-.quantumOptics details.deep-dive summary {
-  font-family: var(--ui);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  cursor: pointer;
-  list-style: none;
+.quantumOptics .deep-dive summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #e9b594;
+  cursor: pointer;
+  list-style: none;
 }
-.quantumOptics details.deep-dive summary:hover { color: var(--accent-light); }
-.quantumOptics details.deep-dive summary::-webkit-details-marker { display: none; }
-.quantumOptics details.deep-dive summary::after { content: "+"; font-size: 15px; color: var(--accent); }
-.quantumOptics details.deep-dive[open] summary::after { content: "−"; }
+.quantumOptics .deep-dive summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font: 300 22px/1 var(--ui);
+  color: var(--accent);
+  transition: transform .35s var(--motion-ease);
+}
 .quantumOptics .deep-body { padding-top: 10px; font-size: 14px; line-height: 1.78; color: var(--prose); }
 .quantumOptics .deep-body code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -428,9 +380,8 @@
   flex-wrap: wrap;
 }
 .quantumOptics .lightbox-title { font-size: 13px; font-weight: 500; color: var(--ink); }
-.quantumOptics .lightbox-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.quantumOptics .lightbox-actions .utabs { gap: 14px; }
-.quantumOptics .lightbox-actions .utab { padding-bottom: 4px; margin-bottom: 0; }
+.quantumOptics .lightbox-actions .utabs:empty { display: none; }
+.quantumOptics .lightbox-actions button:focus-visible { outline-offset: 2px; }
 .quantumOptics .lightbox-body { padding: 16px; overflow: auto; background: #0b0a08; }
 .quantumOptics .lightbox-body.is-original { background: var(--stone); }
 .quantumOptics .lightbox-body img { display: block; width: 100%; height: auto; border-radius: 6px; }
@@ -443,10 +394,36 @@
   .quantumOptics .outcome-grid { grid-template-columns: 1fr; gap: 12px; }
   .quantumOptics .journal-row-body { grid-template-columns: 1fr; gap: 6px; }
   .quantumOptics .scope-grid { grid-template-columns: 1fr; gap: 22px; }
-  .quantumOptics .utabs { gap: 12px; }
-  .quantumOptics .utab { min-height: 40px; padding: 8px 2px; }
-  .quantumOptics .top-pill { min-height: 36px; display: inline-flex; align-items: center; padding: 6px 14px; }
-  .quantumOptics .text-action { min-height: 40px; display: inline-flex; align-items: center; padding: 6px 0; }
+}
+@media (max-width: 640px) {
+  .quantumOptics #scoreTabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .quantumOptics .stage-bar > .utabs + .stage-title-only {
+    order: -1;
+    margin-inline-start: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 540px) {
+  .quantumOptics :is(#cadTabs, [data-stage-widget] .stage-bar) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+  }
+  .quantumOptics .stage-bar > [data-expand]:nth-child(even) { margin-inline-start: 0; }
+  .quantumOptics .stage-bar > [data-expand]:nth-child(odd) { grid-column: 1 / -1; }
+  .quantumOptics .cad-actions { width: 100%; justify-content: space-between; }
+  .quantumOptics .tilt-presets { align-items: stretch; width: 100%; }
+  .quantumOptics .tilt-presets button { flex: 1; padding-inline: 5px; }
+}
+@media (max-width: 375px) {
+  .quantumOptics #scoreTabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quantumOptics .drift-controls button { padding-inline: 6px; }
+  .quantumOptics .lightbox-actions .utabs { width: 100%; }
 }
 .quantumOptics #alignment { min-width: 0; margin: 0; position: relative; }
 .quantumOptics .beam-head, .quantumOptics .playback { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -457,7 +434,7 @@
 .quantumOptics .targets strong { font: 400 clamp(24px, 2.2vw, 32px)/1.1 var(--serif); color: var(--accent-light); font-variant-numeric: tabular-nums; }
 .quantumOptics .targets div+div strong { color: var(--pass); }
 .quantumOptics .playback { padding: 6px 0; font: 12px var(--ui); font-variant-numeric: tabular-nums; }
-.quantumOptics #cyclePlay { width: 86px; height: 40px; flex-shrink: 0; padding: 0; justify-content: center; }
+.quantumOptics #cyclePlay { flex: 0 0 86px; justify-content: center; }
 .quantumOptics #cycleTime { flex: 1; min-width: 40px; }
 .quantumOptics #elapsed { width: 72px; text-align: right; }
 .quantumOptics #alignment figcaption, .quantumOptics .study-note { color: #b9aea5; font: 13px/1.6 var(--sans); }
@@ -467,7 +444,6 @@
 .quantumOptics .takeaway { max-width: 80ch; margin-bottom: 12px; }
 .quantumOptics #overview .hero-stat-lbl { color: #b9aea5; letter-spacing: .09em; }
 .quantumOptics .story-compare { margin: 24px 0 32px; }
-.quantumOptics .story-compare .stage-bar { justify-content: flex-start; gap: 26px; }
 .quantumOptics .story-compare svg { display: block; max-width: 560px; margin: 12px auto; width: 100%; }
 .quantumOptics .story-compare p { margin: 0; font-size: 15px; }
 .quantumOptics #chart { margin: 20px 0; padding: 0; list-style: none; }
@@ -494,9 +470,7 @@
   .quantumOptics .targets { font-size: 11.5px; }
   .quantumOptics #chart li { font-size: 12px; grid-template-columns: 7.6em 1fr 5em; gap: 8px; }
   .quantumOptics .lightbox { padding: 8px; }
-  .quantumOptics .lightbox-actions { gap: 8px; }
-  .quantumOptics .lightbox-bar { gap: 4px; padding: 10px; }
-  .quantumOptics .story-compare .stage-bar { gap: 12px; }
+  .quantumOptics .lightbox-bar { gap: 10px; padding: 10px; }
 }
 /* Frame the plots below the original deck navigation strip. */
 .quantumOptics #lightboxBody.plot .plot-window { min-width: 880px; overflow: hidden; }
@@ -516,7 +490,6 @@
 .quantumOptics .opticsBlock + .opticsBlock { margin-top: -18px; }
 .quantumOptics .bench-title { color: var(--accent); font: 12px var(--ui); letter-spacing: .1em; text-transform: uppercase; }
 .quantumOptics .opticsCredit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 28px; font: 13px/1.6 var(--ui); color: var(--prose); }
-.quantumOptics .utab, .quantumOptics .text-action { border-radius: 0; }
 .quantumOptics:has(dialog[open]) { overflow: hidden; }
 .quantumOptics .lightbox { margin: 0; width: 100%; height: 100%; max-height: none; max-width: none; border: 0; color: var(--ink); }
 .quantumOptics .lightbox > div { width: min(1240px, 100%); min-width: 0; }
